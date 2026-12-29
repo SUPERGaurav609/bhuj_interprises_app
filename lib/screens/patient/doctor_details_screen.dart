@@ -1,0 +1,818 @@
+import 'package:flutter/material.dart';
+import '../../core/config/api_config.dart';
+import '../../core/network/api_client.dart';
+import '../../services/patient_service.dart';
+
+class DoctorDetailsArgs {
+  const DoctorDetailsArgs({
+    required this.name,
+    required this.specialty,
+    required this.department,
+    required this.qualifications,
+    required this.rating,
+    required this.initials,
+    required this.avatarBg,
+    required this.avatarFg,
+    this.avatarUrl = '',
+    this.room = '101',
+    this.schedule = 'Mon-Sat, 10-2 PM',
+    this.fee = 500,
+    this.experience = '8+ Years Exp.',
+    this.reviews = '2.5k Reviews',
+    this.about =
+        'Experienced specialist with expertise in preventive and curative care, dedicated to patient-first clinical excellence.',
+  });
+
+  final String name;
+  final String specialty;
+  final String department;
+  final String qualifications;
+  final String rating;
+  final String initials;
+  final Color avatarBg;
+  final Color avatarFg;
+  final String avatarUrl;
+  final String room;
+  final String schedule;
+  final int fee;
+  final String experience;
+  final String reviews;
+  final String about;
+}
+
+class DoctorDetailsScreen extends StatelessWidget {
+  const DoctorDetailsScreen({
+    super.key,
+    required this.doctor,
+  });
+
+  final DoctorDetailsArgs doctor;
+
+  String _formatDate(DateTime d) {
+    final y = d.year.toString().padLeft(4, '0');
+    final m = d.month.toString().padLeft(2, '0');
+    final day = d.day.toString().padLeft(2, '0');
+    return '$y-$m-$day';
+  }
+
+  String _formatTimeOfDay(TimeOfDay t) {
+    final hour12 = t.hourOfPeriod == 0 ? 12 : t.hourOfPeriod;
+    final h = hour12.toString().padLeft(2, '0');
+    final m = t.minute.toString().padLeft(2, '0');
+    final period = t.period == DayPeriod.am ? 'AM' : 'PM';
+    return '$h:$m $period';
+  }
+
+  void _openBookAppointmentSheet(BuildContext context) {
+    final now = DateTime.now();
+    final quickDates = List.generate(3, (i) {
+      final d = now.add(Duration(days: i));
+      return _formatDate(d);
+    });
+    final defaultSlots = <String>[
+      '09:30 AM',
+      '10:00 AM',
+      '10:30 AM',
+      '11:00 AM',
+      '04:00 PM',
+      '05:00 PM',
+    ];
+    DateTime pickedDateTime = now;
+    String selectedDate = quickDates.first;
+    String selectedSlot = defaultSlots.first;
+    TimeOfDay pickedTime = const TimeOfDay(hour: 9, minute: 30);
+    bool isBooking = false;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetCtx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            final isCustomDate = !quickDates.contains(selectedDate);
+            final isCustomTime = !defaultSlots.contains(selectedSlot);
+
+            return Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 42,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFD3E2DF),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    'Book Appointment · ${doctor.name}',
+                    style: const TextStyle(
+                      fontSize: 16.5,
+                      fontWeight: FontWeight.w800,
+                      color: Color(0xFF0F291E),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    '${doctor.department} · Room ${doctor.room} · Fee ₹${doctor.fee}',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: Color(0xFF5C6D70),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Select Date',
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0F291E),
+                        ),
+                      ),
+                      Text(
+                        selectedDate,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0B3B2B),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    height: 38,
+                    child: ListView(
+                      scrollDirection: Axis.horizontal,
+                      children: [
+                        for (int idx = 0; idx < quickDates.length; idx++) ...[
+                          ChoiceChip(
+                            label: Text(
+                              idx == 0
+                                  ? 'Today (${quickDates[idx]})'
+                                  : idx == 1
+                                      ? 'Tomorrow'
+                                      : quickDates[idx],
+                            ),
+                            selected: selectedDate == quickDates[idx],
+                            selectedColor: const Color(0xFF0B3B2B),
+                            labelStyle: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: selectedDate == quickDates[idx]
+                                  ? Colors.white
+                                  : const Color(0xFF1E293B),
+                            ),
+                            onSelected: (_) => setModalState(() {
+                              selectedDate = quickDates[idx];
+                              pickedDateTime = now.add(Duration(days: idx));
+                            }),
+                          ),
+                          const SizedBox(width: 8),
+                        ],
+                        ActionChip(
+                          avatar: Icon(
+                            Icons.calendar_month_rounded,
+                            size: 16,
+                            color: isCustomDate
+                                ? Colors.white
+                                : const Color(0xFF0B3B2B),
+                          ),
+                          label: Text(
+                            isCustomDate ? selectedDate : 'Calendar',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              color: isCustomDate
+                                  ? Colors.white
+                                  : const Color(0xFF0B3B2B),
+                            ),
+                          ),
+                          backgroundColor: isCustomDate
+                              ? const Color(0xFF0B3B2B)
+                              : const Color(0xFFE8F7F2),
+                          side: const BorderSide(color: Color(0xFF0B3B2B)),
+                          onPressed: () async {
+                            final picked = await showDatePicker(
+                              context: ctx,
+                              initialDate: pickedDateTime,
+                              firstDate: DateTime(now.year, now.month, now.day),
+                              lastDate: now.add(const Duration(days: 90)),
+                              builder: (pickerCtx, child) => Theme(
+                                data: Theme.of(pickerCtx).copyWith(
+                                  colorScheme: const ColorScheme.light(
+                                    primary: Color(0xFF0B3B2B),
+                                    onPrimary: Colors.white,
+                                    onSurface: Color(0xFF0F291E),
+                                  ),
+                                ),
+                                child: child!,
+                              ),
+                            );
+                            if (picked != null) {
+                              setModalState(() {
+                                pickedDateTime = picked;
+                                selectedDate = _formatDate(picked);
+                              });
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'Select Time',
+                        style: TextStyle(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0F291E),
+                        ),
+                      ),
+                      Text(
+                        selectedSlot,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF0B3B2B),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      ...defaultSlots.map((slot) {
+                        final selected = selectedSlot == slot;
+                        return ChoiceChip(
+                          label: Text(slot),
+                          selected: selected,
+                          selectedColor: const Color(0xFF0B3B2B),
+                          labelStyle: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: selected
+                                ? Colors.white
+                                : const Color(0xFF1E293B),
+                          ),
+                          onSelected: (_) =>
+                              setModalState(() => selectedSlot = slot),
+                        );
+                      }),
+                      ActionChip(
+                        avatar: Icon(
+                          Icons.access_time_rounded,
+                          size: 16,
+                          color: isCustomTime
+                              ? Colors.white
+                              : const Color(0xFF0B3B2B),
+                        ),
+                        label: Text(
+                          isCustomTime ? selectedSlot : 'Pick Time',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: isCustomTime
+                                ? Colors.white
+                                : const Color(0xFF0B3B2B),
+                          ),
+                        ),
+                        backgroundColor: isCustomTime
+                            ? const Color(0xFF0B3B2B)
+                            : const Color(0xFFE8F7F2),
+                        side: const BorderSide(color: Color(0xFF0B3B2B)),
+                        onPressed: () async {
+                          final picked = await showTimePicker(
+                            context: ctx,
+                            initialTime: pickedTime,
+                            builder: (pickerCtx, child) => Theme(
+                              data: Theme.of(pickerCtx).copyWith(
+                                colorScheme: const ColorScheme.light(
+                                  primary: Color(0xFF0B3B2B),
+                                  onPrimary: Colors.white,
+                                  onSurface: Color(0xFF0F291E),
+                                ),
+                              ),
+                              child: child!,
+                            ),
+                          );
+                          if (picked != null) {
+                            setModalState(() {
+                              pickedTime = picked;
+                              selectedSlot = _formatTimeOfDay(picked);
+                            });
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  SizedBox(
+                    height: 48,
+                    child: ElevatedButton(
+                      onPressed: isBooking
+                          ? null
+                          : () async {
+                              setModalState(() => isBooking = true);
+                              try {
+                                final appt = await PatientService.instance
+                                    .bookAppointment(
+                                  doctorName: doctor.name,
+                                  department: doctor.department,
+                                  date: selectedDate,
+                                  time: selectedSlot,
+                                );
+                                if (!sheetCtx.mounted) return;
+                                Navigator.of(sheetCtx).pop();
+                                if (!context.mounted) return;
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      'Appointment booked (${appt.code}) for $selectedDate at $selectedSlot',
+                                    ),
+                                    backgroundColor: const Color(0xFF0B3B2B),
+                                  ),
+                                );
+                                Navigator.of(context).popUntil(
+                                  (route) => route.isFirst,
+                                );
+                              } on ApiException catch (e) {
+                                setModalState(() => isBooking = false);
+                                if (!context.mounted) return;
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(e.message),
+                                    backgroundColor: const Color(0xFFDC2626),
+                                  ),
+                                );
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF0B3B2B),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                      ),
+                      child: isBooking
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2.3,
+                                valueColor:
+                                    AlwaysStoppedAnimation<Color>(Colors.white),
+                              ),
+                            )
+                          : const Text(
+                              'Confirm Appointment',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFFAF4E6),
+      body: Column(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  // Top Wave Background + Overlapping Doctor Avatar
+                  Stack(
+                    clipBehavior: Clip.none,
+                    alignment: Alignment.bottomCenter,
+                    children: [
+                      SizedBox(
+                        height: 205,
+                        width: double.infinity,
+                        child: Image.asset(
+                          'assets/images/doctor_details_bg.jpg',
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                        ),
+                      ),
+                      Positioned(
+                        top: 10,
+                        left: 8,
+                        child: IconButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: const Icon(
+                            Icons.arrow_back_ios_new_rounded,
+                            size: 21,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        bottom: -10,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            Container(
+                              width: 118,
+                              height: 118,
+                              decoration: BoxDecoration(
+                                color: doctor.avatarBg,
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 4,
+                                ),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: const Color(0xFF0B3B2B)
+                                        .withValues(alpha: 0.14),
+                                    blurRadius: 16,
+                                    offset: const Offset(0, 6),
+                                  ),
+                                ],
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              alignment: Alignment.center,
+                              child: Builder(
+                                builder: (context) {
+                                  final resolvedAvatar =
+                                      ApiConfig.resolveMediaUrl(
+                                        doctor.avatarUrl,
+                                      );
+                                  if (resolvedAvatar.isEmpty) {
+                                    return Text(
+                                      doctor.initials,
+                                      style: TextStyle(
+                                        fontSize: 34,
+                                        fontWeight: FontWeight.w800,
+                                        color: doctor.avatarFg,
+                                      ),
+                                    );
+                                  }
+                                  return ClipOval(
+                                    child: Image.network(
+                                      resolvedAvatar,
+                                      width: 110,
+                                      height: 110,
+                                      fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) => Text(
+                                            doctor.initials,
+                                            style: TextStyle(
+                                              fontSize: 34,
+                                              fontWeight: FontWeight.w800,
+                                              color: doctor.avatarFg,
+                                            ),
+                                          ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                            Positioned(
+                              right: 2,
+                              bottom: 4,
+                              child: Container(
+                                width: 30,
+                                height: 30,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF0B3B2B),
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 2.5,
+                                  ),
+                                ),
+                                child: const Icon(
+                                  Icons.check_rounded,
+                                  size: 16,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+
+                  // Doctor Name + Verified Badge
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    child: Column(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                doctor.name,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 21,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF0F291E),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            const Icon(
+                              Icons.verified_rounded,
+                              size: 20,
+                              color: Color(0xFF2563EB),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          doctor.specialty,
+                          style: const TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xFF334155),
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          doctor.qualifications,
+                          style: const TextStyle(
+                            fontSize: 13.5,
+                            color: Color(0xFF5C6D70),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Rating & Experience Row
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.star_rounded,
+                              size: 18,
+                              color: Color(0xFFF59E0B),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              doctor.rating,
+                              style: const TextStyle(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.w800,
+                                color: Color(0xFF0F291E),
+                              ),
+                            ),
+                            const SizedBox(width: 3),
+                            Text(
+                              '(${doctor.reviews})',
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                color: Color(0xFF475569),
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            const Icon(
+                              Icons.workspace_premium_rounded,
+                              size: 18,
+                              color: Color(0xFF0B3B2B),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              doctor.experience,
+                              style: const TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF0F291E),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+
+                        // 3-Column Stats Row
+                        Row(
+                          children: const [
+                            Expanded(
+                              child: _DoctorStatCard(
+                                value: '500+',
+                                label: 'Patients',
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: _DoctorStatCard(
+                                value: '98%',
+                                label: 'Success Rate',
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                            Expanded(
+                              child: _DoctorStatCard(
+                                value: '10+',
+                                label: 'Awards',
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 14),
+
+                        // About Doctor Card
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(15),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: const Color(0xFFEDE4D3)),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: const [
+                                  Text(
+                                    'About Doctor',
+                                    style: TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                      color: Color(0xFF0F291E),
+                                    ),
+                                  ),
+                                  Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 20,
+                                    color: Color(0xFF64748B),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                doctor.about,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  height: 1.45,
+                                  color: Color(0xFF475569),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+
+                        // Consultation Fee Card
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 15,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(color: const Color(0xFFEDE4D3)),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                'Consultation Fee',
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF0F291E),
+                                ),
+                              ),
+                              Text(
+                                '₹${doctor.fee}',
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                  color: Color(0xFF0F291E),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          // Book Appointment CTA
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 6, 20, 18),
+            child: SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: ElevatedButton(
+                onPressed: () => _openBookAppointmentSheet(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF0B3B2B),
+                  foregroundColor: Colors.white,
+                  elevation: 3,
+                  shadowColor: const Color(0xFF0B3B2B).withValues(alpha: 0.3),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                ),
+                child: const Text(
+                  'Book Appointment',
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DoctorStatCard extends StatelessWidget {
+  const _DoctorStatCard({
+    required this.value,
+    required this.label,
+  });
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFEDE4D3)),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF0B3B2B).withValues(alpha: 0.03),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w800,
+              color: Color(0xFF0A5C52),
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+              color: Color(0xFF475569),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
