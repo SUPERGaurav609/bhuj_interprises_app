@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../core/config/api_config.dart';
 import '../core/network/api_client.dart';
 import '../services/doctor_service.dart';
@@ -92,6 +92,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
       patientName: record.patientName,
       reason: record.type,
       status: uiStatus,
+      queueApprovalStatus: record.queueApprovalStatus,
       initials: _initialsOf(record.patientName),
       avatarUrl: record.patientAvatarUrl,
       avatarBg: palette.bg,
@@ -544,6 +545,30 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                                 final appt = items[index];
                                 return _AppointmentCard(
                                   item: appt,
+                                  onApproveQueue: () async {
+                                    try {
+                                      await DoctorService.instance
+                                          .approveAppointmentQueue(appt.id);
+                                      if (!mounted) return;
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            'Queue approved for ${appt.patientName} (${appt.token})',
+                                          ),
+                                          backgroundColor: const Color(0xFF0B3B2B),
+                                        ),
+                                      );
+                                      _loadAppointments();
+                                    } catch (e) {
+                                      if (!mounted) return;
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(
+                                          content: Text(e.toString()),
+                                          backgroundColor: const Color(0xFFDC2626),
+                                        ),
+                                      );
+                                    }
+                                  },
                                   onTap: () {
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
@@ -628,10 +653,15 @@ class _FilterPill extends StatelessWidget {
 }
 
 class _AppointmentCard extends StatelessWidget {
-  const _AppointmentCard({required this.item, required this.onTap});
+  const _AppointmentCard({
+    required this.item,
+    required this.onTap,
+    this.onApproveQueue,
+  });
 
   final _AppointmentItem item;
   final VoidCallback onTap;
+  final VoidCallback? onApproveQueue;
 
   Color _badgeBg(String status) {
     switch (status) {
@@ -803,6 +833,66 @@ class _AppointmentCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 9,
+                        vertical: 3,
+                      ),
+                      decoration: BoxDecoration(
+                        color: item.queueApprovalStatus == 'Approved'
+                            ? const Color(0xFFECEFE4)
+                            : item.queueApprovalStatus == 'Expired'
+                                ? const Color(0xFFFEE2E2)
+                                : const Color(0xFFFEF3C7),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        item.queueApprovalStatus == 'Approved'
+                            ? 'Queue Approved'
+                            : item.queueApprovalStatus == 'Expired'
+                                ? 'Expired'
+                                : 'Pending Approval',
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: item.queueApprovalStatus == 'Approved'
+                              ? const Color(0xFF0B3B2B)
+                              : item.queueApprovalStatus == 'Expired'
+                                  ? const Color(0xFFDC2626)
+                                  : const Color(0xFFB45309),
+                        ),
+                      ),
+                    ),
+                    const Spacer(),
+                    if (item.status == 'Pending' &&
+                        item.queueApprovalStatus == 'Pending' &&
+                        onApproveQueue != null)
+                      SizedBox(
+                        height: 30,
+                        child: ElevatedButton(
+                          onPressed: onApproveQueue,
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF0B3B2B),
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          child: const Text(
+                            'Approve Queue',
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -821,6 +911,7 @@ class _AppointmentItem {
     required this.patientName,
     required this.reason,
     required this.status,
+    this.queueApprovalStatus = 'Approved',
     required this.initials,
     this.avatarUrl = '',
     required this.avatarBg,
@@ -838,6 +929,7 @@ class _AppointmentItem {
   final String patientName;
   final String reason;
   final String status;
+  final String queueApprovalStatus;
   final String initials;
   final String avatarUrl;
   final Color avatarBg;

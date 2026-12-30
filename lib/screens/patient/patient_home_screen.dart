@@ -65,10 +65,15 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   List<AppointmentRecord> _appointments = [];
   bool _isLoadingAppointments = true;
   bool _hasLoadedAppointments = false;
+  bool _isFetchingAppointments = false;
   String? _appointmentsError;
   Timer? _queueRefreshTimer;
   Timer? _uiTickTimer;
-  final Set<String> _notifiedTurnAppointmentIds = {};
+  static final Set<String> _notifiedTurnAppointmentIds = {};
+  static final Map<String, String> _previousApprovalStatusById = {};
+  static final Set<String> _notifiedApprovalIds = {};
+  static final Set<String> _notifiedEarlyReminderIds = {};
+  static final Set<String> _notifiedExpiredIds = {};
 
   @override
   void initState() {
@@ -76,7 +81,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
     _loadProfile();
     _loadAppointments();
     _queueRefreshTimer = Timer.periodic(
-      const Duration(seconds: 10),
+      const Duration(seconds: 3),
       (_) => _loadAppointments(),
     );
     _uiTickTimer = Timer.periodic(
@@ -84,6 +89,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
       (_) {
         if (!mounted || _nextAppointment == null) return;
         setState(() {});
+        _checkAndNotifyEarlyReminder();
         _checkAndAlertTurn();
       },
     );
@@ -107,7 +113,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   }
 
   Future<void> _loadAppointments() async {
-    if (!mounted) return;
+    if (!mounted || _isFetchingAppointments) return;
+    _isFetchingAppointments = true;
     setState(() {
       _isLoadingAppointments = !_hasLoadedAppointments;
       _appointmentsError = null;
@@ -117,6 +124,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
       final appointments = await PatientService.instance.fetchMyAppointments();
       if (!mounted) return;
       setState(() => _appointments = appointments);
+      _checkAndNotifyApproval(appointments);
+      _checkAndNotifyEarlyReminder();
       _checkAndAlertTurn();
     } on ApiException catch (error) {
       if (!mounted) return;
@@ -127,6 +136,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         () => _appointmentsError = 'Could not load queue status. Please retry.',
       );
     } finally {
+      _isFetchingAppointments = false;
       if (mounted) {
         setState(() {
           _isLoadingAppointments = false;
@@ -172,6 +182,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   }
 
   DateTime? _expectedTurn(AppointmentRecord appointment) {
+    if (appointment.status.toLowerCase() == 'checked in') return null;
     final appointmentTime = _appointmentStart(appointment);
     if (appointmentTime == null) return null;
     return appointmentTime.add(
@@ -219,9 +230,435 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
     }
   }
 
+  Future<void> _playExpiredSound() async {
+    await HapticFeedback.heavyImpact();
+    try {
+      await _mediaChannel.invokeMethod<bool>('playExpiredAlert');
+    } catch (_) {
+      await SystemSound.play(SystemSoundType.alert);
+    }
+  }
+
+  void _checkAndNotifyApproval(List<AppointmentRecord> appointments) {
+    AppointmentRecord? newlyApproved;
+    AppointmentRecord? newlyExpired;
+    for (final appt in appointments) {
+      final prev = _previousApprovalStatusById[appt.id];
+      if (prev == 'Pending' &&
+          appt.queueApprovalStatus == 'Approved' &&
+          !_notifiedApprovalIds.contains(appt.id)) {
+        newlyApproved = appt;
+        _notifiedApprovalIds.add(appt.id);
+      }
+      if (prev == 'Pending' &&
+          appt.queueApprovalStatus == 'Expired' &&
+          !_notifiedExpiredIds.contains(appt.id)) {
+        newlyExpired = appt;
+        _notifiedExpiredIds.add(appt.id);
+      }
+      _previousApprovalStatusById[appt.id] = appt.queueApprovalStatus;
+    }
+
+    if (newlyApproved != null) {
+      final approvedAppt = newlyApproved;
+      _playTurnSound();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _showQueueApprovedModal(approvedAppt);
+        }
+      });
+    } else if (newlyExpired != null) {
+      final expiredAppt = newlyExpired;
+      _playExpiredSound();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _showQueueExpiredModal(expiredAppt);
+        }
+      });
+    }
+  }
+
+  void _showQueueExpiredModal(AppointmentRecord appointment) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) => Dialog(
+        backgroundColor: _kCardBg,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEE2E2),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: _kCrimsonRed, width: 2.5),
+                ),
+                child: const Icon(
+                  Icons.sentiment_very_dissatisfied_rounded,
+                  size: 38,
+                  color: _kCrimsonRed,
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Queue Expired!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w900,
+                  color: _kCrimsonRed,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                appointment.queueExpiredReason.isNotEmpty
+                    ? appointment.queueExpiredReason
+                    : 'Your queue ended automatically because it was not approved at reception 15 minutes before your slot.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  color: _kMutedText,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: _kCreamBg,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _kCardBorder),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      appointment.doctorName,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: _kInkText,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${appointment.department} · ${appointment.time} · ${appointment.code}',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: _kCrimsonRed,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.of(ctx).pop(),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: _kInkText,
+                        side: const BorderSide(color: _kCardBorder),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      child: const Text(
+                        'Close',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: () {
+                        Navigator.of(ctx).pop();
+                        _openAppointmentBooking();
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: _kForestGreen,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                      ),
+                      child: const Text(
+                        'Book Again',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showQueueApprovedModal(AppointmentRecord appointment) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) => Dialog(
+        backgroundColor: _kCardBg,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFECEFE4),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: _kForestGreen, width: 2.5),
+                ),
+                child: const Icon(
+                  Icons.verified_rounded,
+                  size: 38,
+                  color: _kForestGreen,
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Appointment Approved!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w900,
+                  color: _kInkText,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Your queue has been approved at reception and payment is confirmed. You are now in the live queue.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.5,
+                  color: _kMutedText,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: _kCreamBg,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _kCardBorder),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      appointment.doctorName,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: _kInkText,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${appointment.department} · Token ${appointment.code}',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: _kForestGreen,
+                      ),
+                    ),
+                    if (appointment.queuePosition > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        'Queue Position: #${appointment.queuePosition}',
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: _kInkText,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _kForestGreen,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text(
+                    'OK',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _checkAndNotifyEarlyReminder() {
+    final next = _nextAppointment;
+    if (next == null) return;
+    if (next.queueApprovalStatus != 'Pending' ||
+        next.status.toLowerCase() != 'scheduled') {
+      return;
+    }
+    final slotStart = _appointmentStart(next);
+    if (slotStart == null) return;
+    final deadline = slotStart.subtract(const Duration(minutes: 15));
+    final reminderAt = slotStart.subtract(const Duration(minutes: 20));
+    final now = DateTime.now();
+    if (!now.isBefore(reminderAt) &&
+        now.isBefore(deadline) &&
+        !_notifiedEarlyReminderIds.contains(next.id)) {
+      _notifiedEarlyReminderIds.add(next.id);
+      _playTurnSound();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _showEarlyArrivalModal(next);
+        }
+      });
+    }
+  }
+
+  void _showEarlyArrivalModal(AppointmentRecord appointment) {
+    showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) => Dialog(
+        backgroundColor: _kCardBg,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFEF3C7),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFFD97706),
+                    width: 2.5,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.access_alarm_rounded,
+                  size: 36,
+                  color: Color(0xFFB45309),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Queue Expiring Soon!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w900,
+                  color: _kInkText,
+                ),
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Your 15-minute early reception deadline is in less than 5 minutes! Reach reception now, complete payment, and approve your queue before it expires automatically.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.5,
+                  color: _kMutedText,
+                  height: 1.4,
+                ),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(
+                  color: _kCreamBg,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _kCardBorder),
+                ),
+                child: Column(
+                  children: [
+                    Text(
+                      appointment.doctorName,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: _kInkText,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${appointment.department} · ${appointment.time} · ${appointment.code}',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: _kForestGreen,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                height: 46,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.of(ctx).pop(),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _kForestGreen,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  child: const Text(
+                    'OK, On My Way',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   void _checkAndAlertTurn() {
     final next = _nextAppointment;
     if (next == null) return;
+    if (next.queueApprovalStatus == 'Pending' ||
+        next.queueApprovalStatus == 'Expired') {
+      return;
+    }
     final expectedTurn = _expectedTurn(next);
     final timeReached =
         expectedTurn != null && !DateTime.now().isBefore(expectedTurn);
@@ -1985,10 +2422,17 @@ class _LiveQueueTrackerCard extends StatelessWidget {
   final VoidCallback onRefresh;
   final VoidCallback onViewAll;
 
+  bool get _isPendingApproval =>
+      appointment.queueApprovalStatus == 'Pending' &&
+      appointment.status.toLowerCase() != 'checked in';
+
   bool get _isTimeReached =>
-      expectedTurn != null && !DateTime.now().isBefore(expectedTurn!);
+      !_isPendingApproval &&
+      expectedTurn != null &&
+      !DateTime.now().isBefore(expectedTurn!);
 
   int get _currentStep {
+    if (_isPendingApproval) return 0; // Booked, waiting for reception approval
     final status = appointment.status.toLowerCase();
     if (status == 'checked in' ||
         (appointment.queuePosition > 0 && appointment.patientsAhead == 0) ||
@@ -2005,6 +2449,9 @@ class _LiveQueueTrackerCard extends StatelessWidget {
   }
 
   String get _headlineText {
+    if (_isPendingApproval) {
+      return 'Pending Reception Approval';
+    }
     final status = appointment.status.toLowerCase();
     if (status == 'checked in') return 'Your consultation is in progress';
     if (appointment.queuePosition > 0 && appointment.patientsAhead == 0) {
@@ -2306,6 +2753,30 @@ class _LiveQueueTrackerCard extends StatelessWidget {
                   }),
                 ),
 
+                if (_isPendingApproval) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 9,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFEF3C7),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: const Color(0xFFFCD34D)),
+                    ),
+                    child: Text(
+                      'Reach reception 15 min early & complete payment (₹${appointment.amount > 0 ? appointment.amount : 'OPD fee'}) so reception approves your queue. Unapproved queues end automatically 15 min before slot.',
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF92400E),
+                        height: 1.35,
+                      ),
+                    ),
+                  ),
+                ],
                 if (appointment.delayReason.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   Container(

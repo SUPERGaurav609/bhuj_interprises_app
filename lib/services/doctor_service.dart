@@ -187,6 +187,11 @@ class AppointmentRecord {
   final int delayMinutes;
   final String delayReason;
   final int estimatedWaitMinutes;
+  final int amount;
+  final String queueApprovalStatus;
+  final String queueExpiredReason;
+  final String approvalDeadline;
+  final String paymentStatus;
 
   const AppointmentRecord({
     required this.id,
@@ -211,6 +216,11 @@ class AppointmentRecord {
     this.delayMinutes = 0,
     this.delayReason = '',
     this.estimatedWaitMinutes = 0,
+    this.amount = 0,
+    this.queueApprovalStatus = 'Approved',
+    this.queueExpiredReason = '',
+    this.approvalDeadline = '',
+    this.paymentStatus = 'Pending',
   });
 
   factory AppointmentRecord.fromJson(Map<String, dynamic> json) {
@@ -237,6 +247,11 @@ class AppointmentRecord {
       delayMinutes: _toInt(json['delayMinutes']),
       delayReason: (json['delayReason'] ?? '').toString(),
       estimatedWaitMinutes: _toInt(json['estimatedWaitMinutes']),
+      amount: _toInt(json['amount']),
+      queueApprovalStatus: (json['queueApprovalStatus'] ?? 'Approved').toString(),
+      queueExpiredReason: (json['queueExpiredReason'] ?? '').toString(),
+      approvalDeadline: (json['approvalDeadline'] ?? '').toString(),
+      paymentStatus: (json['paymentStatus'] ?? 'Pending').toString(),
     );
   }
 }
@@ -558,6 +573,13 @@ class DoctorService {
       return updatedUser;
     }
     return SessionManager.instance.currentUser!;
+  }
+
+  Future<void> approveAppointmentQueue(String id) async {
+    await updateAppointment(id, {
+      'queueApprovalStatus': 'Approved',
+      'paymentStatus': 'Paid',
+    });
   }
 
   Future<void> updateQueueStatus({

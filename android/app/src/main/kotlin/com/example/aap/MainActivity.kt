@@ -36,38 +36,44 @@ class MainActivity : FlutterActivity() {
                         pickImageRequest
                     )
                 } else if (call.method == "playTurnAlert") {
-                    try {
-                        alertPlayer?.release()
-                        alertPlayer = null
-                        val afd = resources.openRawResourceFd(R.raw.turn_alert)
-                        val player = MediaPlayer().apply {
-                            setAudioAttributes(
-                                AudioAttributes.Builder()
-                                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-                                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                                    .build()
-                            )
-                            setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-                            afd.close()
-                            setVolume(1.0f, 1.0f)
-                            setOnCompletionListener { mp ->
-                                mp.release()
-                                if (alertPlayer === mp) {
-                                    alertPlayer = null
-                                }
-                            }
-                            prepare()
-                            start()
-                        }
-                        alertPlayer = player
-                        result.success(true)
-                    } catch (e: Exception) {
-                        result.error("SOUND_FAILED", e.message, null)
-                    }
+                    playRawSound(R.raw.turn_alert, result)
+                } else if (call.method == "playExpiredAlert") {
+                    playRawSound(R.raw.turn_expired, result)
                 } else {
                     result.notImplemented()
                 }
             }
+    }
+
+    private fun playRawSound(resId: Int, result: MethodChannel.Result) {
+        try {
+            alertPlayer?.release()
+            alertPlayer = null
+            val afd = resources.openRawResourceFd(resId)
+            val player = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                setVolume(1.0f, 1.0f)
+                setOnCompletionListener { mp ->
+                    mp.release()
+                    if (alertPlayer === mp) {
+                        alertPlayer = null
+                    }
+                }
+                prepare()
+                start()
+            }
+            alertPlayer = player
+            result.success(true)
+        } catch (e: Exception) {
+            result.error("SOUND_FAILED", e.message, null)
+        }
     }
 
     @Deprecated("Deprecated in Java")

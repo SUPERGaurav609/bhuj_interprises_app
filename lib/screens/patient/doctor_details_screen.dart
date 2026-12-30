@@ -63,6 +63,41 @@ class DoctorDetailsScreen extends StatelessWidget {
     return '$h:$m $period';
   }
 
+  DateTime? _parseSlotDateTime(String dateStr, String slotStr) {
+    final date = DateTime.tryParse(dateStr.trim());
+    final match = RegExp(
+      r'^(\d{1,2}):(\d{2})\s*(AM|PM)?$',
+      caseSensitive: false,
+    ).firstMatch(slotStr.trim());
+    if (date == null || match == null) return null;
+    var hour = int.tryParse(match.group(1)!) ?? -1;
+    final minute = int.tryParse(match.group(2)!) ?? -1;
+    final period = match.group(3)?.toUpperCase();
+    if (hour < 0 || minute < 0 || minute > 59) return null;
+    if (period != null) {
+      if (hour < 1 || hour > 12) return null;
+      hour %= 12;
+      if (period == 'PM') hour += 12;
+    } else if (hour > 23) {
+      return null;
+    }
+    return DateTime(date.year, date.month, date.day, hour, minute);
+  }
+
+  bool _isSlotBookable(String dateStr, String slotStr) {
+    final slotStart = _parseSlotDateTime(dateStr, slotStr);
+    if (slotStart == null) return false;
+    return slotStart.isAfter(DateTime.now().add(const Duration(minutes: 15)));
+  }
+
+  String _firstBookableSlot(String dateStr, List<String> slots) {
+    for (final s in slots) {
+      if (_isSlotBookable(dateStr, s)) return s;
+    }
+    final suggested = DateTime.now().add(const Duration(minutes: 20));
+    return _formatTimeOfDay(TimeOfDay.fromDateTime(suggested));
+  }
+
   void _openBookAppointmentSheet(BuildContext context) {
     final now = DateTime.now();
     final quickDates = List.generate(3, (i) {
@@ -79,8 +114,10 @@ class DoctorDetailsScreen extends StatelessWidget {
     ];
     DateTime pickedDateTime = now;
     String selectedDate = quickDates.first;
-    String selectedSlot = defaultSlots.first;
-    TimeOfDay pickedTime = const TimeOfDay(hour: 9, minute: 30);
+    String selectedSlot = _firstBookableSlot(selectedDate, defaultSlots);
+    final minAllowedTime = now.add(const Duration(minutes: 20));
+    TimeOfDay pickedTime = TimeOfDay.fromDateTime(minAllowedTime);
+    String? slotError;
     bool isBooking = false;
 
     showModalBottomSheet<void>(
@@ -95,6 +132,8 @@ class DoctorDetailsScreen extends StatelessWidget {
           builder: (ctx, setModalState) {
             final isCustomDate = !quickDates.contains(selectedDate);
             final isCustomTime = !defaultSlots.contains(selectedSlot);
+            final isSelectedSlotValid =
+                _isSlotBookable(selectedDate, selectedSlot);
 
             return Padding(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
@@ -178,6 +217,13 @@ class DoctorDetailsScreen extends StatelessWidget {
                             onSelected: (_) => setModalState(() {
                               selectedDate = quickDates[idx];
                               pickedDateTime = now.add(Duration(days: idx));
+                              slotError = null;
+                              if (!_isSlotBookable(selectedDate, selectedSlot)) {
+                                selectedSlot = _firstBookableSlot(
+                                  selectedDate,
+                                  defaultSlots,
+                                );
+                              }
                             }),
                           ),
                           const SizedBox(width: 8),
@@ -225,6 +271,13 @@ class DoctorDetailsScreen extends StatelessWidget {
                               setModalState(() {
                                 pickedDateTime = picked;
                                 selectedDate = _formatDate(picked);
+                                slotError = null;
+                                if (!_isSlotBookable(selectedDate, selectedSlot)) {
+                                  selectedSlot = _firstBookableSlot(
+                                    selectedDate,
+                                    defaultSlots,
+                                  );
+                                }
                               });
                             }
                           },
@@ -246,10 +299,12 @@ class DoctorDetailsScreen extends StatelessWidget {
                       ),
                       Text(
                         selectedSlot,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0B3B2B),
+                          color: isSelectedSlotValid
+                              ? const Color(0xFF0B3B2B)
+                              : const Color(0xFFDC2626),
                         ),
                       ),
                     ],
@@ -260,20 +315,28 @@ class DoctorDetailsScreen extends StatelessWidget {
                     runSpacing: 8,
                     children: [
                       ...defaultSlots.map((slot) {
-                        final selected = selectedSlot == slot;
+                        final bookable = _isSlotBookable(selectedDate, slot);
+                        final selected = selectedSlot == slot && bookable;
                         return ChoiceChip(
                           label: Text(slot),
                           selected: selected,
                           selectedColor: const Color(0xFF0B3B2B),
+                          disabledColor: const Color(0xFFF1F5F9),
                           labelStyle: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: selected
-                                ? Colors.white
-                                : const Color(0xFF1E293B),
+                            color: !bookable
+                                ? const Color(0xFF94A3B8)
+                                : selected
+                                    ? Colors.white
+                                    : const Color(0xFF1E293B),
                           ),
-                          onSelected: (_) =>
-                              setModalState(() => selectedSlot = slot),
+                          onSelected: bookable
+                              ? (_) => setModalState(() {
+                                  selectedSlot = slot;
+                                  slotError = null;
+                                })
+                              : null,
                         );
                       }),
                       ActionChip(
@@ -295,9 +358,15 @@ class DoctorDetailsScreen extends StatelessWidget {
                           ),
                         ),
                         backgroundColor: isCustomTime
-                            ? const Color(0xFF0B3B2B)
+                            ? (isSelectedSlotValid
+                                ? const Color(0xFF0B3B2B)
+                                : const Color(0xFFDC2626))
                             : const Color(0xFFE8F7F2),
-                        side: const BorderSide(color: Color(0xFF0B3B2B)),
+                        side: BorderSide(
+                          color: isCustomTime && !isSelectedSlotValid
+                              ? const Color(0xFFDC2626)
+                              : const Color(0xFF0B3B2B),
+                        ),
                         onPressed: () async {
                           final picked = await showTimePicker(
                             context: ctx,
@@ -314,23 +383,89 @@ class DoctorDetailsScreen extends StatelessWidget {
                             ),
                           );
                           if (picked != null) {
+                            final candidate = _formatTimeOfDay(picked);
+                            final valid = _isSlotBookable(
+                              selectedDate,
+                              candidate,
+                            );
                             setModalState(() {
                               pickedTime = picked;
-                              selectedSlot = _formatTimeOfDay(picked);
+                              selectedSlot = candidate;
+                              slotError = valid
+                                  ? null
+                                  : 'Selected time ($candidate) is too soon. Pick a time at least 15 minutes from now.';
                             });
                           }
                         },
                       ),
                     ],
                   ),
+                  const SizedBox(height: 8),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: isSelectedSlotValid
+                          ? const Color(0xFFECEFE4)
+                          : const Color(0xFFFEE2E2),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: isSelectedSlotValid
+                            ? const Color(0xFF0B3B2B).withValues(alpha: 0.25)
+                            : const Color(0xFFDC2626).withValues(alpha: 0.4),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          isSelectedSlotValid
+                              ? Icons.check_circle_rounded
+                              : Icons.error_rounded,
+                          size: 16,
+                          color: isSelectedSlotValid
+                              ? const Color(0xFF0B3B2B)
+                              : const Color(0xFFDC2626),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            slotError ??
+                                (isSelectedSlotValid
+                                    ? 'Valid slot ($selectedSlot) — reach reception 15 min early for approval.'
+                                    : 'Selected time ($selectedSlot) is too soon. Pick a time at least 15 minutes from now.'),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: isSelectedSlotValid
+                                  ? const Color(0xFF0B3B2B)
+                                  : const Color(0xFFDC2626),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   const SizedBox(height: 20),
                   SizedBox(
                     height: 48,
                     child: ElevatedButton(
-                      onPressed: isBooking
+                      onPressed: isBooking || !isSelectedSlotValid
                           ? null
                           : () async {
-                              setModalState(() => isBooking = true);
+                              if (!_isSlotBookable(selectedDate, selectedSlot)) {
+                                setModalState(() {
+                                  slotError =
+                                      'Selected time ($selectedSlot) is too soon. Pick a time at least 15 minutes from now.';
+                                });
+                                return;
+                              }
+                              setModalState(() {
+                                isBooking = true;
+                                slotError = null;
+                              });
                               try {
                                 final appt = await PatientService.instance
                                     .bookAppointment(
@@ -342,14 +477,193 @@ class DoctorDetailsScreen extends StatelessWidget {
                                 if (!sheetCtx.mounted) return;
                                 Navigator.of(sheetCtx).pop();
                                 if (!context.mounted) return;
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      'Appointment booked (${appt.code}) for $selectedDate at $selectedSlot',
+                                final slotStart = _parseSlotDateTime(
+                                  selectedDate,
+                                  selectedSlot,
+                                );
+                                final arrivalTime = slotStart != null
+                                    ? _formatTimeOfDay(
+                                        TimeOfDay.fromDateTime(
+                                          slotStart.subtract(
+                                            const Duration(minutes: 15),
+                                          ),
+                                        ),
+                                      )
+                                    : '15 min before $selectedSlot';
+                                await showDialog<void>(
+                                  context: context,
+                                  barrierDismissible: false,
+                                  builder: (dialogCtx) => Dialog(
+                                    backgroundColor: const Color(0xFFFFFDF8),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(24),
                                     ),
-                                    backgroundColor: const Color(0xFF0B3B2B),
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        22,
+                                        24,
+                                        22,
+                                        20,
+                                      ),
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Container(
+                                            width: 68,
+                                            height: 68,
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFFECEFE4),
+                                              shape: BoxShape.circle,
+                                              border: Border.all(
+                                                color: const Color(0xFF0B3B2B),
+                                                width: 2.5,
+                                              ),
+                                            ),
+                                            child: const Icon(
+                                              Icons.event_available_rounded,
+                                              size: 34,
+                                              color: Color(0xFF0B3B2B),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 14),
+                                          const Text(
+                                            'Appointment Booked!',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w900,
+                                              color: Color(0xFF0F291E),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            '${doctor.name} · ${appt.code}',
+                                            textAlign: TextAlign.center,
+                                            style: const TextStyle(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                              color: Color(0xFF0B3B2B),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 14),
+                                          Container(
+                                            width: double.infinity,
+                                            padding: const EdgeInsets.all(14),
+                                            decoration: BoxDecoration(
+                                              color: const Color(0xFFFAF4E6),
+                                              borderRadius:
+                                                  BorderRadius.circular(16),
+                                              border: Border.all(
+                                                color: const Color(0xFFEDE4D3),
+                                              ),
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    const Text(
+                                                      'Reach Reception By',
+                                                      style: TextStyle(
+                                                        fontSize: 12.5,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color: Color(
+                                                          0xFF56665E,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      arrivalTime,
+                                                      style: const TextStyle(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        color: Color(
+                                                          0xFFC8261D,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                                const SizedBox(height: 8),
+                                                Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    const Text(
+                                                      'Doctor Meeting Time',
+                                                      style: TextStyle(
+                                                        fontSize: 12.5,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                        color: Color(
+                                                          0xFF56665E,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Text(
+                                                      '$selectedDate · $selectedSlot',
+                                                      style: const TextStyle(
+                                                        fontSize: 13.5,
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                        color: Color(
+                                                          0xFF0B3B2B,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          const Text(
+                                            'Please reach reception at least 15 minutes early, complete payment, and get your queue approved—otherwise your queue will end automatically.',
+                                            textAlign: TextAlign.center,
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Color(0xFF56665E),
+                                              height: 1.4,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 18),
+                                          SizedBox(
+                                            width: double.infinity,
+                                            height: 46,
+                                            child: ElevatedButton(
+                                              onPressed: () => Navigator.of(
+                                                dialogCtx,
+                                              ).pop(),
+                                              style: ElevatedButton.styleFrom(
+                                                backgroundColor: const Color(
+                                                  0xFF0B3B2B,
+                                                ),
+                                                foregroundColor: Colors.white,
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                ),
+                                              ),
+                                              child: const Text(
+                                                'OK, Got It',
+                                                style: TextStyle(
+                                                  fontSize: 15,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
                                   ),
                                 );
+                                if (!context.mounted) return;
                                 Navigator.of(context).popUntil(
                                   (route) => route.isFirst,
                                 );
