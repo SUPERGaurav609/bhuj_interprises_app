@@ -9,8 +9,10 @@ import '../../core/network/api_client.dart';
 import '../../core/session/session_manager.dart';
 import '../../services/doctor_service.dart';
 import '../../services/patient_service.dart';
+import '../lab/lab_tests_screen.dart';
 import 'consult_doctor_screen.dart';
 import 'our_doctors_screen.dart';
+import 'patient_prescription_screen.dart';
 
 const Color _kCreamBg = Color(0xFFFAF4E6);
 const Color _kCardBg = Color(0xFFFFFDF8);
@@ -390,14 +392,129 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void _openAppointmentBooking() {
+  void _openAppointmentBooking({int modeIndex = 1}) {
     Navigator.of(context)
         .push(
           MaterialPageRoute<void>(
-            builder: (_) => const Scaffold(body: OurDoctorsScreen()),
+            builder: (_) => Scaffold(
+              body: OurDoctorsScreen(initialModeIndex: modeIndex),
+            ),
           ),
         )
         .then((_) => _refreshDashboard());
+  }
+
+  void _openBookLabTest() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const LabTestsScreen(),
+      ),
+    );
+  }
+
+  void _openOrderMedicine() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => const PatientPrescriptionScreen(),
+      ),
+    );
+  }
+
+  void _showBloodBankSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: _kCardBg,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFD6CEC0),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            const Row(
+              children: [
+                CircleAvatar(
+                  radius: 20,
+                  backgroundColor: Color(0xFFFDECEC),
+                  child: Icon(Icons.water_drop_rounded, color: _kCrimsonRed),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '24×7 Blood Bank',
+                        style: TextStyle(
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                          color: _kInkText,
+                        ),
+                      ),
+                      Text(
+                        'Bhuj Enterprises Central Blood Center',
+                        style: TextStyle(fontSize: 12.5, color: _kMutedText),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: _kCreamBg,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: _kCardBorder),
+              ),
+              child: const Text(
+                'Emergency blood availability & donor support:\nHelpline: +91 1800-123-4567\nTiming: Open 24 Hours (Emergency & OPD)',
+                style: TextStyle(
+                  fontSize: 13,
+                  color: _kInkText,
+                  height: 1.5,
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            SizedBox(
+              width: double.infinity,
+              height: 46,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Navigator.pop(ctx);
+                  _callAmbulance();
+                },
+                icon: const Icon(Icons.call_rounded, size: 18),
+                label: const Text(
+                  'Call Emergency Desk',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: _kCrimsonRed,
+                  foregroundColor: Colors.white,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   void _openConsultDoctor() {
@@ -471,7 +588,6 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   @override
   Widget build(BuildContext context) {
     final profile = _profile;
-    final avatarUrl = ApiConfig.resolveMediaUrl(profile?.avatarUrl ?? '');
     final upcomingList = _upcomingAppointments;
     final nextAppointment = _nextAppointment;
     final expectedTurn =
@@ -480,404 +596,654 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         ? profile!.name.trim()
         : SessionManager.instance.currentUser?.fullName ?? 'Patient';
     final firstName = displayName.split(RegExp(r'\s+')).first;
+    final locationLabel =
+        SessionManager.instance.currentUser?.hospitalName.trim().isNotEmpty == true
+            ? SessionManager.instance.currentUser!.hospitalName.trim()
+            : 'Bhuj, Gujarat';
 
     return ColoredBox(
       color: _kCreamBg,
-      child: Stack(
-        children: [
-          Positioned(
-            top: 0,
-            right: 0,
-            child: CustomPaint(
-              size: const Size(210, 128),
-              painter: _TopRightCornerPainter(),
-            ),
-          ),
-          RefreshIndicator(
-            color: _kForestGreen,
-            onRefresh: _refreshDashboard,
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
-              children: [
-                // Top Header Bar
-                Row(
-                  children: [
-                    Image.asset(
-                      'assets/images/bhuj_logo_horizontal.png',
-                      height: 36,
-                      fit: BoxFit.contain,
-                    ),
-                    const Spacer(),
-                    Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        IconButton(
-                          tooltip: 'Queue & notifications',
-                          onPressed: _showQueueBottomSheet,
-                          icon: const Icon(
-                            Icons.notifications_none_rounded,
-                            color: Colors.white,
-                            size: 26,
-                          ),
-                        ),
-                        if (upcomingList.isNotEmpty)
-                          Positioned(
-                            right: 11,
-                            top: 10,
-                            child: Container(
-                              width: 9,
-                              height: 9,
-                              decoration: BoxDecoration(
-                                color: _kCrimsonRed,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: _kForestGreen,
-                                  width: 1.5,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(width: 6),
-                    GestureDetector(
-                      onTap: () => widget.onSwitchTab(3),
-                      child: Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: const Color(0xFF0E4432),
-                          border: Border.all(
-                            color: const Color(0xFF6B9685),
-                            width: 1.5,
-                          ),
-                          image: avatarUrl.isNotEmpty
-                              ? DecorationImage(
-                                  image: NetworkImage(avatarUrl),
-                                  fit: BoxFit.cover,
-                                )
-                              : null,
-                        ),
-                        alignment: Alignment.center,
-                        child: avatarUrl.isEmpty
-                            ? Text(
-                                _initials(displayName),
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 14,
-                                ),
-                              )
-                            : null,
-                      ),
-                    ),
-                  ],
+      child: RefreshIndicator(
+        color: _kForestGreen,
+        onRefresh: _refreshDashboard,
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          children: [
+            // Curved Forest-Green Header
+            Container(
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 24),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFF0E4532), _kForestGreenDark],
                 ),
-                const SizedBox(height: 16),
-
-                // Hero Greeting Card
-                Container(
-                  height: 174,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF0E4532), _kForestGreenDark],
-                    ),
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _kForestGreen.withValues(alpha: 0.22),
-                        blurRadius: 18,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(28),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: _kForestGreen.withValues(alpha: 0.18),
+                    blurRadius: 16,
+                    offset: const Offset(0, 6),
                   ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Stack(
-                    fit: StackFit.expand,
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      CustomPaint(painter: _HeroBannerArtPainter()),
-                      Positioned(
-                        right: -4,
-                        top: 4,
-                        bottom: 4,
-                        child: IgnorePointer(
-                          child: Image.asset(
-                            'assets/images/stethoscope.png',
-                            width: 152,
-                            fit: BoxFit.contain,
-                          ),
-                        ),
+                      const Icon(
+                        Icons.location_on_outlined,
+                        color: Colors.white,
+                        size: 20,
                       ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 18, 128, 18),
+                      const SizedBox(width: 8),
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             const Text(
-                              'Hello,',
+                              'Current location',
                               style: TextStyle(
-                                fontSize: 17,
+                                fontSize: 11.5,
+                                color: Color(0xFFD0E3DA),
                                 fontWeight: FontWeight.w500,
-                                color: Color(0xFFEAF3EE),
-                                height: 1.15,
                               ),
                             ),
-                            const SizedBox(height: 2),
                             Text(
-                              firstName,
+                              locationLabel,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
-                                fontSize: 25,
-                                fontWeight: FontWeight.w800,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
                                 color: Colors.white,
-                                height: 1.15,
                               ),
                             ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              'Your health, our priority',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w400,
-                                color: Color(0xFFD0E3DA),
-                              ),
+                          ],
+                        ),
+                      ),
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          IconButton(
+                            tooltip: 'Queue & notifications',
+                            onPressed: _showQueueBottomSheet,
+                            icon: const Icon(
+                              Icons.notifications_none_rounded,
+                              color: Colors.white,
+                              size: 23,
                             ),
-                            const Spacer(),
-                            Material(
-                              color: _kCreamBg,
-                              borderRadius: BorderRadius.circular(24),
-                              child: InkWell(
-                                onTap: _openConsultDoctor,
-                                borderRadius: BorderRadius.circular(24),
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 15,
-                                    vertical: 8,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        'Consult Doctor',
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w700,
-                                          color: _kForestGreen,
-                                        ),
-                                      ),
-                                      SizedBox(width: 6),
-                                      Icon(
-                                        Icons.arrow_forward_rounded,
-                                        size: 15,
-                                        color: _kForestGreen,
-                                      ),
-                                    ],
+                          ),
+                          if (upcomingList.isNotEmpty)
+                            Positioned(
+                              right: 10,
+                              top: 10,
+                              child: Container(
+                                width: 8.5,
+                                height: 8.5,
+                                decoration: BoxDecoration(
+                                  color: _kCrimsonRed,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: _kForestGreenDark,
+                                    width: 1.5,
                                   ),
                                 ),
                               ),
                             ),
-                          ],
-                        ),
+                        ],
                       ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 16),
-
-                // Single Book Appointment Card
-                _BookAppointmentCard(onTap: _openAppointmentBooking),
-                const SizedBox(height: 22),
-
-                // Health Overview Header
-                Row(
-                  children: [
-                    const Text(
-                      'Health Overview',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: _kInkText,
-                      ),
-                    ),
-                    const Spacer(),
-                    InkWell(
-                      onTap: () => widget.onSwitchTab(1),
-                      borderRadius: BorderRadius.circular(12),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 4,
-                          vertical: 2,
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              'View All',
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w700,
-                                color: _kCrimsonRed,
-                              ),
+                      const SizedBox(width: 4),
+                      Material(
+                        color: _kCardBg,
+                        borderRadius: BorderRadius.circular(24),
+                        child: InkWell(
+                          onTap: _openConsultDoctor,
+                          borderRadius: BorderRadius.circular(24),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 9,
                             ),
-                            SizedBox(width: 4),
-                            Icon(
-                              Icons.arrow_forward_rounded,
-                              size: 16,
-                              color: _kCrimsonRed,
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.phone_in_talk_outlined,
+                                  size: 16,
+                                  color: _kForestGreen,
+                                ),
+                                SizedBox(width: 6),
+                                Text(
+                                  'Consult',
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w800,
+                                    color: _kForestGreen,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-
-                // Health Overview Card
-                _HealthOverviewCard(
-                  upcomingCount: upcomingList.length,
-                  nextAppointment: nextAppointment,
-                  expectedTurnLabel: expectedTurn == null
-                      ? null
-                      : _expectedTurnLabel(context, expectedTurn),
-                  remainingTime: expectedTurn == null
-                      ? null
-                      : _remainingTime(expectedTurn),
-                  isLoading: _isLoadingAppointments,
-                  onTap: nextAppointment != null
-                      ? _showQueueBottomSheet
-                      : _openAppointmentBooking,
-                ),
-                if (nextAppointment != null) ...[
-                  const SizedBox(height: 14),
-                  _LiveQueueTrackerCard(
-                    appointment: nextAppointment,
-                    expectedTurn: expectedTurn,
-                    expectedTurnLabel: expectedTurn == null
-                        ? null
-                        : _expectedTurnLabel(context, expectedTurn),
-                    remainingTime: expectedTurn == null
-                        ? null
-                        : _remainingTime(expectedTurn),
-                    onRefresh: _loadAppointments,
-                    onViewAll: () => widget.onSwitchTab(1),
-                  ),
-                ],
-                const SizedBox(height: 18),
-
-                // Call Ambulance Banner
-                Container(
-                  height: 178,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                      colors: [Color(0xFF0C3E2D), Color(0xFF051E15)],
-                    ),
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: [
-                      BoxShadow(
-                        color: _kForestGreen.withValues(alpha: 0.2),
-                        blurRadius: 16,
-                        offset: const Offset(0, 6),
-                      ),
-                    ],
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      CustomPaint(painter: _AmbulanceBannerArtPainter()),
-                      Positioned(
-                        right: 12,
-                        top: 8,
-                        child: IgnorePointer(
-                          child: Image.asset(
-                            'assets/images/ambulance.png',
-                            width: 144,
-                            height: 102,
-                            fit: BoxFit.contain,
                           ),
                         ),
                       ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  const Text(
+                    'Medi Queue',
+                    style: TextStyle(
+                      fontSize: 27,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      letterSpacing: -0.3,
+                      height: 1.1,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Hello $firstName, how can we help you today?',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13.5,
+                      color: Color(0xFFD0E3DA),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Book Appointment By Card
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                    decoration: BoxDecoration(
+                      color: _kCardBg,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: _kCardBorder),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF4A3B23).withValues(alpha: 0.05),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Book Appointment By',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: _kInkText,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        Row(
                           children: [
-                            const Text(
-                              'Call Ambulance',
-                              style: TextStyle(
-                                fontSize: 21,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
+                            Expanded(
+                              child: _BookingByTile(
+                                icon: Icons.local_hospital_outlined,
+                                label: 'Hospital',
+                                onTap: () => _openAppointmentBooking(modeIndex: 0),
                               ),
                             ),
-                            const SizedBox(height: 6),
-                            const Text(
-                              'Emergency Assistance\n24×7',
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: Color(0xFFD0E3DA),
-                                height: 1.35,
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _BookingByTile(
+                                icon: Icons.medical_services_outlined,
+                                label: 'Doctor',
+                                onTap: () => _openAppointmentBooking(modeIndex: 1),
                               ),
                             ),
-                            const Spacer(),
-                            Align(
-                              alignment: Alignment.bottomRight,
-                              child: Material(
-                                color: _kCrimsonRed,
-                                borderRadius: BorderRadius.circular(24),
-                                elevation: 2,
-                                child: InkWell(
-                                  onTap: _callAmbulance,
-                                  borderRadius: BorderRadius.circular(24),
-                                  child: const Padding(
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 20,
-                                      vertical: 10,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        Icon(
-                                          Icons.call_rounded,
-                                          size: 16,
-                                          color: Colors.white,
-                                        ),
-                                        SizedBox(width: 8),
-                                        Text(
-                                          'Call Now',
-                                          style: TextStyle(
-                                            fontSize: 13.5,
-                                            fontWeight: FontWeight.w700,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: _BookingByTile(
+                                icon: Icons.healing_outlined,
+                                label: 'Specialties',
+                                onTap: () => _openAppointmentBooking(modeIndex: 2),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+
+                  // Your Appointments Card
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: _kCardBg,
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(color: _kCardBorder),
+                      boxShadow: [
+                        BoxShadow(
+                          color: const Color(0xFF4A3B23).withValues(alpha: 0.05),
+                          blurRadius: 12,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Expanded(
+                              child: Text(
+                                'Your Appointments',
+                                style: TextStyle(
+                                  fontSize: 17.5,
+                                  fontWeight: FontWeight.w800,
+                                  color: _kInkText,
+                                ),
+                              ),
+                            ),
+                            InkWell(
+                              onTap: () => widget.onSwitchTab(1),
+                              borderRadius: BorderRadius.circular(10),
+                              child: const Padding(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 4,
+                                  vertical: 2,
+                                ),
+                                child: Text(
+                                  'View All →',
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: _kForestGreen,
                                   ),
                                 ),
                               ),
                             ),
                           ],
                         ),
+                        const SizedBox(height: 12),
+                        Material(
+                          color: const Color(0xFFECEFE4),
+                          borderRadius: BorderRadius.circular(16),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(16),
+                            onTap: nextAppointment != null
+                                ? _showQueueBottomSheet
+                                : () => _openAppointmentBooking(modeIndex: 1),
+                            child: Padding(
+                              padding: const EdgeInsets.all(14),
+                              child: _isLoadingAppointments &&
+                                      nextAppointment == null
+                                  ? const Row(
+                                      children: [
+                                        SizedBox(
+                                          width: 18,
+                                          height: 18,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            color: _kForestGreen,
+                                          ),
+                                        ),
+                                        SizedBox(width: 10),
+                                        Text(
+                                          'Checking your appointments...',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            color: _kMutedText,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : nextAppointment != null
+                                      ? Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                const Text(
+                                                  'UPCOMING',
+                                                  style: TextStyle(
+                                                    fontSize: 11,
+                                                    fontWeight: FontWeight.w800,
+                                                    letterSpacing: 0.6,
+                                                    color: _kForestGreen,
+                                                  ),
+                                                ),
+                                                const Spacer(),
+                                                if (nextAppointment.queuePosition >
+                                                    0)
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 2,
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                      color: _kForestGreen,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                        10,
+                                                      ),
+                                                    ),
+                                                    child: Text(
+                                                      'Queue #${nextAppointment.queuePosition}',
+                                                      style: const TextStyle(
+                                                        fontSize: 10.5,
+                                                        fontWeight:
+                                                            FontWeight.w700,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                            const SizedBox(height: 5),
+                                            Text(
+                                              '${nextAppointment.doctorName} · ${nextAppointment.department}',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w800,
+                                                color: _kInkText,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 3),
+                                            Text(
+                                              '${nextAppointment.date} at ${nextAppointment.time} · Token ${nextAppointment.code}',
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 12.5,
+                                                color: _kMutedText,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                            if (expectedTurn != null) ...[
+                                              const SizedBox(height: 6),
+                                              Text(
+                                                '${_remainingTime(expectedTurn)} (${_expectedTurnLabel(context, expectedTurn)})',
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: _kForestGreen,
+                                                ),
+                                              ),
+                                            ],
+                                          ],
+                                        )
+                                      : const Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'NO UPCOMING VISITS',
+                                              style: TextStyle(
+                                                fontSize: 11,
+                                                fontWeight: FontWeight.w800,
+                                                letterSpacing: 0.6,
+                                                color: _kForestGreen,
+                                              ),
+                                            ),
+                                            SizedBox(height: 4),
+                                            Text(
+                                              'No appointments scheduled yet',
+                                              style: TextStyle(
+                                                fontSize: 14.5,
+                                                fontWeight: FontWeight.w800,
+                                                color: _kInkText,
+                                              ),
+                                            ),
+                                            SizedBox(height: 2),
+                                            Text(
+                                              'Tap here to book your next doctor visit',
+                                              style: TextStyle(
+                                                fontSize: 12.5,
+                                                color: _kMutedText,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  if (nextAppointment != null) ...[
+                    const SizedBox(height: 14),
+                    _LiveQueueTrackerCard(
+                      appointment: nextAppointment,
+                      expectedTurn: expectedTurn,
+                      expectedTurnLabel: expectedTurn == null
+                          ? null
+                          : _expectedTurnLabel(context, expectedTurn),
+                      remainingTime: expectedTurn == null
+                          ? null
+                          : _remainingTime(expectedTurn),
+                      onRefresh: _loadAppointments,
+                      onViewAll: () => widget.onSwitchTab(1),
+                    ),
+                  ],
+                  const SizedBox(height: 14),
+
+                  // 3 Quick Service Cards
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _ServiceQuickTile(
+                          icon: Icons.science_outlined,
+                          label: 'Book Lab Test',
+                          onTap: _openBookLabTest,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _ServiceQuickTile(
+                          icon: Icons.medication_outlined,
+                          label: 'Order Medicine',
+                          onTap: _openOrderMedicine,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: _ServiceQuickTile(
+                          icon: Icons.water_drop_outlined,
+                          label: 'Blood Bank',
+                          onTap: _showBloodBankSheet,
+                        ),
                       ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 14),
+
+                  // Call Ambulance Compact Banner
+                  Material(
+                    color: _kCrimsonRed,
+                    borderRadius: BorderRadius.circular(18),
+                    elevation: 2,
+                    shadowColor: _kCrimsonRed.withValues(alpha: 0.25),
+                    child: InkWell(
+                      onTap: _callAmbulance,
+                      borderRadius: BorderRadius.circular(18),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 14,
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 44,
+                              height: 44,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.local_shipping_rounded,
+                                color: _kCrimsonRed,
+                                size: 23,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            const Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Call Ambulance',
+                                    style: TextStyle(
+                                      fontSize: 16.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'Emergency help · 24×7',
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      color: Color(0xFFFFE4E2),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(
+                              Icons.call_rounded,
+                              color: Colors.white,
+                              size: 22,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BookingByTile extends StatelessWidget {
+  const _BookingByTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: const Color(0xFFECEFE4),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: Container(
+          height: 82,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 22, color: _kForestGreen),
+              const SizedBox(height: 6),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: _kInkText,
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ServiceQuickTile extends StatelessWidget {
+  const _ServiceQuickTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: _kCardBg,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Container(
+          height: 92,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: _kCardBorder),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF4A3B23).withValues(alpha: 0.04),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 26, color: _kForestGreen),
+              const SizedBox(height: 8),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                    color: _kInkText,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -10,16 +10,18 @@ class OurDoctorsScreen extends StatefulWidget {
   const OurDoctorsScreen({
     super.key,
     this.onBack,
+    this.initialModeIndex = 1,
   });
 
   final VoidCallback? onBack;
+  final int initialModeIndex;
 
   @override
   State<OurDoctorsScreen> createState() => _OurDoctorsScreenState();
 }
 
 class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
-  _BookingSearchMode _mode = _BookingSearchMode.doctors;
+  late _BookingSearchMode _mode;
   String _selectedCategory = 'All';
   bool _showSearch = false;
   String _searchQuery = '';
@@ -42,7 +44,15 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
   @override
   void initState() {
     super.initState();
-    _loadDoctors();
+    final clamped = widget.initialModeIndex.clamp(0, _BookingSearchMode.values.length - 1);
+    _mode = _BookingSearchMode.values[clamped];
+    if (_mode == _BookingSearchMode.hospital) {
+      _loadHospitals();
+    } else if (_mode == _BookingSearchMode.diseases) {
+      _loadDiseases();
+    } else {
+      _loadDoctors();
+    }
   }
 
   Future<void> _loadDoctors({String? hospitalId, String? disease}) async {

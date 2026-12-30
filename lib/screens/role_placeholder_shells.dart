@@ -73,65 +73,69 @@ class _PatientShellScreenState extends State<PatientShellScreen> {
                       onBack: () => _switchTab(0),
                       onSwitchTab: _switchTab,
                     ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFFDF8),
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF4A3B23).withValues(alpha: 0.08),
-              blurRadius: 16,
-              offset: const Offset(0, -4),
-            ),
-          ],
-        ),
-        padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
-        child: Row(
-          children: List.generate(items.length, (index) {
-            final item = items[index];
-            final selected = _currentIndex == index;
-            const activeColor = Color(0xFF0B3B2B);
-            const inactiveColor = Color(0xFF4B5E55);
-
-            return Expanded(
-              child: InkWell(
-                onTap: () => _switchTab(index),
-                borderRadius: BorderRadius.circular(14),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const SizedBox(height: 2),
-                    Icon(
-                      selected ? item.activeIcon : item.icon,
-                      color: selected ? activeColor : inactiveColor,
-                      size: 24,
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      item.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 11.5,
-                        fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                        color: selected ? activeColor : inactiveColor,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      height: 3,
-                      width: selected ? 44 : 0,
-                      decoration: BoxDecoration(
-                        color: activeColor,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
-                    ),
-                  ],
-                ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+        child: Container(
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFDF8),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: const Color(0xFFEDE4D3)),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF4A3B23).withValues(alpha: 0.08),
+                blurRadius: 16,
+                offset: const Offset(0, 4),
               ),
-            );
-          }),
+            ],
+          ),
+          padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
+          child: Row(
+            children: List.generate(items.length, (index) {
+              final item = items[index];
+              final selected = _currentIndex == index;
+              const activeColor = Color(0xFF0B3B2B);
+              const inactiveColor = Color(0xFF56665E);
+
+              return Expanded(
+                child: InkWell(
+                  onTap: () => _switchTab(index),
+                  borderRadius: BorderRadius.circular(16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const SizedBox(height: 2),
+                      Icon(
+                        selected ? item.activeIcon : item.icon,
+                        color: selected ? activeColor : inactiveColor,
+                        size: 23,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        item.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 11.2,
+                          fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                          color: selected ? activeColor : inactiveColor,
+                        ),
+                      ),
+                      const SizedBox(height: 5),
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        height: 3,
+                        width: selected ? 36 : 0,
+                        decoration: BoxDecoration(
+                          color: activeColor,
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }),
+          ),
         ),
       ),
     );
