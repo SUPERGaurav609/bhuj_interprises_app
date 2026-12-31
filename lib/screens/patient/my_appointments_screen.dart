@@ -106,6 +106,8 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
       rating: '4.8',
       timeSlot: r.time,
       status: uiStatus,
+      rawStatus: r.status,
+      queueApprovalStatus: r.queueApprovalStatus,
       initials: _initialsOf(r.doctorName),
       avatarUrl: r.doctorAvatarUrl,
       avatarBg: palette.bg,
@@ -446,7 +448,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                                 const SizedBox(width: 14),
                                 const Expanded(
                                   child: Text(
-                                    'Please arrive 10 minutes early for your appointment.',
+                                    'Please arrive 15 minutes early for reception payment & queue approval.',
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
@@ -470,6 +472,9 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
 }
 
 String _queueEstimateLabel(BuildContext context, _PatientAppointment item) {
+  if (item.rawStatus == 'Checked In') {
+    return 'Checked In · Consultation in progress';
+  }
   final expectedTurn = item.expectedTurnAt;
   final expectedTime = expectedTurn == null
       ? null
@@ -694,7 +699,9 @@ class _AppointmentItemCard extends StatelessWidget {
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(
-                            item.status,
+                            item.rawStatus == 'Checked In'
+                                ? 'Checked In'
+                                : item.status,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -885,6 +892,8 @@ class _PatientAppointment {
     required this.rating,
     required this.timeSlot,
     required this.status,
+    this.rawStatus = 'Scheduled',
+    this.queueApprovalStatus = 'Approved',
     required this.initials,
     this.avatarUrl = '',
     required this.avatarBg,
@@ -910,6 +919,8 @@ class _PatientAppointment {
   final String rating;
   final String timeSlot;
   String status;
+  final String rawStatus;
+  final String queueApprovalStatus;
   final String initials;
   final String avatarUrl;
   final Color avatarBg;
@@ -923,10 +934,9 @@ class _PatientAppointment {
   final int estimatedWaitMinutes;
 
   DateTime? get expectedTurnAt {
+    if (rawStatus == 'Checked In') return null;
     final appointmentStart = _parseAppointmentStart(appointmentDate, timeSlot);
     if (appointmentStart == null) return null;
-    final now = DateTime.now();
-    final waitStartsAt = appointmentStart.isAfter(now) ? appointmentStart : now;
-    return waitStartsAt.add(Duration(minutes: estimatedWaitMinutes));
+    return appointmentStart.add(Duration(minutes: estimatedWaitMinutes));
   }
 }

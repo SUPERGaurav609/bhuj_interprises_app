@@ -5,7 +5,7 @@ class ApiConfig {
   /// flutter run --dart-define=API_BASE_URL=https://medical-software-backend.onrender.com/api/v1
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://192.168.29.234:5001/api/v1',
+    defaultValue: 'https://medical-software-backend.onrender.com/api/v1',
   );
 
   static const Duration requestTimeout = Duration(seconds: 30);
@@ -14,6 +14,7 @@ class ApiConfig {
   static const String login = '/auth/login';
   static const String authMe = '/auth/me';
   static const String changePassword = '/auth/change-password';
+  static const String fcmToken = '/auth/fcm-token';
   static const String patientRegister = '/auth/patient/register';
   static const String doctorDashboard = '/doctors/me/dashboard';
   static const String doctorProfile = '/doctors/me/profile';

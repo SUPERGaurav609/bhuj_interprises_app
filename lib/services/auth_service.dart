@@ -1,5 +1,6 @@
 import '../core/config/api_config.dart';
 import '../core/network/api_client.dart';
+import '../core/notifications/fcm_service.dart';
 import '../core/session/session_manager.dart';
 
 class AuthService {
@@ -30,6 +31,7 @@ class AuthService {
 
     final user = AuthUser.fromJson(rawUser);
     await SessionManager.instance.saveSession(token: token, user: user);
+    await FcmService.instance.registerToken();
     return user;
   }
 
@@ -63,10 +65,12 @@ class AuthService {
 
     final user = AuthUser.fromJson(rawUser);
     await SessionManager.instance.saveSession(token: token, user: user);
+    await FcmService.instance.registerToken();
     return user;
   }
 
   Future<void> logout() async {
+    await FcmService.instance.unregisterToken();
     await SessionManager.instance.clear();
   }
 }

@@ -74,6 +74,8 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   static final Set<String> _notifiedApprovalIds = {};
   static final Set<String> _notifiedEarlyReminderIds = {};
   static final Set<String> _notifiedExpiredIds = {};
+  static final Map<String, String> _previousStatusById = {};
+  static final Set<String> _justCheckedInIds = {};
 
   @override
   void initState() {
@@ -256,6 +258,13 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         newlyExpired = appt;
         _notifiedExpiredIds.add(appt.id);
       }
+      final prevStatus = _previousStatusById[appt.id];
+      if (prevStatus != null &&
+          prevStatus.toLowerCase() != 'checked in' &&
+          appt.status.toLowerCase() == 'checked in') {
+        _justCheckedInIds.add(appt.id);
+      }
+      _previousStatusById[appt.id] = appt.status;
       _previousApprovalStatusById[appt.id] = appt.queueApprovalStatus;
     }
 
@@ -659,14 +668,22 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
         next.queueApprovalStatus == 'Expired') {
       return;
     }
+    if (_notifiedTurnAppointmentIds.contains(next.id)) return;
+
+    final now = DateTime.now();
+    final justCheckedIn = _justCheckedInIds.remove(next.id);
     final expectedTurn = _expectedTurn(next);
-    final timeReached =
-        expectedTurn != null && !DateTime.now().isBefore(expectedTurn);
-    final isTurnNow =
-        next.status.toLowerCase() == 'checked in' ||
-        (next.queuePosition > 0 && next.patientsAhead == 0) ||
-        timeReached;
-    if (!isTurnNow || _notifiedTurnAppointmentIds.contains(next.id)) return;
+    final timeJustReached = expectedTurn != null &&
+        !now.isBefore(expectedTurn) &&
+        now.difference(expectedTurn).inMinutes <= 2;
+    final nextInLineFresh = next.queuePosition > 0 &&
+        next.patientsAhead == 0 &&
+        expectedTurn != null &&
+        now.difference(expectedTurn).inMinutes <= 2 &&
+        !now.isBefore(expectedTurn.subtract(const Duration(minutes: 2)));
+
+    final isTurnNow = justCheckedIn || timeJustReached || nextInLineFresh;
+    if (!isTurnNow) return;
 
     _notifiedTurnAppointmentIds.add(next.id);
     _playTurnSound();

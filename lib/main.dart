@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'core/notifications/fcm_service.dart';
 import 'core/session/session_manager.dart';
 import 'screens/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await SessionManager.instance.restoreSession();
+  await FcmService.instance.init();
   runApp(const BhujEnterprisesApp());
 }
 
@@ -31,6 +33,7 @@ class BhujEnterprisesApp extends StatelessWidget {
     return MaterialApp(
       title: 'Bhuj Enterprises',
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: FcmService.scaffoldMessengerKey,
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: colorScheme,
