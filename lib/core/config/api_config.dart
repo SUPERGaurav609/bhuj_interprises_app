@@ -5,7 +5,7 @@ class ApiConfig {
   /// flutter run --dart-define=API_BASE_URL=https://medical-software-backend.onrender.com/api/v1
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://medical-software-backend.onrender.com/api/v1',
+    defaultValue: 'http://189.72.159.80:5006/api/v1',
   );
 
   static const Duration requestTimeout = Duration(seconds: 30);
