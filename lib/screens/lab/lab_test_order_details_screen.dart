@@ -88,7 +88,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -157,7 +157,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
     };
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           _buildHeader(context),
@@ -186,7 +186,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
                     child: ElevatedButton(
                       onPressed: _updating ? null : _advanceAndNavigate,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0B3B2B),
+                        backgroundColor: const Color(0xFF00A878),
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shadowColor: const Color(0x4000A878),
@@ -233,17 +233,17 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
                         },
                         icon: const Icon(
                           Icons.cloud_upload_rounded,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                         label: const Text(
                           'Or Upload Scan / PDF Report',
                           style: TextStyle(
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0B3B2B),
+                            color: Color(0xFF00A878),
                           ),
                         ),
                         style: OutlinedButton.styleFrom(
-                          side: const BorderSide(color: Color(0xFF0B3B2B)),
+                          side: const BorderSide(color: Color(0xFF00A878)),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(24),
                           ),
@@ -256,16 +256,16 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
                     Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFECFDF5),
+                        color: const Color(0xFFE3F7EF),
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: const Color(0xFFA7F3D0)),
+                        border: Border.all(color: const Color(0xFFE3F7EF)),
                       ),
                       child: const Row(
                         children: [
                           Icon(
                             Icons.lock_rounded,
                             size: 18,
-                            color: Color(0xFF0B3B2B),
+                            color: Color(0xFF00A878),
                           ),
                           SizedBox(width: 8),
                           Expanded(
@@ -274,7 +274,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0B3B2B),
+                                color: Color(0xFF00A878),
                               ),
                             ),
                           ),
@@ -298,7 +298,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),
@@ -371,7 +371,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0D0B2B23),
@@ -406,7 +406,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
                   style: const TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -415,7 +415,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
                   style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF47635D),
+                    color: Color(0xFF5C6D70),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -437,7 +437,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x090B2B23),
@@ -461,7 +461,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
           _InfoPairRow(label: 'Doctor', value: order.doctorName),
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 14),
-            child: Divider(height: 1, color: Color(0xFFEDE4D3)),
+            child: Divider(height: 1, color: Color(0xFFE4EFEC)),
           ),
           const _SectionTitleRow(
             icon: Icons.science_rounded,
@@ -504,7 +504,7 @@ class _LabTestOrderDetailsScreenState extends State<LabTestOrderDetailsScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x090B2B23),
@@ -547,7 +547,7 @@ class _TimelineRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color dotColor = switch (state) {
-      _StepState.done => const Color(0xFF0B3B2B),
+      _StepState.done => const Color(0xFF00A878),
       _StepState.active => const Color(0xFFF97316),
       _StepState.pending => const Color(0xFFB6C7C4),
     };
@@ -579,7 +579,7 @@ class _TimelineRow extends StatelessWidget {
                     width: 2.2,
                     margin: const EdgeInsets.symmetric(vertical: 3),
                     color: state == _StepState.done
-                        ? const Color(0xFF0B3B2B)
+                        ? const Color(0xFF00A878)
                         : const Color(0xFFE2ECEA),
                   ),
                 ),
@@ -600,8 +600,8 @@ class _TimelineRow extends StatelessWidget {
                           ? FontWeight.w600
                           : FontWeight.w700,
                       color: state == _StepState.pending
-                          ? const Color(0xFF5D7670)
-                          : const Color(0xFF0F291E),
+                          ? const Color(0xFF5C6D70)
+                          : const Color(0xFF0B1315),
                     ),
                   ),
                   if (time.isNotEmpty)
@@ -610,7 +610,7 @@ class _TimelineRow extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF47635D),
+                        color: Color(0xFF5C6D70),
                       ),
                     ),
                 ],
@@ -637,10 +637,10 @@ class _SectionTitleRow extends StatelessWidget {
           width: 28,
           height: 28,
           decoration: BoxDecoration(
-            color: const Color(0xFFECEFE4),
+            color: const Color(0xFFE3F7EF),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(icon, size: 17, color: const Color(0xFF0B3B2B)),
+          child: Icon(icon, size: 17, color: const Color(0xFF00A878)),
         ),
         const SizedBox(width: 10),
         Text(
@@ -648,7 +648,7 @@ class _SectionTitleRow extends StatelessWidget {
           style: const TextStyle(
             fontSize: 15.5,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F291E),
+            color: Color(0xFF0B1315),
           ),
         ),
       ],
@@ -674,7 +674,7 @@ class _InfoPairRow extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF5D7670),
+              color: Color(0xFF5C6D70),
             ),
           ),
         ),
@@ -683,7 +683,7 @@ class _InfoPairRow extends StatelessWidget {
           style: TextStyle(
             fontSize: 13.5,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF5D7670),
+            color: Color(0xFF5C6D70),
           ),
         ),
         Expanded(
@@ -692,7 +692,7 @@ class _InfoPairRow extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0F2922),
+              color: Color(0xFF0B1315),
             ),
           ),
         ),

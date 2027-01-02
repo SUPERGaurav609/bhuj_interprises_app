@@ -57,7 +57,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Profile photo updated successfully'),
-          backgroundColor: Color(0xFF0B3B2B),
+          backgroundColor: Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -104,7 +104,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                 width: 42,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFD3E2DF),
+                  color: const Color(0xFFE4EFEC),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -115,7 +115,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
               style: const TextStyle(
                 fontSize: 17.5,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F291E),
+                color: Color(0xFF0B1315),
               ),
             ),
             const SizedBox(height: 14),
@@ -131,7 +131,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF5D7670),
+                          color: Color(0xFF5C6D70),
                         ),
                       ),
                     ),
@@ -141,7 +141,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                         style: const TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F2922),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                     ),
@@ -169,9 +169,9 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
     final avatarUrl = ApiConfig.resolveMediaUrl(user?.avatarUrl ?? '');
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: RefreshIndicator(
-        color: const Color(0xFF0B3B2B),
+        color: const Color(0xFF00A878),
         onRefresh: _loadProfile,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -200,9 +200,9 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                               end: Alignment.bottomCenter,
                               stops: const [0.0, 0.58, 1.0],
                               colors: [
-                                const Color(0xFF007A5B).withValues(alpha: 0.25),
+                                const Color(0xFF008F6B).withValues(alpha: 0.25),
                                 Colors.transparent,
-                                const Color(0xFFFAF4E6),
+                                const Color(0xFFF0F7F5),
                               ],
                             ),
                           ),
@@ -294,7 +294,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                               ? const Center(
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2.5,
-                                    color: Color(0xFF0B3B2B),
+                                    color: Color(0xFF00A878),
                                   ),
                                 )
                               : avatarUrl.isNotEmpty
@@ -324,7 +324,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                               width: 30,
                               height: 30,
                               decoration: BoxDecoration(
-                                color: const Color(0xFF0B3B2B),
+                                color: const Color(0xFF00A878),
                                 shape: BoxShape.circle,
                                 border:
                                     Border.all(color: Colors.white, width: 2),
@@ -348,7 +348,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
               const SizedBox(height: 3),
@@ -357,7 +357,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                 style: const TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF47635D),
+                  color: Color(0xFF5C6D70),
                 ),
               ),
               const SizedBox(height: 8),
@@ -373,7 +373,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                   children: [
                     const CircleAvatar(
                       radius: 4,
-                      backgroundColor: Color(0xFF0B3B2B),
+                      backgroundColor: Color(0xFF00A878),
                     ),
                     const SizedBox(width: 6),
                     Text(
@@ -381,7 +381,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                   ],
@@ -394,7 +394,7 @@ class _LabProfileScreenState extends State<LabProfileScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(22),
-                    border: Border.all(color: const Color(0xFFEDE4D3)),
+                    border: Border.all(color: const Color(0xFFE4EFEC)),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x0D0B2B23),
@@ -505,7 +505,7 @@ class _ProfileMenuRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = isDestructive
         ? const Color(0xFFDC2626)
-        : const Color(0xFF0F2922);
+        : const Color(0xFF0B1315);
 
     return InkWell(
       onTap: onTap,

@@ -243,7 +243,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           content: Text(
@@ -286,7 +286,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                     style: const TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -327,7 +327,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                               '${o.orderCode} · ${o.patientName} (${o.status})',
                             ),
                             selected: sel,
-                            selectedColor: const Color(0xFF0B3B2B),
+                            selectedColor: const Color(0xFF00A878),
                             labelStyle: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -348,7 +348,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFEDE4D3)),
+                    border: Border.all(color: const Color(0xFFE4EFEC)),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x0B0B2B23),
@@ -377,7 +377,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0B3B2B),
+                                color: Color(0xFF00A878),
                               ),
                             ),
                           ),
@@ -387,7 +387,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                         decoration: InputDecoration(
                           labelText: 'Patient Name *',
                           filled: true,
-                          fillColor: const Color(0xFFF7FBFA),
+                          fillColor: const Color(0xFFF0F7F5),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -399,7 +399,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                         decoration: InputDecoration(
                           labelText: 'Test Name *',
                           filled: true,
-                          fillColor: const Color(0xFFF7FBFA),
+                          fillColor: const Color(0xFFF0F7F5),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                           ),
@@ -411,7 +411,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                           final sel = _resultSummary == s;
                           final activeColor = s == 'Abnormal'
                               ? const Color(0xFFDC2626)
-                              : const Color(0xFF0B3B2B);
+                              : const Color(0xFF00A878);
                           return Expanded(
                             child: Padding(
                               padding: EdgeInsets.only(
@@ -428,12 +428,12 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                                   decoration: BoxDecoration(
                                     color: sel
                                         ? activeColor
-                                        : const Color(0xFFFAF4E6),
+                                        : const Color(0xFFF0F7F5),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                       color: sel
                                           ? activeColor
-                                          : const Color(0xFFDCEAE6),
+                                          : const Color(0xFFE4EFEC),
                                     ),
                                   ),
                                   child: FittedBox(
@@ -475,13 +475,13 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                                   ),
                                   decoration: BoxDecoration(
                                     color: sel
-                                        ? const Color(0xFF0D9488)
-                                        : const Color(0xFFFAF4E6),
+                                        ? const Color(0xFF0F766E)
+                                        : const Color(0xFFF0F7F5),
                                     borderRadius: BorderRadius.circular(12),
                                     border: Border.all(
                                       color: sel
-                                          ? const Color(0xFF0D9488)
-                                          : const Color(0xFFDCEAE6),
+                                          ? const Color(0xFF0F766E)
+                                          : const Color(0xFFE4EFEC),
                                     ),
                                   ),
                                   child: FittedBox(
@@ -515,7 +515,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFEDE4D3)),
+                    border: Border.all(color: const Color(0xFFE4EFEC)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -525,7 +525,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F291E),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -536,7 +536,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                         decoration: InputDecoration(
                           hintText: 'Enter clinical findings or remarks...',
                           filled: true,
-                          fillColor: const Color(0xFFF7FBFA),
+                          fillColor: const Color(0xFFF0F7F5),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(14),
                           ),
@@ -563,7 +563,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
                       ),
                     ),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF009B72),
+                      backgroundColor: const Color(0xFF009B70),
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(26),
@@ -579,11 +579,11 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
     );
 
     if (widget.onBack != null) {
-      return ColoredBox(color: const Color(0xFFFAF4E6), child: content);
+      return ColoredBox(color: const Color(0xFFF0F7F5), child: content);
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: content,
     );
   }
@@ -595,7 +595,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),
@@ -658,7 +658,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
               style: TextStyle(
                 fontSize: 15.5,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F291E),
+                color: Color(0xFF0B1315),
               ),
             ),
             TextButton.icon(
@@ -666,7 +666,7 @@ class _ResultEntryScreenState extends State<ResultEntryScreen> {
               icon: const Icon(Icons.add_circle_outline_rounded, size: 18),
               label: const Text('Add Row'),
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF0B3B2B),
+                foregroundColor: const Color(0xFF00A878),
               ),
             ),
           ],

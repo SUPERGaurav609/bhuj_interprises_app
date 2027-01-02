@@ -90,7 +90,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           content: Text('Order ${updated.orderCode} moved to $nextStage'),
         ),
       );
@@ -122,28 +122,28 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
               style: const TextStyle(
                 fontSize: 16.5,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F291E),
+                color: Color(0xFF0B1315),
               ),
             ),
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFFAF4E6),
+                color: const Color(0xFFF0F7F5),
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: const Color(0xFFDDECE8)),
               ),
               child: const Icon(
                 Icons.qr_code_2_rounded,
                 size: 132,
-                color: Color(0xFF0F2922),
+                color: Color(0xFF0B1315),
               ),
             ),
             const SizedBox(height: 12),
             const Text(
               'Scan to verify specimen tracking & lab batch',
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF5D7670)),
+              style: TextStyle(fontSize: 12.5, color: Color(0xFF5C6D70)),
             ),
             const SizedBox(height: 16),
             SizedBox(
@@ -151,7 +151,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
               child: ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF009B72),
+                  backgroundColor: const Color(0xFF009B70),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(
@@ -176,7 +176,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
     final activeIdx = _activeStep;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           _buildHeader(context),
@@ -194,7 +194,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                   return ChoiceChip(
                     label: Text('${o.orderCode} · ${o.patientName}'),
                     selected: sel,
-                    selectedColor: const Color(0xFF0B3B2B),
+                    selectedColor: const Color(0xFF00A878),
                     labelStyle: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -209,7 +209,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
           Expanded(
             child: _loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+                    child: CircularProgressIndicator(color: Color(0xFF00A878)),
                   )
                 : current == null
                     ? const Center(
@@ -219,7 +219,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                         ),
                       )
                     : RefreshIndicator(
-                        color: const Color(0xFF0B3B2B),
+                        color: const Color(0xFF00A878),
                         onRefresh: _loadOrders,
                         child: SingleChildScrollView(
                           physics: const AlwaysScrollableScrollPhysics(),
@@ -230,7 +230,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(24),
                               border:
-                                  Border.all(color: const Color(0xFFEDE4D3)),
+                                  Border.all(color: const Color(0xFFE4EFEC)),
                               boxShadow: const [
                                 BoxShadow(
                                   color: Color(0x0D0B2B23),
@@ -279,7 +279,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                                           _updating ? null : _advanceStage,
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor:
-                                            const Color(0xFF0B3B2B),
+                                            const Color(0xFF00A878),
                                         foregroundColor: Colors.white,
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -327,7 +327,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                                       ),
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor:
-                                            const Color(0xFF0B3B2B),
+                                            const Color(0xFF00A878),
                                         foregroundColor: Colors.white,
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -354,18 +354,18 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                                       icon: const Icon(
                                         Icons.cloud_upload_rounded,
                                         size: 19,
-                                        color: Color(0xFF0B3B2B),
+                                        color: Color(0xFF00A878),
                                       ),
                                       label: const Text(
                                         'Upload Report Scan / PDF',
                                         style: TextStyle(
                                           fontWeight: FontWeight.w700,
-                                          color: Color(0xFF0B3B2B),
+                                          color: Color(0xFF00A878),
                                         ),
                                       ),
                                       style: OutlinedButton.styleFrom(
                                         side: const BorderSide(
-                                          color: Color(0xFF0B3B2B),
+                                          color: Color(0xFF00A878),
                                         ),
                                         shape: RoundedRectangleBorder(
                                           borderRadius:
@@ -379,10 +379,10 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(12),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFECFDF5),
+                                      color: const Color(0xFFE3F7EF),
                                       borderRadius: BorderRadius.circular(14),
                                       border: Border.all(
-                                        color: const Color(0xFFA7F3D0),
+                                        color: const Color(0xFFE3F7EF),
                                       ),
                                     ),
                                     child: const Row(
@@ -390,7 +390,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                                         Icon(
                                           Icons.lock_rounded,
                                           size: 18,
-                                          color: Color(0xFF0B3B2B),
+                                          color: Color(0xFF00A878),
                                         ),
                                         SizedBox(width: 8),
                                         Expanded(
@@ -399,7 +399,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                                             style: TextStyle(
                                               fontSize: 12.5,
                                               fontWeight: FontWeight.w700,
-                                              color: Color(0xFF0B3B2B),
+                                              color: Color(0xFF00A878),
                                             ),
                                           ),
                                         ),
@@ -425,7 +425,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),
@@ -530,7 +530,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF5D7670),
+                        color: Color(0xFF5C6D70),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -541,7 +541,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                       style: const TextStyle(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                       ),
                     ),
                   ],
@@ -557,7 +557,7 @@ class _SpecimenPipelineScreenState extends State<SpecimenPipelineScreen> {
                 child: const Icon(
                   Icons.qr_code_2_rounded,
                   size: 38,
-                  color: Color(0xFF0F2922),
+                  color: Color(0xFF0B1315),
                 ),
               ),
             ],
@@ -586,7 +586,7 @@ class _PipelineStepRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Color circleColor = switch (state) {
-      _PipelineState.done => const Color(0xFF009B72),
+      _PipelineState.done => const Color(0xFF009B70),
       _PipelineState.active => const Color(0xFF1D72F3),
       _PipelineState.pending => const Color(0xFFC5D2D9),
     };
@@ -598,7 +598,7 @@ class _PipelineStepRow extends StatelessWidget {
     };
 
     final Color lineColor = switch (state) {
-      _PipelineState.done => const Color(0xFF0B3B2B),
+      _PipelineState.done => const Color(0xFF00A878),
       _PipelineState.active => const Color(0xFF9EC3FA),
       _PipelineState.pending => const Color(0xFFE2ECEE),
     };
@@ -643,8 +643,8 @@ class _PipelineStepRow extends StatelessWidget {
                           ? FontWeight.w600
                           : FontWeight.w800,
                       color: state == _PipelineState.pending
-                          ? const Color(0xFF5D7670)
-                          : const Color(0xFF0F291E),
+                          ? const Color(0xFF5C6D70)
+                          : const Color(0xFF0B1315),
                     ),
                   ),
                   if (subtitle.isNotEmpty) ...[
@@ -658,7 +658,7 @@ class _PipelineStepRow extends StatelessWidget {
                             : FontWeight.w500,
                         color: state == _PipelineState.active
                             ? const Color(0xFF1D72F3)
-                            : const Color(0xFF5D7670),
+                            : const Color(0xFF5C6D70),
                       ),
                     ),
                   ],

@@ -67,7 +67,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
               const SizedBox(height: 14),
@@ -76,10 +76,10 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                 decoration: InputDecoration(
                   hintText: 'Medicine Name (e.g. Azithromycin 500mg)',
                   filled: true,
-                  fillColor: const Color(0xFFF8FCFA),
+                  fillColor: const Color(0xFFF0F7F5),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFD9E4E2)),
+                    borderSide: const BorderSide(color: Color(0xFFE4EFEC)),
                   ),
                 ),
               ),
@@ -89,10 +89,10 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                 decoration: InputDecoration(
                   hintText: 'Dosage (e.g. 1 Tablet - Once a Day)',
                   filled: true,
-                  fillColor: const Color(0xFFF8FCFA),
+                  fillColor: const Color(0xFFF0F7F5),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFD9E4E2)),
+                    borderSide: const BorderSide(color: Color(0xFFE4EFEC)),
                   ),
                 ),
               ),
@@ -107,7 +107,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                     Navigator.of(ctx).pop(_MedicineItem(name: n, dosage: d));
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0B3B2B),
+                    backgroundColor: const Color(0xFF00A878),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -148,7 +148,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -158,7 +158,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -181,9 +181,9 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFAF4E6),
+                      color: const Color(0xFFF0F7F5),
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                     ),
                     child: Row(
                       children: [
@@ -194,7 +194,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                             color: p.avatarBg,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFD0ECE4),
+                              color: const Color(0xFFE3F7EF),
                               width: 1.5,
                             ),
                           ),
@@ -218,7 +218,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                                 style: const TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -243,7 +243,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                     style: TextStyle(
                       fontSize: 15.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -258,7 +258,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(14),
-                        border: Border.all(color: const Color(0xFFEDE4D3)),
+                        border: Border.all(color: const Color(0xFFE4EFEC)),
                       ),
                       child: Row(
                         children: [
@@ -266,13 +266,13 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                             width: 38,
                             height: 38,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFECEFE4),
+                              color: const Color(0xFFE3F7EF),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: const Icon(
                               Icons.medication_rounded,
                               size: 22,
-                              color: Color(0xFF0B3B2B),
+                              color: Color(0xFF00A878),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -285,7 +285,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                                   style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF0F291E),
+                                    color: Color(0xFF0B1315),
                                   ),
                                 ),
                                 const SizedBox(height: 2),
@@ -323,18 +323,18 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                       icon: const Icon(
                         Icons.add_rounded,
                         size: 20,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                       label: const Text(
                         'Add Medicine',
                         style: TextStyle(
                           fontSize: 14.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                       ),
                       style: OutlinedButton.styleFrom(
-                        backgroundColor: const Color(0xFFEBF7F3),
+                        backgroundColor: const Color(0xFFE3F7EF),
                         side: const BorderSide(
                           color: Color(0xFFCDE6DF),
                           width: 1,
@@ -353,7 +353,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -375,14 +375,14 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: const BorderSide(
-                          color: Color(0xFFD9E4E2),
+                          color: Color(0xFFE4EFEC),
                           width: 1.1,
                         ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: const BorderSide(
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                           width: 1.5,
                         ),
                       ),
@@ -396,7 +396,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -412,14 +412,14 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: const BorderSide(
-                          color: Color(0xFFD9E4E2),
+                          color: Color(0xFFE4EFEC),
                           width: 1.1,
                         ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(14),
                         borderSide: const BorderSide(
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                           width: 1.5,
                         ),
                       ),
@@ -506,7 +506,7 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                                 const SnackBar(
                                   content: Text(
                                       'Prescription generated & saved successfully'),
-                                  backgroundColor: Color(0xFF0B3B2B),
+                                  backgroundColor: Color(0xFF00A878),
                                 ),
                               );
                               Navigator.of(context).push(
@@ -528,11 +528,11 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                             }
                           },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0B3B2B),
+                      backgroundColor: const Color(0xFF00A878),
                       foregroundColor: Colors.white,
                       elevation: 3,
                       shadowColor:
-                          const Color(0xFF0B3B2B).withValues(alpha: 0.3),
+                          const Color(0xFF00A878).withValues(alpha: 0.3),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
                       ),
@@ -566,27 +566,27 @@ class _PrescriptionScreenState extends State<PrescriptionScreen> {
                           content: Text(
                             'Preparing A4 print for ${p.patientName}...',
                           ),
-                          backgroundColor: const Color(0xFF0B3B2B),
+                          backgroundColor: const Color(0xFF00A878),
                         ),
                       );
                     },
                     icon: const Icon(
                       Icons.print_rounded,
                       size: 20,
-                      color: Color(0xFF0B3B2B),
+                      color: Color(0xFF00A878),
                     ),
                     label: const Text(
                       'Print Prescription',
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                     style: OutlinedButton.styleFrom(
                       backgroundColor: const Color(0xFFF4FAF8),
                       side: const BorderSide(
-                        color: Color(0xFFD6E5E1),
+                        color: Color(0xFFE4EFEC),
                         width: 1.1,
                       ),
                       shape: RoundedRectangleBorder(

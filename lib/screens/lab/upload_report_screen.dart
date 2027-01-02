@@ -156,7 +156,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
       setState(() => _uploading = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
           content: Text(
             'Published ${created.reportCode} for ${created.patientName}',
@@ -193,14 +193,14 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           _buildHeader(context),
           Expanded(
             child: _loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+                    child: CircularProgressIndicator(color: Color(0xFF00A878)),
                   )
                 : SingleChildScrollView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
@@ -213,7 +213,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                             style: const TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                           const SizedBox(height: 8),
@@ -258,7 +258,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                       '${o.orderCode} · ${o.patientName} (${o.status})',
                                     ),
                                     selected: sel,
-                                    selectedColor: const Color(0xFF0B3B2B),
+                                    selectedColor: const Color(0xFF00A878),
                                     labelStyle: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,
@@ -279,7 +279,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0xFFEDE4D3)),
+                            border: Border.all(color: const Color(0xFFE4EFEC)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -289,7 +289,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                 decoration: InputDecoration(
                                   labelText: 'Patient Name *',
                                   filled: true,
-                                  fillColor: const Color(0xFFF7FBFA),
+                                  fillColor: const Color(0xFFF0F7F5),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -301,7 +301,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                 decoration: InputDecoration(
                                   labelText: 'Test Name *',
                                   filled: true,
-                                  fillColor: const Color(0xFFF7FBFA),
+                                  fillColor: const Color(0xFFF0F7F5),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -314,7 +314,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                   final sel = _resultSummary == s;
                                   final activeColor = s == 'Abnormal'
                                       ? const Color(0xFFDC2626)
-                                      : const Color(0xFF0B3B2B);
+                                      : const Color(0xFF00A878);
                                   return Expanded(
                                     child: Padding(
                                       padding: EdgeInsets.only(
@@ -333,13 +333,13 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                           decoration: BoxDecoration(
                                             color: sel
                                                 ? activeColor
-                                                : const Color(0xFFFAF4E6),
+                                                : const Color(0xFFF0F7F5),
                                             borderRadius:
                                                 BorderRadius.circular(12),
                                             border: Border.all(
                                               color: sel
                                                   ? activeColor
-                                                  : const Color(0xFFDCEAE6),
+                                                  : const Color(0xFFE4EFEC),
                                             ),
                                           ),
                                           child: FittedBox(
@@ -371,7 +371,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                     color: const Color(0xFFF2FBF8),
                                     borderRadius: BorderRadius.circular(16),
                                     border: Border.all(
-                                      color: const Color(0xFF0B3B2B),
+                                      color: const Color(0xFF00A878),
                                     ),
                                   ),
                                   child: Row(
@@ -386,7 +386,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                         ),
                                         child: const Icon(
                                           Icons.add_photo_alternate_rounded,
-                                          color: Color(0xFF0B3B2B),
+                                          color: Color(0xFF00A878),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
@@ -402,7 +402,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                               style: const TextStyle(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w700,
-                                                color: Color(0xFF0F291E),
+                                                color: Color(0xFF0B1315),
                                               ),
                                             ),
                                             Text(
@@ -413,7 +413,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                               overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
                                                 fontSize: 12,
-                                                color: Color(0xFF5D7670),
+                                                color: Color(0xFF5C6D70),
                                               ),
                                             ),
                                           ],
@@ -431,7 +431,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                 decoration: InputDecoration(
                                   labelText: 'Findings & Summary',
                                   filled: true,
-                                  fillColor: const Color(0xFFF7FBFA),
+                                  fillColor: const Color(0xFFF0F7F5),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                   ),
@@ -457,7 +457,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                     ),
                                   ),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xFF009B72),
+                                    backgroundColor: const Color(0xFF009B70),
                                     foregroundColor: Colors.white,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(25),
@@ -475,7 +475,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -487,7 +487,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(16),
                                 border:
-                                    Border.all(color: const Color(0xFFEDE4D3)),
+                                    Border.all(color: const Color(0xFFE4EFEC)),
                               ),
                               child: Row(
                                 children: [
@@ -495,12 +495,12 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                     width: 40,
                                     height: 40,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFECEFE4),
+                                      color: const Color(0xFFE3F7EF),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: const Icon(
                                       Icons.description_rounded,
-                                      color: Color(0xFF0B3B2B),
+                                      color: Color(0xFF00A878),
                                     ),
                                   ),
                                   const SizedBox(width: 12),
@@ -514,7 +514,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                           style: const TextStyle(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w700,
-                                            color: Color(0xFF0F291E),
+                                            color: Color(0xFF0B1315),
                                           ),
                                         ),
                                         Text(
@@ -533,7 +533,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                       vertical: 4,
                                     ),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFDCFCE7),
+                                      color: const Color(0xFFE3F7EF),
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: Text(
@@ -541,7 +541,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
                                       style: const TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w700,
-                                        color: Color(0xFF15803D),
+                                        color: Color(0xFF047857),
                                       ),
                                     ),
                                   ),
@@ -565,7 +565,7 @@ class _UploadReportScreenState extends State<UploadReportScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),

@@ -85,7 +85,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
               const SizedBox(height: 14),
@@ -134,9 +134,9 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
     final hasAlerts = _orders.any((o) => o.status == 'Requested');
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: RefreshIndicator(
-        color: const Color(0xFF0B3B2B),
+        color: const Color(0xFF00A878),
         onRefresh: _loadData,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
@@ -155,7 +155,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                       gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
-                        colors: [Color(0xFF0B3B2B), Color(0xFF14533D)],
+                        colors: [Color(0xFF00A878), Color(0xFF14533D)],
                       ),
                       borderRadius: BorderRadius.vertical(
                         bottom: Radius.circular(26),
@@ -195,7 +195,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 1.8,
-                                    color: Color(0xFFECEFE4),
+                                    color: Color(0xFFE3F7EF),
                                   ),
                                 ),
                               ],
@@ -238,7 +238,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF0B3B2B)
+                            color: const Color(0xFF00A878)
                                 .withValues(alpha: 0.12),
                             blurRadius: 18,
                             offset: const Offset(0, 8),
@@ -292,7 +292,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                                   style: const TextStyle(
                                     fontSize: 19,
                                     fontWeight: FontWeight.w800,
-                                    color: Color(0xFF0F291E),
+                                    color: Color(0xFF0B1315),
                                     height: 1.2,
                                   ),
                                 ),
@@ -339,8 +339,8 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                         Expanded(
                           child: _StatCard(
                             icon: Icons.history_rounded,
-                            iconColor: const Color(0xFF009B72),
-                            iconBg: const Color(0xFFE2F7F0),
+                            iconColor: const Color(0xFF009B70),
+                            iconBg: const Color(0xFFE3F7EF),
                             count: '$_processingCount',
                             label: 'Processing',
                             onTap: () => widget.onSwitchTab(1),
@@ -387,10 +387,10 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFEDE4D3)),
+                    border: Border.all(color: const Color(0xFFE4EFEC)),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF0B3B2B).withValues(alpha: 0.05),
+                        color: const Color(0xFF00A878).withValues(alpha: 0.05),
                         blurRadius: 14,
                         offset: const Offset(0, 6),
                       ),
@@ -406,7 +406,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                           GestureDetector(
@@ -416,7 +416,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0B3B2B),
+                                color: Color(0xFF00A878),
                               ),
                             ),
                           ),
@@ -428,8 +428,8 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                           Expanded(
                             child: _QuickActionCard(
                               icon: Icons.assignment_rounded,
-                              iconColor: const Color(0xFF0B3B2B),
-                              iconBg: const Color(0xFFECEFE4),
+                              iconColor: const Color(0xFF00A878),
+                              iconBg: const Color(0xFFE3F7EF),
                               cardTint: const Color(0xFFF6FCF9),
                               label: 'Test Orders',
                               onTap: () => widget.onSwitchTab(1),
@@ -500,7 +500,7 @@ class _LabHomeScreenState extends State<LabHomeScreen> {
                           Expanded(
                             child: _QuickActionCard(
                               icon: Icons.biotech_rounded,
-                              iconColor: const Color(0xFF0D9488),
+                              iconColor: const Color(0xFF0F766E),
                               iconBg: const Color(0xFFCCFBF1),
                               cardTint: const Color(0xFFF4FDFB),
                               label: 'Lab Catalog\n& Book Test',
@@ -556,10 +556,10 @@ class _StatCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 13),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFEDE4D3)),
+            border: Border.all(color: const Color(0xFFE4EFEC)),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF0B3B2B).withValues(alpha: 0.04),
+                color: const Color(0xFF00A878).withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 4),
               ),
@@ -586,7 +586,7 @@ class _StatCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                         height: 1.1,
                       ),
                     ),
@@ -669,7 +669,7 @@ class _QuickActionCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F2922),
+                  color: Color(0xFF0B1315),
                   height: 1.18,
                 ),
               ),
@@ -697,7 +697,7 @@ class _LabNoticeTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF4E6),
+        color: const Color(0xFFF0F7F5),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: const Color(0xFFE2F0EC)),
       ),
@@ -707,10 +707,10 @@ class _LabNoticeTile extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFECEFE4),
+              color: const Color(0xFFE3F7EF),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, size: 20, color: const Color(0xFF0B3B2B)),
+            child: Icon(icon, size: 20, color: const Color(0xFF00A878)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -722,7 +722,7 @@ class _LabNoticeTile extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const SizedBox(height: 2),

@@ -101,7 +101,7 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -111,7 +111,7 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -184,7 +184,7 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -203,7 +203,7 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                       const Icon(
                         Icons.phone_in_talk_rounded,
                         size: 16,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                       const SizedBox(width: 6),
                       Text(
@@ -271,7 +271,7 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                         padding: EdgeInsets.symmetric(vertical: 28),
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: Color(0xFF0B3B2B),
+                            color: Color(0xFF00A878),
                           ),
                         ),
                       )
@@ -315,10 +315,10 @@ class _PatientDetailsScreenState extends State<PatientDetailsScreen> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B3B2B),
+                  backgroundColor: const Color(0xFF00A878),
                   foregroundColor: Colors.white,
                   elevation: 3,
-                  shadowColor: const Color(0xFF0B3B2B).withValues(alpha: 0.3),
+                  shadowColor: const Color(0xFF00A878).withValues(alpha: 0.3),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -357,17 +357,17 @@ class _SegmentTab extends StatelessWidget {
       child: Container(
         height: 44,
         decoration: BoxDecoration(
-          color: selected ? Colors.white : const Color(0xFFF1F6F5),
+          color: selected ? Colors.white : const Color(0xFFF0F7F5),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
             color: selected
-                ? const Color(0xFFD6E5E1)
+                ? const Color(0xFFE4EFEC)
                 : const Color(0xFFE7F0EE),
           ),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF0B3B2B).withValues(alpha: 0.05),
+                    color: const Color(0xFF00A878).withValues(alpha: 0.05),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -383,7 +383,7 @@ class _SegmentTab extends StatelessWidget {
                 fontSize: 14.5,
                 fontWeight: FontWeight.w700,
                 color: selected
-                    ? const Color(0xFF0B3B2B)
+                    ? const Color(0xFF00A878)
                     : const Color(0xFF1E293B),
               ),
             ),
@@ -395,7 +395,7 @@ class _SegmentTab extends StatelessWidget {
                 child: Container(
                   height: 3,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0B3B2B),
+                    color: const Color(0xFF00A878),
                     borderRadius: BorderRadius.circular(3),
                   ),
                 ),
@@ -426,13 +426,13 @@ class _InfoRow extends StatelessWidget {
           width: 44,
           height: 44,
           decoration: BoxDecoration(
-            color: const Color(0xFFEBF7F3),
+            color: const Color(0xFFE3F7EF),
             borderRadius: BorderRadius.circular(13),
           ),
           child: Icon(
             icon,
             size: 21,
-            color: const Color(0xFF0B3B2B),
+            color: const Color(0xFF00A878),
           ),
         ),
         const SizedBox(width: 14),
@@ -454,7 +454,7 @@ class _InfoRow extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
             ],
@@ -476,9 +476,9 @@ class _HistoryCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: const Color(0xFFF8FCFA),
+        color: const Color(0xFFF0F7F5),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -491,7 +491,7 @@ class _HistoryCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
               Text(
@@ -499,7 +499,7 @@ class _HistoryCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF0B3B2B),
+                  color: Color(0xFF00A878),
                 ),
               ),
             ],

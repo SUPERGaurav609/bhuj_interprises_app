@@ -146,7 +146,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                       width: 42,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: const Color(0xFFD3E2DF),
+                        color: const Color(0xFFE4EFEC),
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -157,7 +157,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 16.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -177,7 +177,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F291E),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       Text(
@@ -185,7 +185,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                       ),
                     ],
@@ -206,7 +206,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                       : quickDates[idx],
                             ),
                             selected: selectedDate == quickDates[idx],
-                            selectedColor: const Color(0xFF0B3B2B),
+                            selectedColor: const Color(0xFF00A878),
                             labelStyle: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -234,7 +234,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                             size: 16,
                             color: isCustomDate
                                 ? Colors.white
-                                : const Color(0xFF0B3B2B),
+                                : const Color(0xFF00A878),
                           ),
                           label: Text(
                             isCustomDate ? selectedDate : 'Calendar',
@@ -243,13 +243,13 @@ class DoctorDetailsScreen extends StatelessWidget {
                               fontWeight: FontWeight.w700,
                               color: isCustomDate
                                   ? Colors.white
-                                  : const Color(0xFF0B3B2B),
+                                  : const Color(0xFF00A878),
                             ),
                           ),
                           backgroundColor: isCustomDate
-                              ? const Color(0xFF0B3B2B)
-                              : const Color(0xFFE8F7F2),
-                          side: const BorderSide(color: Color(0xFF0B3B2B)),
+                              ? const Color(0xFF00A878)
+                              : const Color(0xFFE3F7EF),
+                          side: const BorderSide(color: Color(0xFF00A878)),
                           onPressed: () async {
                             final picked = await showDatePicker(
                               context: ctx,
@@ -259,9 +259,9 @@ class DoctorDetailsScreen extends StatelessWidget {
                               builder: (pickerCtx, child) => Theme(
                                 data: Theme.of(pickerCtx).copyWith(
                                   colorScheme: const ColorScheme.light(
-                                    primary: Color(0xFF0B3B2B),
+                                    primary: Color(0xFF00A878),
                                     onPrimary: Colors.white,
-                                    onSurface: Color(0xFF0F291E),
+                                    onSurface: Color(0xFF0B1315),
                                   ),
                                 ),
                                 child: child!,
@@ -294,7 +294,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0F291E),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       Text(
@@ -303,7 +303,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
                           color: isSelectedSlotValid
-                              ? const Color(0xFF0B3B2B)
+                              ? const Color(0xFF00A878)
                               : const Color(0xFFDC2626),
                         ),
                       ),
@@ -320,7 +320,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                         return ChoiceChip(
                           label: Text(slot),
                           selected: selected,
-                          selectedColor: const Color(0xFF0B3B2B),
+                          selectedColor: const Color(0xFF00A878),
                           disabledColor: const Color(0xFFF1F5F9),
                           labelStyle: TextStyle(
                             fontSize: 12,
@@ -345,7 +345,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                           size: 16,
                           color: isCustomTime
                               ? Colors.white
-                              : const Color(0xFF0B3B2B),
+                              : const Color(0xFF00A878),
                         ),
                         label: Text(
                           isCustomTime ? selectedSlot : 'Pick Time',
@@ -354,18 +354,18 @@ class DoctorDetailsScreen extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                             color: isCustomTime
                                 ? Colors.white
-                                : const Color(0xFF0B3B2B),
+                                : const Color(0xFF00A878),
                           ),
                         ),
                         backgroundColor: isCustomTime
                             ? (isSelectedSlotValid
-                                ? const Color(0xFF0B3B2B)
+                                ? const Color(0xFF00A878)
                                 : const Color(0xFFDC2626))
-                            : const Color(0xFFE8F7F2),
+                            : const Color(0xFFE3F7EF),
                         side: BorderSide(
                           color: isCustomTime && !isSelectedSlotValid
                               ? const Color(0xFFDC2626)
-                              : const Color(0xFF0B3B2B),
+                              : const Color(0xFF00A878),
                         ),
                         onPressed: () async {
                           final picked = await showTimePicker(
@@ -374,9 +374,9 @@ class DoctorDetailsScreen extends StatelessWidget {
                             builder: (pickerCtx, child) => Theme(
                               data: Theme.of(pickerCtx).copyWith(
                                 colorScheme: const ColorScheme.light(
-                                  primary: Color(0xFF0B3B2B),
+                                  primary: Color(0xFF00A878),
                                   onPrimary: Colors.white,
-                                  onSurface: Color(0xFF0F291E),
+                                  onSurface: Color(0xFF0B1315),
                                 ),
                               ),
                               child: child!,
@@ -409,12 +409,12 @@ class DoctorDetailsScreen extends StatelessWidget {
                     ),
                     decoration: BoxDecoration(
                       color: isSelectedSlotValid
-                          ? const Color(0xFFECEFE4)
+                          ? const Color(0xFFE3F7EF)
                           : const Color(0xFFFEE2E2),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
                         color: isSelectedSlotValid
-                            ? const Color(0xFF0B3B2B).withValues(alpha: 0.25)
+                            ? const Color(0xFF00A878).withValues(alpha: 0.25)
                             : const Color(0xFFDC2626).withValues(alpha: 0.4),
                       ),
                     ),
@@ -426,7 +426,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                               : Icons.error_rounded,
                           size: 16,
                           color: isSelectedSlotValid
-                              ? const Color(0xFF0B3B2B)
+                              ? const Color(0xFF00A878)
                               : const Color(0xFFDC2626),
                         ),
                         const SizedBox(width: 8),
@@ -440,7 +440,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: isSelectedSlotValid
-                                  ? const Color(0xFF0B3B2B)
+                                  ? const Color(0xFF00A878)
                                   : const Color(0xFFDC2626),
                             ),
                           ),
@@ -494,7 +494,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                   context: context,
                                   barrierDismissible: false,
                                   builder: (dialogCtx) => Dialog(
-                                    backgroundColor: const Color(0xFFFFFDF8),
+                                    backgroundColor: const Color(0xFFFFFFFF),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(24),
                                     ),
@@ -512,17 +512,17 @@ class DoctorDetailsScreen extends StatelessWidget {
                                             width: 68,
                                             height: 68,
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFFECEFE4),
+                                              color: const Color(0xFFE3F7EF),
                                               shape: BoxShape.circle,
                                               border: Border.all(
-                                                color: const Color(0xFF0B3B2B),
+                                                color: const Color(0xFF00A878),
                                                 width: 2.5,
                                               ),
                                             ),
                                             child: const Icon(
                                               Icons.event_available_rounded,
                                               size: 34,
-                                              color: Color(0xFF0B3B2B),
+                                              color: Color(0xFF00A878),
                                             ),
                                           ),
                                           const SizedBox(height: 14),
@@ -532,7 +532,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                             style: TextStyle(
                                               fontSize: 20,
                                               fontWeight: FontWeight.w900,
-                                              color: Color(0xFF0F291E),
+                                              color: Color(0xFF0B1315),
                                             ),
                                           ),
                                           const SizedBox(height: 6),
@@ -542,7 +542,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                             style: const TextStyle(
                                               fontSize: 13,
                                               fontWeight: FontWeight.w700,
-                                              color: Color(0xFF0B3B2B),
+                                              color: Color(0xFF00A878),
                                             ),
                                           ),
                                           const SizedBox(height: 14),
@@ -550,11 +550,11 @@ class DoctorDetailsScreen extends StatelessWidget {
                                             width: double.infinity,
                                             padding: const EdgeInsets.all(14),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFFFAF4E6),
+                                              color: const Color(0xFFF0F7F5),
                                               borderRadius:
                                                   BorderRadius.circular(16),
                                               border: Border.all(
-                                                color: const Color(0xFFEDE4D3),
+                                                color: const Color(0xFFE4EFEC),
                                               ),
                                             ),
                                             child: Column(
@@ -571,7 +571,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                                         fontWeight:
                                                             FontWeight.w600,
                                                         color: Color(
-                                                          0xFF56665E,
+                                                          0xFF5C6D70,
                                                         ),
                                                       ),
                                                     ),
@@ -601,7 +601,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                                         fontWeight:
                                                             FontWeight.w600,
                                                         color: Color(
-                                                          0xFF56665E,
+                                                          0xFF5C6D70,
                                                         ),
                                                       ),
                                                     ),
@@ -612,7 +612,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                                         fontWeight:
                                                             FontWeight.w800,
                                                         color: Color(
-                                                          0xFF0B3B2B,
+                                                          0xFF00A878,
                                                         ),
                                                       ),
                                                     ),
@@ -627,7 +627,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                             textAlign: TextAlign.center,
                                             style: TextStyle(
                                               fontSize: 12,
-                                              color: Color(0xFF56665E),
+                                              color: Color(0xFF5C6D70),
                                               height: 1.4,
                                             ),
                                           ),
@@ -641,7 +641,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                               ).pop(),
                                               style: ElevatedButton.styleFrom(
                                                 backgroundColor: const Color(
-                                                  0xFF0B3B2B,
+                                                  0xFF00A878,
                                                 ),
                                                 foregroundColor: Colors.white,
                                                 shape: RoundedRectangleBorder(
@@ -679,7 +679,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                               }
                             },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF0B3B2B),
+                        backgroundColor: const Color(0xFF00A878),
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -716,7 +716,7 @@ class DoctorDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           Expanded(
@@ -766,7 +766,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                 ),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: const Color(0xFF0B3B2B)
+                                    color: const Color(0xFF00A878)
                                         .withValues(alpha: 0.14),
                                     blurRadius: 16,
                                     offset: const Offset(0, 6),
@@ -818,7 +818,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                 width: 30,
                                 height: 30,
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFF0B3B2B),
+                                  color: const Color(0xFF00A878),
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: Colors.white,
@@ -855,7 +855,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 21,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                             ),
@@ -901,7 +901,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F291E),
+                                color: Color(0xFF0B1315),
                               ),
                             ),
                             const SizedBox(width: 3),
@@ -916,7 +916,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                             const Icon(
                               Icons.workspace_premium_rounded,
                               size: 18,
-                              color: Color(0xFF0B3B2B),
+                              color: Color(0xFF00A878),
                             ),
                             const SizedBox(width: 4),
                             Text(
@@ -924,7 +924,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0F291E),
+                                color: Color(0xFF0B1315),
                               ),
                             ),
                           ],
@@ -965,7 +965,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFFEDE4D3)),
+                            border: Border.all(color: const Color(0xFFE4EFEC)),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -979,7 +979,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF0F291E),
+                                      color: Color(0xFF0B1315),
                                     ),
                                   ),
                                   Icon(
@@ -1013,7 +1013,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: const Color(0xFFEDE4D3)),
+                            border: Border.all(color: const Color(0xFFE4EFEC)),
                           ),
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1023,7 +1023,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               Text(
@@ -1031,7 +1031,7 @@ class DoctorDetailsScreen extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                             ],
@@ -1055,10 +1055,10 @@ class DoctorDetailsScreen extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: () => _openBookAppointmentSheet(context),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B3B2B),
+                  backgroundColor: const Color(0xFF00A878),
                   foregroundColor: Colors.white,
                   elevation: 3,
-                  shadowColor: const Color(0xFF0B3B2B).withValues(alpha: 0.3),
+                  shadowColor: const Color(0xFF00A878).withValues(alpha: 0.3),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(28),
                   ),
@@ -1095,10 +1095,10 @@ class _DoctorStatCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0B3B2B).withValues(alpha: 0.03),
+            color: const Color(0xFF00A878).withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, 3),
           ),

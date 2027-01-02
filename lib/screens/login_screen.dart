@@ -100,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
       hintText: hint,
       hintStyle: const TextStyle(
         fontSize: 14,
-        color: Color(0xFF6B7C80),
+        color: Color(0xFF5C6D70),
         fontWeight: FontWeight.w400,
       ),
       prefixIcon: Padding(
@@ -108,13 +108,13 @@ class _LoginScreenState extends State<LoginScreen> {
         child: Icon(
           prefixIcon,
           size: 19,
-          color: const Color(0xFF0B3B2B),
+          color: const Color(0xFF00A878),
         ),
       ),
       prefixIconConstraints: const BoxConstraints(minWidth: 42, minHeight: 42),
       suffixIcon: suffixIcon,
       filled: true,
-      fillColor: const Color(0xFFF8FCFB),
+      fillColor: const Color(0xFFF0F7F5),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -122,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: Color(0xFF0B3B2B), width: 1.6),
+        borderSide: const BorderSide(color: Color(0xFF00A878), width: 1.6),
       ),
     );
   }
@@ -180,7 +180,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 fontSize: 24,
                                 fontWeight: FontWeight.w800,
                                 letterSpacing: -0.3,
-                                color: Color(0xFF0F291E),
+                                color: Color(0xFF0B1315),
                               ),
                             ),
                             const SizedBox(height: 4),
@@ -259,7 +259,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF009B72),
+                            color: Color(0xFF009B70),
                           ),
                         ),
                       ),
@@ -306,13 +306,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: ElevatedButton(
                         onPressed: _isLoading ? null : _handleLogin,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF009B72),
+                          backgroundColor: const Color(0xFF009B70),
                           foregroundColor: Colors.white,
                           disabledBackgroundColor:
-                              const Color(0xFF009B72).withValues(alpha: 0.65),
+                              const Color(0xFF009B70).withValues(alpha: 0.65),
                           elevation: 3,
                           shadowColor:
-                              const Color(0xFF009B72).withValues(alpha: 0.35),
+                              const Color(0xFF009B70).withValues(alpha: 0.35),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(28),
                           ),
@@ -366,7 +366,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 text: 'Register Here',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF009B72),
+                                  color: Color(0xFF009B70),
                                 ),
                               ),
                             ],

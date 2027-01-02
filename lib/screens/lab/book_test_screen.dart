@@ -84,7 +84,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
     final test = widget.test;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           _buildHeader(context),
@@ -101,7 +101,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                     style: TextStyle(
                       fontSize: 16.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F2922),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -174,10 +174,10 @@ class _BookTestScreenState extends State<BookTestScreen> {
                           child: ChoiceChip(
                             label: Center(child: Text(p)),
                             selected: sel,
-                            selectedColor: const Color(0xFF009B72),
+                            selectedColor: const Color(0xFF009B70),
                             labelStyle: TextStyle(
                               fontWeight: FontWeight.w700,
-                              color: sel ? Colors.white : const Color(0xFF1A342E),
+                              color: sel ? Colors.white : const Color(0xFF0B1315),
                             ),
                             onSelected: (_) => setState(() => _priority = p),
                           ),
@@ -194,7 +194,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                         style: TextStyle(
                           fontSize: 16.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F2922),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       Text(
@@ -202,7 +202,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF009B72),
+                          color: Color(0xFF009B70),
                         ),
                       ),
                     ],
@@ -218,7 +218,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                         style: TextStyle(
                           fontSize: 16.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F2922),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       Text(
@@ -226,7 +226,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF009B72),
+                          color: Color(0xFF009B70),
                         ),
                       ),
                     ],
@@ -251,7 +251,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),
@@ -323,7 +323,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: const [
           BoxShadow(
             color: Color(0x0D0B2B23),
@@ -357,7 +357,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                         style: const TextStyle(
                           fontSize: 16.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F2922),
+                          color: Color(0xFF0B1315),
                           height: 1.22,
                         ),
                       ),
@@ -367,7 +367,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                         style: const TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF5D7670),
+                          color: Color(0xFF5C6D70),
                         ),
                       ),
                     ],
@@ -391,7 +391,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                   style: const TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.w900,
-                    color: Color(0xFF0F2922),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 Row(
@@ -407,7 +407,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                       style: const TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF3E5B54),
+                        color: Color(0xFF5C6D70),
                       ),
                     ),
                   ],
@@ -439,12 +439,12 @@ class _BookTestScreenState extends State<BookTestScreen> {
                   duration: const Duration(milliseconds: 180),
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   decoration: BoxDecoration(
-                    color: isSelected ? const Color(0xFF009B72) : Colors.white,
+                    color: isSelected ? const Color(0xFF009B70) : Colors.white,
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFF009B72)
-                          : const Color(0xFFE1EEEC),
+                          ? const Color(0xFF009B70)
+                          : const Color(0xFFE4EFEC),
                     ),
                   ),
                   child: Column(
@@ -467,7 +467,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                           fontWeight: FontWeight.w800,
                           color: isSelected
                               ? Colors.white
-                              : const Color(0xFF0F2922),
+                              : const Color(0xFF0B1315),
                         ),
                       ),
                     ],
@@ -494,16 +494,16 @@ class _BookTestScreenState extends State<BookTestScreen> {
               duration: const Duration(milliseconds: 180),
               padding: const EdgeInsets.symmetric(vertical: 12),
               decoration: BoxDecoration(
-                color: isCustom ? const Color(0xFF009B72) : const Color(0xFFE7F7F2),
+                color: isCustom ? const Color(0xFF009B70) : const Color(0xFFE3F7EF),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFF009B72)),
+                border: Border.all(color: const Color(0xFF009B70)),
               ),
               child: Column(
                 children: [
                   Icon(
                     Icons.calendar_month_rounded,
                     size: 16,
-                    color: isCustom ? Colors.white : const Color(0xFF009B72),
+                    color: isCustom ? Colors.white : const Color(0xFF009B70),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -513,7 +513,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w800,
-                      color: isCustom ? Colors.white : const Color(0xFF009B72),
+                      color: isCustom ? Colors.white : const Color(0xFF009B70),
                     ),
                   ),
                 ],
@@ -533,7 +533,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
       ),
       child: Column(
         children: [
@@ -546,11 +546,11 @@ class _BookTestScreenState extends State<BookTestScreen> {
                 return ChoiceChip(
                   label: Text(slot),
                   selected: isSelected,
-                  selectedColor: const Color(0xFF009B72),
+                  selectedColor: const Color(0xFF009B70),
                   labelStyle: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
-                    color: isSelected ? Colors.white : const Color(0xFF1A342E),
+                    color: isSelected ? Colors.white : const Color(0xFF0B1315),
                   ),
                   onSelected: (_) {
                     final parts = slot.split(RegExp(r'[:\s]'));
@@ -566,17 +566,17 @@ class _BookTestScreenState extends State<BookTestScreen> {
                 avatar: const Icon(
                   Icons.access_time_rounded,
                   size: 16,
-                  color: Color(0xFF009B72),
+                  color: Color(0xFF009B70),
                 ),
                 label: const Text(
                   'Custom Time',
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF009B72),
+                    color: Color(0xFF009B70),
                   ),
                 ),
-                backgroundColor: const Color(0xFFE7F7F2),
+                backgroundColor: const Color(0xFFE3F7EF),
                 onPressed: () async {
                   final picked = await showTimePicker(
                     context: context,
@@ -601,7 +601,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
       child: ElevatedButton(
         onPressed: _submitting ? null : () => _submitBooking(context, test),
         style: ElevatedButton.styleFrom(
-          backgroundColor: const Color(0xFF009B72),
+          backgroundColor: const Color(0xFF009B70),
           foregroundColor: Colors.white,
           elevation: 2,
           shadowColor: const Color(0x40009B72),
@@ -679,12 +679,12 @@ class _BookTestScreenState extends State<BookTestScreen> {
               width: 62,
               height: 62,
               decoration: const BoxDecoration(
-                color: Color(0xFFE2F7F0),
+                color: Color(0xFFE3F7EF),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.check_circle_rounded,
-                color: Color(0xFF009B72),
+                color: Color(0xFF009B70),
                 size: 38,
               ),
             ),
@@ -694,7 +694,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F2922),
+                color: Color(0xFF0B1315),
               ),
             ),
             const SizedBox(height: 8),
@@ -704,7 +704,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
               style: const TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
               ),
             ),
             const SizedBox(height: 10),
@@ -721,7 +721,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF3E5B54),
+                  color: Color(0xFF5C6D70),
                   height: 1.45,
                 ),
               ),
@@ -736,7 +736,7 @@ class _BookTestScreenState extends State<BookTestScreen> {
                   Navigator.of(context).pop();
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF009B72),
+                  backgroundColor: const Color(0xFF009B70),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   shape: RoundedRectangleBorder(

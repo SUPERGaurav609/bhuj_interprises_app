@@ -11,10 +11,12 @@ class OurDoctorsScreen extends StatefulWidget {
     super.key,
     this.onBack,
     this.initialModeIndex = 1,
+    this.initialSearchQuery = '',
   });
 
   final VoidCallback? onBack;
   final int initialModeIndex;
+  final String initialSearchQuery;
 
   @override
   State<OurDoctorsScreen> createState() => _OurDoctorsScreenState();
@@ -22,14 +24,14 @@ class OurDoctorsScreen extends StatefulWidget {
 
 class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
   late _BookingSearchMode _mode;
-  String _selectedCategory = 'All';
-  bool _showSearch = false;
+  String _selectedSpecialityDepartment = 'All';
   String _searchQuery = '';
   final _searchController = TextEditingController();
 
   bool _isLoadingDoctors = true;
   String? _doctorsError;
   List<PublicDoctorItem> _apiDoctors = const [];
+  List<PublicDoctorItem> _specialityDoctors = const [];
 
   bool _isLoadingHospitals = false;
   String? _hospitalsError;
@@ -40,16 +42,20 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
   String? _diseasesError;
   List<DiseaseOptionItem> _diseases = const [];
   DiseaseOptionItem? _selectedDisease;
+  bool _initialSearchApplied = false;
 
   @override
   void initState() {
     super.initState();
     final clamped = widget.initialModeIndex.clamp(0, _BookingSearchMode.values.length - 1);
     _mode = _BookingSearchMode.values[clamped];
+    _searchQuery = widget.initialSearchQuery;
+    _searchController.text = widget.initialSearchQuery;
     if (_mode == _BookingSearchMode.hospital) {
       _loadHospitals();
     } else if (_mode == _BookingSearchMode.diseases) {
       _loadDiseases();
+      if (widget.initialSearchQuery.trim().isEmpty) _loadDoctors();
     } else {
       _loadDoctors();
     }
@@ -60,7 +66,6 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     setState(() {
       _isLoadingDoctors = true;
       _doctorsError = null;
-      _selectedCategory = 'All';
     });
     try {
       final list = await PatientService.instance.fetchDoctors(
@@ -70,6 +75,9 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       if (!mounted) return;
       setState(() {
         _apiDoctors = list;
+        if (_mode == _BookingSearchMode.diseases && disease == null) {
+          _specialityDoctors = list;
+        }
         _isLoadingDoctors = false;
       });
     } on ApiException catch (e) {
@@ -96,10 +104,24 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     try {
       final list = await PatientService.instance.fetchHospitals();
       if (!mounted) return;
+      final initialQuery = _initialSearchApplied
+          ? ''
+          : widget.initialSearchQuery.trim().toLowerCase();
+      final matchingHospitals = list.where(
+        (hospital) => hospital.name.toLowerCase() ==
+            initialQuery,
+      );
+      final initialMatch = initialQuery.isEmpty ||
+              matchingHospitals.isEmpty
+          ? null
+          : matchingHospitals.first;
       setState(() {
+        _initialSearchApplied = true;
         _hospitals = list;
+        _selectedHospital = initialMatch;
         _isLoadingHospitals = false;
       });
+      if (initialMatch != null) _loadDoctors(hospitalId: initialMatch.id);
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -124,10 +146,26 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     try {
       final list = await PatientService.instance.fetchDiseases();
       if (!mounted) return;
+      final initialQuery = _initialSearchApplied
+          ? ''
+          : widget.initialSearchQuery.trim().toLowerCase();
+      final hasInitialQuery = initialQuery.isNotEmpty;
+      final matchingSpecialities = list.where(
+        (speciality) => speciality.name.toLowerCase() ==
+            initialQuery,
+      );
+      final initialMatch = initialQuery.isEmpty ||
+              matchingSpecialities.isEmpty
+          ? null
+          : matchingSpecialities.first;
       setState(() {
+        _initialSearchApplied = true;
         _diseases = list;
+        _selectedDisease = initialMatch;
         _isLoadingDiseases = false;
       });
+      if (initialMatch != null) _loadDoctors(disease: initialMatch.name);
+      if (initialMatch == null && hasInitialQuery) _loadDoctors();
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -137,7 +175,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _diseasesError = 'Failed to load diseases.';
+        _diseasesError = 'Failed to load specialities.';
         _isLoadingDiseases = false;
       });
     }
@@ -149,10 +187,9 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       _mode = nextMode;
       _selectedHospital = null;
       _selectedDisease = null;
-      _selectedCategory = 'All';
+      _selectedSpecialityDepartment = 'All';
       _searchQuery = '';
       _searchController.clear();
-      _showSearch = false;
     });
     if (nextMode == _BookingSearchMode.hospital) {
       _loadHospitals();
@@ -160,6 +197,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       _loadDoctors();
     } else {
       _loadDiseases();
+      _loadDoctors();
     }
   }
 
@@ -168,7 +206,6 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       _selectedHospital = hospital;
       _searchQuery = '';
       _searchController.clear();
-      _showSearch = false;
     });
     _loadDoctors(hospitalId: hospital.id);
   }
@@ -186,7 +223,6 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       _selectedDisease = disease;
       _searchQuery = '';
       _searchController.clear();
-      _showSearch = false;
     });
     _loadDoctors(disease: disease.name);
   }
@@ -194,19 +230,11 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
   void _clearDisease() {
     setState(() {
       _selectedDisease = null;
-      _apiDoctors = const [];
+      _searchQuery = '';
+      _searchController.clear();
     });
     _loadDiseases();
-  }
-
-  List<String> get _categories {
-    final set = <String>{'All'};
-    for (final d in _apiDoctors) {
-      if (d.department.trim().isNotEmpty) {
-        set.add(d.department.trim());
-      }
-    }
-    return set.toList();
+    _loadDoctors();
   }
 
   String _initialsOf(String name) {
@@ -221,9 +249,25 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     return '${parts.first[0]}${parts[1][0]}'.toUpperCase();
   }
 
+  List<String> get _specialityDepartments {
+    final departments = <String>{'All'};
+    final availableDepartments = _diseases
+        .expand((speciality) => speciality.departments)
+        .map((department) => department.trim().toLowerCase())
+        .toSet();
+    for (final doctor in _specialityDoctors) {
+      final department = doctor.department.trim();
+      if (department.isNotEmpty &&
+          availableDepartments.contains(department.toLowerCase())) {
+        departments.add(department);
+      }
+    }
+    return departments.toList();
+  }
+
   List<_DoctorProfile> get _doctors {
     const palettes = [
-      (bg: Color(0xFFECEFE4), fg: Color(0xFF0B3B2B)),
+      (bg: Color(0xFFE3F7EF), fg: Color(0xFF00A878)),
       (bg: Color(0xFFE0F2FE), fg: Color(0xFF0369A1)),
       (bg: Color(0xFFFEF3C7), fg: Color(0xFFB45309)),
       (bg: Color(0xFFFCE7F3), fg: Color(0xFFBE185D)),
@@ -256,28 +300,16 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     super.dispose();
   }
 
-  String get _searchHint {
-    if (_mode == _BookingSearchMode.hospital && _selectedHospital == null) {
-      return 'Search hospital name or city...';
-    }
-    if (_mode == _BookingSearchMode.diseases && _selectedDisease == null) {
-      return 'Search disease or symptom...';
-    }
-    return 'Search doctor name or specialty...';
-  }
-
   @override
   Widget build(BuildContext context) {
     final q = _searchQuery.trim().toLowerCase();
     final filteredDoctors = _doctors.where((d) {
-      final matchesCat =
-          _selectedCategory == 'All' || d.category == _selectedCategory;
       final matchesSearch =
           q.isEmpty ||
           d.name.toLowerCase().contains(q) ||
           d.specialty.toLowerCase().contains(q) ||
           d.category.toLowerCase().contains(q);
-      return matchesCat && matchesSearch;
+      return matchesSearch;
     }).toList();
 
     final filteredHospitals = _hospitals.where((h) {
@@ -288,10 +320,18 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     }).toList();
 
     final filteredDiseases = _diseases.where((d) {
-      if (q.isEmpty) return true;
-      return d.name.toLowerCase().contains(q) ||
+      final matchesDepartment =
+          _selectedSpecialityDepartment == 'All' ||
+          d.departments.any(
+            (department) => department.toLowerCase() ==
+                _selectedSpecialityDepartment.toLowerCase(),
+          ) ||
+          d.category.toLowerCase() == _selectedSpecialityDepartment.toLowerCase();
+      final matchesSearch = q.isEmpty ||
+          d.name.toLowerCase().contains(q) ||
           d.category.toLowerCase().contains(q) ||
           d.departments.any((dept) => dept.toLowerCase().contains(q));
+      return matchesDepartment && matchesSearch;
     }).toList();
 
     final showingHospitalPicker =
@@ -300,12 +340,12 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
         _mode == _BookingSearchMode.diseases && _selectedDisease == null;
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: Column(
         children: [
           // Top Header Bar
           Container(
-            color: const Color(0xFFFFFDF8),
+            color: const Color(0xFFFFFFFF),
             padding: const EdgeInsets.fromLTRB(8, 10, 12, 8),
             child: Row(
               children: [
@@ -320,7 +360,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -330,40 +370,25 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
-                IconButton(
-                  onPressed: () {
-                    setState(() {
-                      _showSearch = !_showSearch;
-                      if (!_showSearch) {
-                        _searchQuery = '';
-                        _searchController.clear();
-                      }
-                    });
-                  },
-                  icon: Icon(
-                    _showSearch ? Icons.close_rounded : Icons.search_rounded,
-                    size: 24,
-                    color: const Color(0xFF0F291E),
-                  ),
-                ),
+                const SizedBox(width: 48),
               ],
             ),
           ),
 
-          // 3-Option Booking Mode Switcher: Hospital | Doctors | Diseases
+          // 3-Option Booking Mode Switcher: Hospital | Doctors | Specialities
           Container(
-            color: const Color(0xFFFFFDF8),
+            color: const Color(0xFFFFFFFF),
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
             child: Container(
               padding: const EdgeInsets.all(4),
               decoration: BoxDecoration(
-                color: const Color(0xFFFAF4E6),
+                color: const Color(0xFFF0F7F5),
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFEDE4D3)),
+                border: Border.all(color: const Color(0xFFE4EFEC)),
               ),
               child: Row(
                 children: [
@@ -380,7 +405,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
                     onTap: () => _switchMode(_BookingSearchMode.doctors),
                   ),
                   _ModeTabButton(
-                    label: 'Diseases',
+                    label: 'Specialities',
                     icon: Icons.healing_rounded,
                     selected: _mode == _BookingSearchMode.diseases,
                     onTap: () => _switchMode(_BookingSearchMode.diseases),
@@ -389,35 +414,6 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
               ),
             ),
           ),
-
-          if (_showSearch)
-            Container(
-              color: const Color(0xFFFFFDF8),
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-              child: TextField(
-                controller: _searchController,
-                onChanged: (val) => setState(() => _searchQuery = val),
-                decoration: InputDecoration(
-                  hintText: _searchHint,
-                  prefixIcon: const Icon(
-                    Icons.search_rounded,
-                    size: 20,
-                    color: Color(0xFF56665E),
-                  ),
-                  filled: true,
-                  fillColor: const Color(0xFFFAF4E6),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 10),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFEDE4D3)),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: Color(0xFFEDE4D3)),
-                  ),
-                ),
-              ),
-            ),
 
           // Body
           Expanded(
@@ -448,7 +444,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
                         _selectedDisease != null) ...[
                       _SelectedFilterBanner(
                         icon: Icons.healing_rounded,
-                        label: 'Disease',
+                        label: 'Specialities',
                         value: _selectedDisease!.name,
                         subtitle: _selectedDisease!.departments.isNotEmpty
                             ? 'Specialties: ${_selectedDisease!.departments.take(3).join(', ')}'
@@ -468,12 +464,43 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     );
   }
 
+  Widget _buildSearchField(String hint) {
+    return TextField(
+      controller: _searchController,
+      onChanged: (value) => setState(() => _searchQuery = value),
+      decoration: InputDecoration(
+        hintText: hint,
+        prefixIcon: const Icon(
+          Icons.search_rounded,
+          size: 20,
+          color: Color(0xFF5C6D70),
+        ),
+        filled: true,
+        fillColor: const Color(0xFFF0F7F5),
+        contentPadding: const EdgeInsets.symmetric(vertical: 10),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFE4EFEC)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFE4EFEC)),
+        ),
+      ),
+    );
+  }
+
   Widget _buildHospitalsList(List<PublicHospitalItem> hospitals) {
+    final filtered = hospitals.where((h) {
+      final q = _searchQuery.trim().toLowerCase();
+      return q.isEmpty || h.name.toLowerCase().contains(q) ||
+          h.city.toLowerCase().contains(q) || h.address.toLowerCase().contains(q);
+    }).toList();
     if (_isLoadingHospitals) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 48),
         child: Center(
-          child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+          child: CircularProgressIndicator(color: Color(0xFF00A878)),
         ),
       );
     }
@@ -495,13 +522,13 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
         ),
       );
     }
-    if (hospitals.isEmpty) {
+    if (filtered.isEmpty) {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
           child: Text(
-            'No hospitals available right now.',
-            style: TextStyle(fontSize: 13.5, color: Color(0xFF56665E)),
+            'No matching hospitals found.',
+            style: TextStyle(fontSize: 13.5, color: Color(0xFF5C6D70)),
           ),
         ),
       );
@@ -515,16 +542,18 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F291E),
+            color: Color(0xFF0B1315),
           ),
         ),
         const SizedBox(height: 4),
         const Text(
           'Choose a hospital to view its doctors and specialties.',
-          style: TextStyle(fontSize: 12.5, color: Color(0xFF56665E)),
+          style: TextStyle(fontSize: 12.5, color: Color(0xFF5C6D70)),
         ),
         const SizedBox(height: 12),
-        for (final hospital in hospitals) ...[
+        _buildSearchField('Search hospital name or city...'),
+        const SizedBox(height: 12),
+        for (final hospital in filtered) ...[
           _HospitalListCard(
             hospital: hospital,
             onTap: () => _selectHospital(hospital),
@@ -540,7 +569,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       return const Padding(
         padding: EdgeInsets.symmetric(vertical: 48),
         child: Center(
-          child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+          child: CircularProgressIndicator(color: Color(0xFF00A878)),
         ),
       );
     }
@@ -567,8 +596,8 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
         padding: EdgeInsets.symmetric(vertical: 40),
         child: Center(
           child: Text(
-            'No matching diseases found.',
-            style: TextStyle(fontSize: 13.5, color: Color(0xFF56665E)),
+            'No matching specialities found.',
+            style: TextStyle(fontSize: 13.5, color: Color(0xFF5C6D70)),
           ),
         ),
       );
@@ -578,17 +607,63 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Text(
-          'Select a Disease or Symptom',
+          'Select a Speciality',
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F291E),
+            color: Color(0xFF0B1315),
           ),
         ),
         const SizedBox(height: 4),
         const Text(
           'We will filter doctors who specialize in treating it.',
-          style: TextStyle(fontSize: 12.5, color: Color(0xFF56665E)),
+          style: TextStyle(fontSize: 12.5, color: Color(0xFF5C6D70)),
+        ),
+        const SizedBox(height: 12),
+        _buildSearchField('Search specialities...'),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 38,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: _specialityDepartments.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 8),
+            itemBuilder: (context, index) {
+              final department = _specialityDepartments[index];
+              final selected = _selectedSpecialityDepartment == department;
+              return GestureDetector(
+                onTap: () => setState(
+                  () => _selectedSpecialityDepartment = department,
+                ),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: selected ? const Color(0xFF00A878) : Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: selected
+                          ? const Color(0xFF00A878)
+                          : const Color(0xFFE4EFEC),
+                    ),
+                  ),
+                  child: Text(
+                    department,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: selected
+                          ? Colors.white
+                          : const Color(0xFF0B1315),
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
         ),
         const SizedBox(height: 12),
         for (final disease in diseases) ...[
@@ -606,55 +681,14 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Category Filter Pills
-        SizedBox(
-          height: 38,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: _categories.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (context, idx) {
-              final cat = _categories[idx];
-              final selected = _selectedCategory == cat;
-              return GestureDetector(
-                onTap: () => setState(() => _selectedCategory = cat),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: selected ? const Color(0xFF0B3B2B) : Colors.white,
-                    borderRadius: BorderRadius.circular(20),
-                    border: Border.all(
-                      color: selected
-                          ? const Color(0xFF0B3B2B)
-                          : const Color(0xFFEDE4D3),
-                    ),
-                  ),
-                  child: Text(
-                    cat,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: selected
-                          ? Colors.white
-                          : const Color(0xFF0F291E),
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
+        _buildSearchField('Search doctor name or speciality...'),
         const SizedBox(height: 14),
 
         if (_isLoadingDoctors)
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 40),
             child: Center(
-              child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+              child: CircularProgressIndicator(color: Color(0xFF00A878)),
             ),
           )
         else if (_doctorsError != null)
@@ -687,7 +721,7 @@ class _OurDoctorsScreenState extends State<OurDoctorsScreen> {
             child: Center(
               child: Text(
                 'No doctors found for this selection.',
-                style: TextStyle(fontSize: 13.5, color: Color(0xFF56665E)),
+                style: TextStyle(fontSize: 13.5, color: Color(0xFF5C6D70)),
               ),
             ),
           )
@@ -749,7 +783,7 @@ class _ModeTabButton extends StatelessWidget {
           duration: const Duration(milliseconds: 180),
           padding: const EdgeInsets.symmetric(vertical: 9),
           decoration: BoxDecoration(
-            color: selected ? const Color(0xFF0B3B2B) : Colors.transparent,
+            color: selected ? const Color(0xFF00A878) : Colors.transparent,
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
@@ -758,7 +792,7 @@ class _ModeTabButton extends StatelessWidget {
               Icon(
                 icon,
                 size: 16,
-                color: selected ? Colors.white : const Color(0xFF56665E),
+                color: selected ? Colors.white : const Color(0xFF5C6D70),
               ),
               const SizedBox(width: 5),
               Text(
@@ -768,7 +802,7 @@ class _ModeTabButton extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
-                  color: selected ? Colors.white : const Color(0xFF0F291E),
+                  color: selected ? Colors.white : const Color(0xFF0B1315),
                 ),
               ),
             ],
@@ -799,7 +833,7 @@ class _SelectedFilterBanner extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
       decoration: BoxDecoration(
-        color: const Color(0xFFECEFE4),
+        color: const Color(0xFFE3F7EF),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFDADFD0)),
       ),
@@ -809,7 +843,7 @@ class _SelectedFilterBanner extends StatelessWidget {
             width: 40,
             height: 40,
             decoration: const BoxDecoration(
-              color: Color(0xFF0B3B2B),
+              color: Color(0xFF00A878),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: Colors.white, size: 20),
@@ -826,7 +860,7 @@ class _SelectedFilterBanner extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 if (subtitle.isNotEmpty) ...[
@@ -837,7 +871,7 @@ class _SelectedFilterBanner extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF56665E),
+                      color: Color(0xFF5C6D70),
                     ),
                   ),
                 ],
@@ -878,7 +912,7 @@ class _HospitalListCard extends StatelessWidget {
     ].where((s) => s.trim().isNotEmpty).join(' · ');
 
     return Material(
-      color: const Color(0xFFFFFDF8),
+      color: const Color(0xFFFFFFFF),
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -887,7 +921,7 @@ class _HospitalListCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFEDE4D3)),
+            border: Border.all(color: const Color(0xFFE4EFEC)),
           ),
           child: Row(
             children: [
@@ -895,12 +929,12 @@ class _HospitalListCard extends StatelessWidget {
                 width: 50,
                 height: 50,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECEFE4),
+                  color: const Color(0xFFE3F7EF),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
                   Icons.local_hospital_rounded,
-                  color: Color(0xFF0B3B2B),
+                  color: Color(0xFF00A878),
                   size: 26,
                 ),
               ),
@@ -914,7 +948,7 @@ class _HospitalListCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15.5,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                       ),
                     ),
                     if (location.isNotEmpty) ...[
@@ -925,7 +959,7 @@ class _HospitalListCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 12.5,
-                          color: Color(0xFF56665E),
+                          color: Color(0xFF5C6D70),
                         ),
                       ),
                     ],
@@ -935,7 +969,7 @@ class _HospitalListCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                   ],
@@ -943,7 +977,7 @@ class _HospitalListCard extends StatelessWidget {
               ),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
               ),
             ],
           ),
@@ -969,7 +1003,7 @@ class _DiseaseListCard extends StatelessWidget {
         : disease.category;
 
     return Material(
-      color: const Color(0xFFFFFDF8),
+      color: const Color(0xFFFFFFFF),
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -978,7 +1012,7 @@ class _DiseaseListCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFEDE4D3)),
+            border: Border.all(color: const Color(0xFFE4EFEC)),
           ),
           child: Row(
             children: [
@@ -986,12 +1020,12 @@ class _DiseaseListCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECEFE4),
+                  color: const Color(0xFFE3F7EF),
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: const Icon(
                   Icons.healing_rounded,
-                  color: Color(0xFF0B3B2B),
+                  color: Color(0xFF00A878),
                   size: 24,
                 ),
               ),
@@ -1005,7 +1039,7 @@ class _DiseaseListCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                       ),
                     ),
                     const SizedBox(height: 3),
@@ -1015,7 +1049,7 @@ class _DiseaseListCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF56665E),
+                        color: Color(0xFF5C6D70),
                       ),
                     ),
                   ],
@@ -1023,7 +1057,7 @@ class _DiseaseListCard extends StatelessWidget {
               ),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
               ),
             ],
           ),
@@ -1048,10 +1082,10 @@ class _DoctorListCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFEDE4D3)),
+          border: Border.all(color: const Color(0xFFE4EFEC)),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF0B3B2B).withValues(alpha: 0.04),
+              color: const Color(0xFF00A878).withValues(alpha: 0.04),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),
@@ -1072,7 +1106,7 @@ class _DoctorListCard extends StatelessWidget {
                     color: doctor.avatarBg,
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: const Color(0xFFD0ECE4),
+                      color: const Color(0xFFE3F7EF),
                       width: 1.5,
                     ),
                   ),
@@ -1116,7 +1150,7 @@ class _DoctorListCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 15.5,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 2),
@@ -1138,7 +1172,7 @@ class _DoctorListCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                   ],
@@ -1165,7 +1199,7 @@ class _DoctorListCard extends StatelessWidget {
                         height: 7,
                         decoration: BoxDecoration(
                           color: doctor.available
-                              ? const Color(0xFF0B3B2B)
+                              ? const Color(0xFF00A878)
                               : const Color(0xFF94A3B8),
                           shape: BoxShape.circle,
                         ),
@@ -1177,7 +1211,7 @@ class _DoctorListCard extends StatelessWidget {
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: doctor.available
-                              ? const Color(0xFF0B3B2B)
+                              ? const Color(0xFF00A878)
                               : const Color(0xFF64748B),
                         ),
                       ),
@@ -1190,7 +1224,7 @@ class _DoctorListCard extends StatelessWidget {
             // Chevron
             const Icon(
               Icons.chevron_right_rounded,
-              color: Color(0xFF0B3B2B),
+              color: Color(0xFF00A878),
               size: 24,
             ),
           ],

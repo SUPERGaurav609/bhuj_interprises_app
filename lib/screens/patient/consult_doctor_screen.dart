@@ -6,13 +6,13 @@ import '../../core/network/api_client.dart';
 import '../../services/patient_service.dart';
 import 'doctor_details_screen.dart';
 
-const Color _kCreamBg = Color(0xFFFAF4E6);
-const Color _kCardBg = Color(0xFFFFFDF8);
-const Color _kCardBorder = Color(0xFFEDE4D3);
-const Color _kForestGreen = Color(0xFF0B3B2B);
+const Color _kCreamBg = Color(0xFFF0F7F5);
+const Color _kCardBg = Color(0xFFFFFFFF);
+const Color _kCardBorder = Color(0xFFE4EFEC);
+const Color _kForestGreen = Color(0xFF00A878);
 const Color _kCrimsonRed = Color(0xFFC8261D);
-const Color _kInkText = Color(0xFF0F291E);
-const Color _kMutedText = Color(0xFF56665E);
+const Color _kInkText = Color(0xFF0B1315);
+const Color _kMutedText = Color(0xFF5C6D70);
 
 class ConsultDoctorScreen extends StatefulWidget {
   const ConsultDoctorScreen({super.key});
@@ -275,7 +275,7 @@ class _ConsultDoctorScreenState extends State<ConsultDoctorScreen> {
                                 width: 56,
                                 height: 56,
                                 decoration: const BoxDecoration(
-                                  color: Color(0xFFECEFE4),
+                                  color: Color(0xFFE3F7EF),
                                   shape: BoxShape.circle,
                                 ),
                                 clipBehavior: Clip.antiAlias,
@@ -348,7 +348,7 @@ class _ConsultDoctorScreenState extends State<ConsultDoctorScreen> {
                                 tooltip: 'Call doctor',
                                 onPressed: () => _callDoctor(doc),
                                 style: IconButton.styleFrom(
-                                  backgroundColor: const Color(0xFFECEFE4),
+                                  backgroundColor: const Color(0xFFE3F7EF),
                                   foregroundColor: _kForestGreen,
                                 ),
                                 icon: const Icon(Icons.call_rounded, size: 20),
@@ -495,7 +495,7 @@ class _DoctorChatScreenState extends State<_DoctorChatScreen> {
             qualifications: widget.doctor.qualifications,
             rating: '4.8',
             initials: widget.initials,
-            avatarBg: const Color(0xFFECEFE4),
+            avatarBg: const Color(0xFFE3F7EF),
             avatarFg: _kForestGreen,
             fee: widget.doctor.fee,
             room: widget.doctor.room,
@@ -531,7 +531,7 @@ class _DoctorChatScreenState extends State<_DoctorChatScreen> {
               width: 36,
               height: 36,
               decoration: const BoxDecoration(
-                color: Color(0xFFECEFE4),
+                color: Color(0xFFE3F7EF),
                 shape: BoxShape.circle,
               ),
               clipBehavior: Clip.antiAlias,
@@ -599,7 +599,7 @@ class _DoctorChatScreenState extends State<_DoctorChatScreen> {
             child: const Text(
               'Book Visit',
               style: TextStyle(
-                color: Color(0xFFFAF4E6),
+                color: Color(0xFFF0F7F5),
                 fontWeight: FontWeight.w700,
               ),
             ),

@@ -70,7 +70,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -80,7 +80,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFDCFCE7),
+                    color: const Color(0xFFE3F7EF),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
@@ -88,7 +88,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF15803D),
+                      color: Color(0xFF047857),
                     ),
                   ),
                 ),
@@ -142,7 +142,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
               child: ElevatedButton(
                 onPressed: () => Navigator.pop(ctx),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B3B2B),
+                  backgroundColor: const Color(0xFF00A878),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
@@ -184,7 +184,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -257,7 +257,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -267,7 +267,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -278,7 +278,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                     style: const TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0B3B2B),
+                      color: Color(0xFF00A878),
                     ),
                   ),
                 ),
@@ -289,7 +289,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
           Expanded(
             child: _loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+                    child: CircularProgressIndicator(color: Color(0xFF00A878)),
                   )
                 : _error != null
                     ? Center(
@@ -316,7 +316,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                               ElevatedButton(
                                 onPressed: _loadData,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0B3B2B),
+                                  backgroundColor: const Color(0xFF00A878),
                                   foregroundColor: Colors.white,
                                 ),
                                 child: const Text('Retry'),
@@ -327,7 +327,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                       )
                     : _reports.isEmpty
                         ? RefreshIndicator(
-                            color: const Color(0xFF0B3B2B),
+                            color: const Color(0xFF00A878),
                             onRefresh: _loadData,
                             child: SingleChildScrollView(
                               physics: const AlwaysScrollableScrollPhysics(),
@@ -373,7 +373,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                                           style: TextStyle(
                                             fontSize: 20,
                                             fontWeight: FontWeight.w800,
-                                            color: Color(0xFF0F291E),
+                                            color: Color(0xFF0B1315),
                                           ),
                                         ),
                                         const SizedBox(height: 8),
@@ -395,11 +395,11 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                                                 _showTestOrdersSheet(context),
                                             style: ElevatedButton.styleFrom(
                                               backgroundColor:
-                                                  const Color(0xFF0B3B2B),
+                                                  const Color(0xFF00A878),
                                               foregroundColor: Colors.white,
                                               elevation: 3,
                                               shadowColor:
-                                                  const Color(0xFF0B3B2B)
+                                                  const Color(0xFF00A878)
                                                       .withValues(alpha: 0.3),
                                               shape: RoundedRectangleBorder(
                                                 borderRadius:
@@ -423,9 +423,9 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                             ),
                           )
                         : Container(
-                            color: const Color(0xFFFAF4E6),
+                            color: const Color(0xFFF0F7F5),
                             child: RefreshIndicator(
-                              color: const Color(0xFF0B3B2B),
+                              color: const Color(0xFF00A878),
                               onRefresh: _loadData,
                               child: ListView.separated(
                                 padding:
@@ -443,11 +443,11 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                                         color: Colors.white,
                                         borderRadius: BorderRadius.circular(18),
                                         border: Border.all(
-                                          color: const Color(0xFFEDE4D3),
+                                          color: const Color(0xFFE4EFEC),
                                         ),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: const Color(0xFF0B3B2B)
+                                            color: const Color(0xFF00A878)
                                                 .withValues(alpha: 0.04),
                                             blurRadius: 12,
                                             offset: const Offset(0, 4),
@@ -460,13 +460,13 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                                             width: 48,
                                             height: 48,
                                             decoration: BoxDecoration(
-                                              color: const Color(0xFFECEFE4),
+                                              color: const Color(0xFFE3F7EF),
                                               borderRadius:
                                                   BorderRadius.circular(14),
                                             ),
                                             child: const Icon(
                                               Icons.science_rounded,
-                                              color: Color(0xFF0B3B2B),
+                                              color: Color(0xFF00A878),
                                               size: 24,
                                             ),
                                           ),
@@ -481,7 +481,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                                                   style: const TextStyle(
                                                     fontSize: 15,
                                                     fontWeight: FontWeight.w800,
-                                                    color: Color(0xFF0F291E),
+                                                    color: Color(0xFF0B1315),
                                                   ),
                                                 ),
                                                 const SizedBox(height: 2),
@@ -509,7 +509,7 @@ class _PatientLabReportsScreenState extends State<PatientLabReportsScreen> {
                                                         fontWeight:
                                                             FontWeight.w600,
                                                         color:
-                                                            Color(0xFF0B3B2B),
+                                                            Color(0xFF00A878),
                                                       ),
                                                     ),
                                                   ),
@@ -555,9 +555,9 @@ class _OrderStatusTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(13),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF4E6),
+        color: const Color(0xFFF0F7F5),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
       ),
       child: Row(
         children: [
@@ -565,12 +565,12 @@ class _OrderStatusTile extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFECEFE4),
+              color: const Color(0xFFE3F7EF),
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Icon(
               Icons.biotech_rounded,
-              color: Color(0xFF0B3B2B),
+              color: Color(0xFF00A878),
               size: 20,
             ),
           ),
@@ -584,7 +584,7 @@ class _OrderStatusTile extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -609,7 +609,7 @@ class _OrderStatusTile extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
               ),
             ),
           ),
@@ -631,9 +631,9 @@ class _ReportDetailBox extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF4E6),
+        color: const Color(0xFFF0F7F5),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2EDE9)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -643,7 +643,7 @@ class _ReportDetailBox extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0B3B2B),
+              color: Color(0xFF00A878),
             ),
           ),
           const SizedBox(height: 3),
@@ -652,7 +652,7 @@ class _ReportDetailBox extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF0F291E),
+              color: Color(0xFF0B1315),
             ),
           ),
         ],

@@ -163,7 +163,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
     final orders = _filteredOrders;
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: Column(
         children: [
           _buildHeader(),
@@ -173,7 +173,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
           Expanded(
             child: _loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+                    child: CircularProgressIndicator(color: Color(0xFF00A878)),
                   )
                 : _error != null
                     ? Center(
@@ -199,7 +199,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         ),
                       )
                     : RefreshIndicator(
-                        color: const Color(0xFF0B3B2B),
+                        color: const Color(0xFF00A878),
                         onRefresh: _loadOrders,
                         child: orders.isEmpty
                             ? ListView(
@@ -249,7 +249,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),
@@ -332,18 +332,18 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFF0F2922),
+                      color: Color(0xFF0B1315),
                     ),
                     decoration: InputDecoration(
                       hintText: 'Search by Patient Name...',
                       hintStyle: const TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF7B938D),
+                        color: Color(0xFF5C6D70),
                         fontWeight: FontWeight.w500,
                       ),
                       prefixIcon: const Icon(
                         Icons.search_rounded,
-                        color: Color(0xFF5D7670),
+                        color: Color(0xFF5C6D70),
                         size: 22,
                       ),
                       suffixIcon: _searchQuery.isNotEmpty
@@ -355,7 +355,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                               icon: const Icon(
                                 Icons.close_rounded,
                                 size: 18,
-                                color: Color(0xFF7B938D),
+                                color: Color(0xFF5C6D70),
                               ),
                             )
                           : null,
@@ -394,12 +394,12 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    color: isSelected ? const Color(0xFF009B72) : Colors.white,
+                    color: isSelected ? const Color(0xFF009B70) : Colors.white,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: isSelected
-                          ? const Color(0xFF009B72)
-                          : const Color(0xFFE1EEEC),
+                          ? const Color(0xFF009B70)
+                          : const Color(0xFFE4EFEC),
                     ),
                     boxShadow: [
                       BoxShadow(
@@ -421,7 +421,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         fontWeight: FontWeight.w700,
                         color: isSelected
                             ? Colors.white
-                            : const Color(0xFF1A342E),
+                            : const Color(0xFF0B1315),
                       ),
                     ),
                   ),
@@ -445,12 +445,12 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
               width: 58,
               height: 58,
               decoration: const BoxDecoration(
-                color: Color(0xFFECEFE4),
+                color: Color(0xFFE3F7EF),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.assignment_late_outlined,
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
                 size: 28,
               ),
             ),
@@ -460,13 +460,13 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
               style: TextStyle(
                 fontSize: 15.5,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F2922),
+                color: Color(0xFF0B1315),
               ),
             ),
             const SizedBox(height: 4),
             const Text(
               'Try a different patient name or filter tab.',
-              style: TextStyle(fontSize: 12.5, color: Color(0xFF5D7670)),
+              style: TextStyle(fontSize: 12.5, color: Color(0xFF5C6D70)),
             ),
           ],
         ),
@@ -493,7 +493,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                   width: 42,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFD3E2DF),
+                    color: const Color(0xFFE4EFEC),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -524,7 +524,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                           style: const TextStyle(
                             fontSize: 16.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F2922),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -533,7 +533,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                           style: const TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF5D7670),
+                            color: Color(0xFF5C6D70),
                           ),
                         ),
                       ],
@@ -548,7 +548,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F2922),
+                  color: Color(0xFF0B1315),
                 ),
               ),
               const SizedBox(height: 8),
@@ -560,7 +560,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                       const Icon(
                         Icons.science_outlined,
                         size: 17,
-                        color: Color(0xFF009B72),
+                        color: Color(0xFF009B70),
                       ),
                       const SizedBox(width: 8),
                       Expanded(
@@ -586,7 +586,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         Navigator.of(sheetCtx).pop();
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            backgroundColor: const Color(0xFF0B3B2B),
+                            backgroundColor: const Color(0xFF00A878),
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -598,8 +598,8 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         );
                       },
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color(0xFF009B72),
-                        side: const BorderSide(color: Color(0xFF009B72)),
+                        foregroundColor: const Color(0xFF009B70),
+                        side: const BorderSide(color: Color(0xFF009B70)),
                         padding: const EdgeInsets.symmetric(vertical: 13),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -619,7 +619,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         widget.onGoToResults();
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF009B72),
+                        backgroundColor: const Color(0xFF009B70),
                         foregroundColor: Colors.white,
                         elevation: 0,
                         padding: const EdgeInsets.symmetric(vertical: 13),
@@ -665,7 +665,7 @@ class _OrderCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 13),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFEDE4D3)),
+            border: Border.all(color: const Color(0xFFE4EFEC)),
             boxShadow: const [
               BoxShadow(
                 color: Color(0x0B0B2B23),
@@ -704,7 +704,7 @@ class _OrderCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 14.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                         ),
@@ -716,7 +716,7 @@ class _OrderCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF5D7670),
+                            color: Color(0xFF5C6D70),
                           ),
                         ),
                       ],
@@ -732,7 +732,7 @@ class _OrderCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 12.2,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF47635D),
+                              color: Color(0xFF5C6D70),
                             ),
                           ),
                         ),
@@ -744,7 +744,7 @@ class _OrderCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: order.rawStatus == 'Published'
-                                ? const Color(0xFFDCFCE7)
+                                ? const Color(0xFFE3F7EF)
                                 : order.rawStatus == 'Completed'
                                     ? const Color(0xFFD9F7EE)
                                     : order.rawStatus == 'Processing' ||
@@ -759,9 +759,9 @@ class _OrderCard extends StatelessWidget {
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
                               color: order.rawStatus == 'Published'
-                                  ? const Color(0xFF15803D)
+                                  ? const Color(0xFF047857)
                                   : order.rawStatus == 'Completed'
-                                      ? const Color(0xFF0B3B2B)
+                                      ? const Color(0xFF00A878)
                                       : order.rawStatus == 'Processing' ||
                                               order.rawStatus ==
                                                   'Sample Collected'
@@ -778,7 +778,7 @@ class _OrderCard extends StatelessWidget {
               const SizedBox(width: 4),
               const Icon(
                 Icons.chevron_right_rounded,
-                color: Color(0xFF009B72),
+                color: Color(0xFF009B70),
                 size: 21,
               ),
             ],
@@ -805,7 +805,7 @@ class OrderPriorityBadge extends StatelessWidget {
       OrderPriority.normal => (
         'Normal',
         const Color(0xFFE2F7EC),
-        const Color(0xFF0B3B2B),
+        const Color(0xFF00A878),
       ),
       OrderPriority.stat => (
         'Stat',

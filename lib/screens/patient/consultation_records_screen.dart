@@ -78,7 +78,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                       ),
                     ),
                   ),
@@ -88,7 +88,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFECEFE4),
+                      color: const Color(0xFFE3F7EF),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -96,7 +96,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                   ),
@@ -141,7 +141,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                     );
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF0B3B2B),
+                    backgroundColor: const Color(0xFF00A878),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(14),
@@ -173,7 +173,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
     }).toList();
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: Column(
         children: [
           // Top Header
@@ -193,7 +193,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -203,7 +203,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -249,7 +249,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
           Expanded(
             child: _loading
                 ? const Center(
-                    child: CircularProgressIndicator(color: Color(0xFF0B3B2B)),
+                    child: CircularProgressIndicator(color: Color(0xFF00A878)),
                   )
                 : _error != null
                     ? Center(
@@ -276,7 +276,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                               ElevatedButton(
                                 onPressed: _loadRecords,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0B3B2B),
+                                  backgroundColor: const Color(0xFF00A878),
                                   foregroundColor: Colors.white,
                                 ),
                                 child: const Text('Retry'),
@@ -286,7 +286,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                         ),
                       )
                     : RefreshIndicator(
-                        color: const Color(0xFF0B3B2B),
+                        color: const Color(0xFF00A878),
                         onRefresh: _loadRecords,
                         child: filtered.isEmpty
                             ? ListView(
@@ -334,11 +334,11 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(18),
                                       border: Border.all(
-                                        color: const Color(0xFFEDE4D3),
+                                        color: const Color(0xFFE4EFEC),
                                       ),
                                       boxShadow: [
                                         BoxShadow(
-                                          color: const Color(0xFF0B3B2B)
+                                          color: const Color(0xFF00A878)
                                               .withValues(alpha: 0.04),
                                           blurRadius: 12,
                                           offset: const Offset(0, 4),
@@ -351,10 +351,10 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                                           width: 54,
                                           height: 54,
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFFECEFE4),
+                                            color: const Color(0xFFE3F7EF),
                                             shape: BoxShape.circle,
                                             border: Border.all(
-                                              color: const Color(0xFFD0ECE4),
+                                              color: const Color(0xFFE3F7EF),
                                               width: 1.5,
                                             ),
                                           ),
@@ -388,7 +388,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                                                 style: const TextStyle(
                                                   fontSize: 15.5,
                                                   fontWeight: FontWeight.w800,
-                                                  color: Color(0xFF0F291E),
+                                                  color: Color(0xFF0B1315),
                                                 ),
                                               ),
                                               const SizedBox(height: 2),
@@ -413,7 +413,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                                           style: OutlinedButton.styleFrom(
                                             backgroundColor: Colors.white,
                                             side: const BorderSide(
-                                              color: Color(0xFFD6E5E1),
+                                              color: Color(0xFFE4EFEC),
                                             ),
                                             padding: const EdgeInsets.symmetric(
                                               horizontal: 16,
@@ -432,7 +432,7 @@ class _ConsultationRecordsScreenState extends State<ConsultationRecordsScreen> {
                                             style: TextStyle(
                                               fontSize: 13,
                                               fontWeight: FontWeight.w700,
-                                              color: Color(0xFF0B3B2B),
+                                              color: Color(0xFF00A878),
                                             ),
                                           ),
                                         ),
@@ -468,7 +468,7 @@ class _RecordTabPill extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0B3B2B) : const Color(0xFFEAF3F0),
+          color: selected ? const Color(0xFF00A878) : const Color(0xFFEAF3F0),
           borderRadius: BorderRadius.circular(24),
         ),
         alignment: Alignment.center,
@@ -497,9 +497,9 @@ class _DetailBox extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF4E6),
+        color: const Color(0xFFF0F7F5),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE2EDE9)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -509,7 +509,7 @@ class _DetailBox extends StatelessWidget {
             style: const TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w700,
-              color: Color(0xFF0B3B2B),
+              color: Color(0xFF00A878),
             ),
           ),
           const SizedBox(height: 3),
@@ -518,7 +518,7 @@ class _DetailBox extends StatelessWidget {
             style: const TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w500,
-              color: Color(0xFF0F291E),
+              color: Color(0xFF0B1315),
             ),
           ),
         ],

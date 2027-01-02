@@ -126,7 +126,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
               const SizedBox(height: 14),
@@ -168,7 +168,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     if (nextPatient == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -197,8 +197,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             appointmentTime: nextPatient.appointmentTime,
             reason: nextPatient.type,
             initials: _initialsOf(nextPatient.patientName),
-            avatarBg: const Color(0xFFECEFE4),
-            avatarFg: const Color(0xFF0B3B2B),
+            avatarBg: const Color(0xFFE3F7EF),
+            avatarFg: const Color(0xFF00A878),
           ),
         ),
       ),
@@ -219,7 +219,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final hasNotifications = (_data?.notifications.isNotEmpty ?? false);
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: Column(
         children: [
           // Top App Bar with Horizontal Logo
@@ -227,7 +227,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             decoration: const BoxDecoration(
               color: Colors.white,
               border: Border(
-                bottom: BorderSide(color: Color(0xFFEDE4D3), width: 1),
+                bottom: BorderSide(color: Color(0xFFE4EFEC), width: 1),
               ),
             ),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -276,7 +276,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // Scrollable Dashboard Body with Pull-to-Refresh
           Expanded(
             child: RefreshIndicator(
-              color: const Color(0xFF0B3B2B),
+              color: const Color(0xFF00A878),
               onRefresh: _loadDashboard,
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
@@ -321,7 +321,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF0B3B2B),
+                                  color: Color(0xFF00A878),
                                 ),
                               ),
                             ),
@@ -355,7 +355,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                   fontSize: 19.5,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: -0.3,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -380,7 +380,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             color: const Color(0xFFE3F5F0),
                             borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                              color: const Color(0xFFD0ECE4),
+                              color: const Color(0xFFE3F7EF),
                               width: 1.2,
                             ),
                           ),
@@ -403,7 +403,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         padding: EdgeInsets.symmetric(vertical: 48),
                         child: Center(
                           child: CircularProgressIndicator(
-                            color: Color(0xFF0B3B2B),
+                            color: Color(0xFF00A878),
                           ),
                         ),
                       )
@@ -416,8 +416,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             Expanded(
                               child: _KpiCard(
                                 icon: Icons.calendar_today_rounded,
-                                iconColor: const Color(0xFF0B3B2B),
-                                iconBg: const Color(0xFFECEFE4),
+                                iconColor: const Color(0xFF00A878),
+                                iconBg: const Color(0xFFE3F7EF),
                                 label: "Today's\nAppointments",
                                 value: _formatCount(
                                   kpis?.todayAppointments ?? 0,
@@ -449,8 +449,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             Expanded(
                               child: _KpiCard(
                                 icon: Icons.people_alt_rounded,
-                                iconColor: const Color(0xFF0D9488),
-                                iconBg: const Color(0xFFECEFE4),
+                                iconColor: const Color(0xFF0F766E),
+                                iconBg: const Color(0xFFE3F7EF),
                                 label: 'In Progress\nConsultation',
                                 value: _formatCount(
                                   kpis?.inProgressConsultations ?? 0,
@@ -463,7 +463,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               child: _KpiCard(
                                 icon: Icons.check_circle_rounded,
                                 iconColor: Colors.white,
-                                iconBg: const Color(0xFF0B3B2B),
+                                iconBg: const Color(0xFF00A878),
                                 label: 'Completed\nToday',
                                 value: _formatCount(kpis?.completedToday ?? 0),
                                 onTap: () => widget.onSwitchTab?.call(1),
@@ -485,7 +485,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w800,
-                                color: Color(0xFF0F291E),
+                                color: Color(0xFF0B1315),
                               ),
                             ),
                           ),
@@ -509,12 +509,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 icon: const Icon(
                                   Icons.keyboard_arrow_down_rounded,
                                   size: 16,
-                                  color: Color(0xFF0B3B2B),
+                                  color: Color(0xFF00A878),
                                 ),
                                 style: const TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF0B3B2B),
+                                  color: Color(0xFF00A878),
                                 ),
                                 items: const [
                                   DropdownMenuItem(
@@ -544,10 +544,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(18),
-                          border: Border.all(color: const Color(0xFFEDE4D3)),
+                          border: Border.all(color: const Color(0xFFE4EFEC)),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF0B3B2B)
+                              color: const Color(0xFF00A878)
                                   .withValues(alpha: 0.04),
                               blurRadius: 14,
                               offset: const Offset(0, 4),
@@ -661,7 +661,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F291E),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       const SizedBox(height: 12),
@@ -743,10 +743,10 @@ class _KpiCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 13),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: const Color(0xFFEDE4D3)),
+            border: Border.all(color: const Color(0xFFE4EFEC)),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF0B3B2B).withValues(alpha: 0.04),
+                color: const Color(0xFF00A878).withValues(alpha: 0.04),
                 blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
@@ -786,7 +786,7 @@ class _KpiCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 21,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                         height: 1.0,
                       ),
                     ),
@@ -825,10 +825,10 @@ class _QuickActionTile extends StatelessWidget {
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: const Color(0xFFEDE4D3)),
+              border: Border.all(color: const Color(0xFFE4EFEC)),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF0B3B2B).withValues(alpha: 0.04),
+                  color: const Color(0xFF00A878).withValues(alpha: 0.04),
                   blurRadius: 10,
                   offset: const Offset(0, 3),
                 ),
@@ -837,7 +837,7 @@ class _QuickActionTile extends StatelessWidget {
             child: Icon(
               icon,
               size: 25,
-              color: const Color(0xFF0B3B2B),
+              color: const Color(0xFF00A878),
             ),
           ),
           const SizedBox(height: 6),
@@ -889,9 +889,9 @@ class _NotificationTile extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: const Color(0xFFFAF4E6),
+        color: const Color(0xFFF0F7F5),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
       ),
       child: Row(
         children: [
@@ -899,10 +899,10 @@ class _NotificationTile extends StatelessWidget {
             width: 38,
             height: 38,
             decoration: BoxDecoration(
-              color: const Color(0xFFECEFE4),
+              color: const Color(0xFFE3F7EF),
               borderRadius: BorderRadius.circular(10),
             ),
-            child: Icon(icon, size: 20, color: const Color(0xFF0B3B2B)),
+            child: Icon(icon, size: 20, color: const Color(0xFF00A878)),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -914,7 +914,7 @@ class _NotificationTile extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const SizedBox(height: 2),

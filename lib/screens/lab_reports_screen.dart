@@ -140,7 +140,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   Container(
@@ -149,7 +149,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFECEFE4),
+                      color: const Color(0xFFE3F7EF),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
@@ -157,7 +157,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                   ),
@@ -180,9 +180,9 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                     vertical: 10,
                   ),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFAF4E6),
+                    color: const Color(0xFFF0F7F5),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFFEDE4D3)),
+                    border: Border.all(color: const Color(0xFFE4EFEC)),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -195,7 +195,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                             style: const TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                           Text(
@@ -212,7 +212,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                       ),
                     ],
@@ -253,7 +253,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -263,7 +263,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -307,12 +307,12 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
           // Reports List + Up-to-date Status Card
           Expanded(
             child: RefreshIndicator(
-              color: const Color(0xFF0B3B2B),
+              color: const Color(0xFF00A878),
               onRefresh: _loadReports,
               child: _isLoading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     )
                   : _errorMessage != null
@@ -336,7 +336,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                               child: ElevatedButton(
                                 onPressed: _loadReports,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0B3B2B),
+                                  backgroundColor: const Color(0xFF00A878),
                                   foregroundColor: Colors.white,
                                 ),
                                 child: const Text('Retry'),
@@ -373,10 +373,10 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFEDE4D3)),
+                        border: Border.all(color: const Color(0xFFE4EFEC)),
                         boxShadow: [
                           BoxShadow(
-                            color: const Color(0xFF0B3B2B)
+                            color: const Color(0xFF00A878)
                                 .withValues(alpha: 0.03),
                             blurRadius: 10,
                             offset: const Offset(0, 3),
@@ -408,7 +408,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                                   style: const TextStyle(
                                     fontSize: 15,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF0F291E),
+                                    color: Color(0xFF0B1315),
                                   ),
                                 ),
                                 const SizedBox(height: 3),
@@ -431,7 +431,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                                 vertical: 8,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFECEFE4),
+                                color: const Color(0xFFE3F7EF),
                                 borderRadius: BorderRadius.circular(20),
                               ),
                               child: const Text(
@@ -439,7 +439,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
-                                  color: Color(0xFF0B3B2B),
+                                  color: Color(0xFF00A878),
                                 ),
                               ),
                             ),
@@ -460,7 +460,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                     decoration: BoxDecoration(
                       color: const Color(0xFFF3F9F7),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -475,7 +475,7 @@ class _LabReportsScreenState extends State<LabReportsScreen> {
                           child: const Icon(
                             Icons.check_rounded,
                             size: 38,
-                            color: Color(0xFF0B3B2B),
+                            color: Color(0xFF00A878),
                           ),
                         ),
                         const SizedBox(height: 16),
@@ -521,12 +521,12 @@ class _FilterTab extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0B3B2B) : const Color(0xFFF1F6F5),
+          color: selected ? const Color(0xFF00A878) : const Color(0xFFF0F7F5),
           borderRadius: BorderRadius.circular(12),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF0B3B2B).withValues(alpha: 0.25),
+                    color: const Color(0xFF00A878).withValues(alpha: 0.25),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),

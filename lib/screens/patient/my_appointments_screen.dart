@@ -67,7 +67,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
 
   _PatientAppointment _mapRecord(AppointmentRecord r, int idx) {
     const palettes = [
-      (bg: Color(0xFFECEFE4), fg: Color(0xFF0B3B2B)),
+      (bg: Color(0xFFE3F7EF), fg: Color(0xFF00A878)),
       (bg: Color(0xFFE0F2FE), fg: Color(0xFF0369A1)),
       (bg: Color(0xFFFEF3C7), fg: Color(0xFFB45309)),
       (bg: Color(0xFFFCE7F3), fg: Color(0xFFBE185D)),
@@ -254,7 +254,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
         .toList();
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: Column(
         children: [
           // Top Header
@@ -274,7 +274,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -284,7 +284,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -300,7 +300,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                   icon: const Icon(
                     Icons.person_search_rounded,
                     size: 23,
-                    color: Color(0xFF0B3B2B),
+                    color: Color(0xFF00A878),
                   ),
                 ),
               ],
@@ -343,12 +343,12 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
           // Cards List + Arrival Notice
           Expanded(
             child: RefreshIndicator(
-              color: const Color(0xFF0B3B2B),
+              color: const Color(0xFF00A878),
               onRefresh: _loadAppointments,
               child: _isLoading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     )
                   : _errorMessage != null
@@ -384,7 +384,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color: const Color(0xFFEDE4D3),
+                                  color: const Color(0xFFE4EFEC),
                                 ),
                               ),
                               child: Column(
@@ -436,7 +436,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                                   width: 36,
                                   height: 36,
                                   decoration: const BoxDecoration(
-                                    color: Color(0xFF0B3B2B),
+                                    color: Color(0xFF00A878),
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Icon(
@@ -453,7 +453,7 @@ class _MyAppointmentsScreenState extends State<MyAppointmentsScreen> {
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
                                       height: 1.35,
-                                      color: Color(0xFF0F291E),
+                                      color: Color(0xFF0B1315),
                                     ),
                                   ),
                                 ),
@@ -514,12 +514,12 @@ class _TabPill extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0B3B2B) : const Color(0xFFF1F6F5),
+          color: selected ? const Color(0xFF00A878) : const Color(0xFFF0F7F5),
           borderRadius: BorderRadius.circular(20),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF0B3B2B).withValues(alpha: 0.24),
+                    color: const Color(0xFF00A878).withValues(alpha: 0.24),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -569,7 +569,7 @@ class _AppointmentItemCard extends StatelessWidget {
       case 'Completed':
         return const Color(0xFF0369A1);
       default:
-        return const Color(0xFF0B3B2B);
+        return const Color(0xFF00A878);
     }
   }
 
@@ -580,10 +580,10 @@ class _AppointmentItemCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0B3B2B).withValues(alpha: 0.04),
+            color: const Color(0xFF00A878).withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -613,7 +613,7 @@ class _AppointmentItemCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                     Text(
@@ -621,7 +621,7 @@ class _AppointmentItemCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 21,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                         height: 1.15,
                       ),
                     ),
@@ -651,14 +651,14 @@ class _AppointmentItemCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 15.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                         ),
                         const Icon(
                           Icons.chevron_right_rounded,
                           size: 20,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                       ],
                     ),
@@ -676,7 +676,7 @@ class _AppointmentItemCard extends StatelessWidget {
                         const Icon(
                           Icons.access_time_rounded,
                           size: 15,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                         const SizedBox(width: 5),
                         Expanded(
@@ -725,14 +725,14 @@ class _AppointmentItemCard extends StatelessWidget {
                 color: item.delayMinutes > 0
                     ? const Color(0xFFFFF7ED)
                     : item.delayMinutes < 0
-                    ? const Color(0xFFECFDF5)
+                    ? const Color(0xFFE3F7EF)
                     : const Color(0xFFF3FAF8),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
                   color: item.delayMinutes > 0
                       ? const Color(0xFFFED7AA)
                       : item.delayMinutes < 0
-                      ? const Color(0xFFA7F3D0)
+                      ? const Color(0xFFE3F7EF)
                       : const Color(0xFFD5ECE5),
                 ),
               ),
@@ -747,7 +747,7 @@ class _AppointmentItemCard extends StatelessWidget {
                           vertical: 3,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0B3B2B),
+                          color: const Color(0xFF00A878),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -768,7 +768,7 @@ class _AppointmentItemCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                       ),
@@ -778,7 +778,7 @@ class _AppointmentItemCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF0B3B2B),
+                            color: Color(0xFF00A878),
                           ),
                         ),
                     ],
@@ -795,7 +795,7 @@ class _AppointmentItemCard extends StatelessWidget {
                         size: 15,
                         color: item.delayMinutes > 0
                             ? const Color(0xFFC2410C)
-                            : const Color(0xFF0B3B2B),
+                            : const Color(0xFF00A878),
                       ),
                       const SizedBox(width: 6),
                       Expanded(
@@ -806,7 +806,7 @@ class _AppointmentItemCard extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                             color: item.delayMinutes > 0
                                 ? const Color(0xFFC2410C)
-                                : const Color(0xFF0B3B2B),
+                                : const Color(0xFF00A878),
                           ),
                         ),
                       ),
@@ -828,7 +828,7 @@ class _AppointmentItemCard extends StatelessWidget {
                     onPressed: onViewDetails,
                     style: OutlinedButton.styleFrom(
                       backgroundColor: Colors.white,
-                      side: const BorderSide(color: Color(0xFFD9E4E2)),
+                      side: const BorderSide(color: Color(0xFFE4EFEC)),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -838,7 +838,7 @@ class _AppointmentItemCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 12.8,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     ),
                   ),
@@ -853,7 +853,7 @@ class _AppointmentItemCard extends StatelessWidget {
                       onPressed: onCancel,
                       style: OutlinedButton.styleFrom(
                         backgroundColor: Colors.white,
-                        side: const BorderSide(color: Color(0xFFD9E4E2)),
+                        side: const BorderSide(color: Color(0xFFE4EFEC)),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20),
                         ),

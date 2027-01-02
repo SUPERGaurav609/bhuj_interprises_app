@@ -116,15 +116,15 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(fontSize: 13.5, color: Color(0xFF7B938D)),
+      hintStyle: const TextStyle(fontSize: 13.5, color: Color(0xFF5C6D70)),
       prefixIcon: Padding(
         padding: const EdgeInsets.only(left: 12, right: 8),
-        child: Icon(icon, size: 19, color: const Color(0xFF0B3B2B)),
+        child: Icon(icon, size: 19, color: const Color(0xFF00A878)),
       ),
       prefixIconConstraints: const BoxConstraints(minWidth: 38, minHeight: 38),
       suffixIcon: suffix,
       filled: true,
-      fillColor: const Color(0xFFF8FCFB),
+      fillColor: const Color(0xFFF0F7F5),
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
@@ -132,7 +132,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: Color(0xFF0B3B2B), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xFF00A878), width: 1.5),
       ),
     );
   }
@@ -140,7 +140,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           Container(
@@ -150,9 +150,9 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: [
-                  Color(0xFF007A5B),
-                  Color(0xFF0B3B2B),
-                  Color(0xFF08B88C),
+                  Color(0xFF008F6B),
+                  Color(0xFF00A878),
+                  Color(0xFF00A878),
                 ],
               ),
               borderRadius: BorderRadius.only(
@@ -205,7 +205,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(22),
-                  border: Border.all(color: const Color(0xFFEDE4D3)),
+                  border: Border.all(color: const Color(0xFFE4EFEC)),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x0D0B2B23),
@@ -222,7 +222,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -303,7 +303,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                                 child: Icon(
                                   Icons.bloodtype_outlined,
                                   size: 19,
-                                  color: Color(0xFF0B3B2B),
+                                  color: Color(0xFF00A878),
                                 ),
                               ),
                               prefixIconConstraints: const BoxConstraints(
@@ -311,7 +311,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                                 minHeight: 36,
                               ),
                               filled: true,
-                              fillColor: const Color(0xFFF8FCFB),
+                              fillColor: const Color(0xFFF0F7F5),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 12,
                                 vertical: 13,
@@ -324,7 +324,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(14),
                                 borderSide: const BorderSide(
-                                  color: Color(0xFF0B3B2B),
+                                  color: Color(0xFF00A878),
                                   width: 1.5,
                                 ),
                               ),
@@ -354,7 +354,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                     Container(
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFF1F6F5),
+                        color: const Color(0xFFF0F7F5),
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: const Color(0xFFDDEAE7)),
                       ),
@@ -370,7 +370,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                                     const EdgeInsets.symmetric(vertical: 10),
                                 decoration: BoxDecoration(
                                   color: selected
-                                      ? const Color(0xFF009B72)
+                                      ? const Color(0xFF009B70)
                                       : Colors.transparent,
                                   borderRadius: BorderRadius.circular(10),
                                 ),
@@ -435,7 +435,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                       child: ElevatedButton(
                         onPressed: _isLoading ? null : _handleRegister,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF009B72),
+                          backgroundColor: const Color(0xFF009B70),
                           foregroundColor: Colors.white,
                           elevation: 2,
                           shape: RoundedRectangleBorder(
@@ -470,7 +470,7 @@ class _PatientRegisterScreenState extends State<PatientRegisterScreen> {
                         style: TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                       ),
                     ),

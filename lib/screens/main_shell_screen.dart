@@ -46,7 +46,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
             content: Text(
               'No active appointment found. Please select a patient from Appointments.',
             ),
-            backgroundColor: Color(0xFF0B3B2B),
+            backgroundColor: Color(0xFF00A878),
           ),
         );
         _switchTab(1);
@@ -73,8 +73,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
         appointmentTime: next.appointmentTime,
         reason: next.type,
         initials: initials,
-        avatarBg: const Color(0xFFECEFE4),
-        avatarFg: const Color(0xFF0B3B2B),
+        avatarBg: const Color(0xFFE3F7EF),
+        avatarFg: const Color(0xFF00A878),
       );
       Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => builder(args)),
@@ -140,7 +140,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       drawer: Drawer(
         backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
@@ -156,7 +156,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                 gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF0B3B2B), Color(0xFF0D9488)],
+                  colors: [Color(0xFF00A878), Color(0xFF0F766E)],
                 ),
                 borderRadius: BorderRadius.only(
                   topRight: Radius.circular(24),
@@ -171,7 +171,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                         width: 60,
                         height: 60,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFC5EFE7),
+                          color: const Color(0xFFE3F7EF),
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.white, width: 2.2),
                         ),
@@ -226,7 +226,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
                                 fontSize: 12.5,
-                                color: Color(0xFFECEFE4),
+                                color: Color(0xFFE3F7EF),
                               ),
                             ),
                           ],
@@ -408,7 +408,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         decoration: const BoxDecoration(
           color: Colors.white,
           border: Border(
-            top: BorderSide(color: Color(0xFFE6F0ED), width: 1),
+            top: BorderSide(color: Color(0xFFE4EFEC), width: 1),
           ),
         ),
         child: BottomNavigationBar(
@@ -417,7 +417,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
           elevation: 0,
-          selectedItemColor: const Color(0xFF0B3B2B),
+          selectedItemColor: const Color(0xFF00A878),
           unselectedItemColor: const Color(0xFF64748B),
           selectedLabelStyle: const TextStyle(
             fontSize: 11.5,
@@ -471,7 +471,7 @@ class _DrawerItem extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: 4),
       decoration: BoxDecoration(
-        color: selected ? const Color(0xFFEBF7F3) : Colors.transparent,
+        color: selected ? const Color(0xFFE3F7EF) : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
@@ -481,21 +481,21 @@ class _DrawerItem extends StatelessWidget {
         leading: Icon(
           icon,
           size: 21,
-          color: selected ? const Color(0xFF0B3B2B) : const Color(0xFF475569),
+          color: selected ? const Color(0xFF00A878) : const Color(0xFF475569),
         ),
         title: Text(
           label,
           style: TextStyle(
             fontSize: 14,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-            color: selected ? const Color(0xFF0B3B2B) : const Color(0xFF1E293B),
+            color: selected ? const Color(0xFF00A878) : const Color(0xFF1E293B),
           ),
         ),
         trailing: badge != null
             ? Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF0B3B2B),
+                  color: const Color(0xFF00A878),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(

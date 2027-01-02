@@ -15,7 +15,7 @@ class _SubscreenHeader extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF007A5B), Color(0xFF0B3B2B), Color(0xFF08B88C)],
+          colors: [Color(0xFF008F6B), Color(0xFF00A878), Color(0xFF00A878)],
         ),
         borderRadius: BorderRadius.only(
           bottomLeft: Radius.circular(26),
@@ -123,7 +123,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
@@ -158,7 +158,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           const _SubscreenHeader(title: 'Personal Details'),
@@ -173,7 +173,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0B0B2B23),
@@ -212,7 +212,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
                                 style: const TextStyle(
                                   fontSize: 17.5,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               const SizedBox(height: 3),
@@ -223,7 +223,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
                                 style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF47635D),
+                                  color: Color(0xFF5C6D70),
                                 ),
                               ),
                             ],
@@ -238,7 +238,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0B0B2B23),
@@ -285,7 +285,7 @@ class _LabPersonalDetailsScreenState extends State<LabPersonalDetailsScreen> {
                     child: ElevatedButton(
                       onPressed: _saving ? null : _saveDetails,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF009B72),
+                        backgroundColor: const Color(0xFF009B70),
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shadowColor: const Color(0x40009B72),
@@ -319,7 +319,7 @@ class LabDepartmentScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           const _SubscreenHeader(title: 'Department'),
@@ -346,7 +346,7 @@ class LabDepartmentScreen extends StatelessWidget {
                           width: 54,
                           height: 54,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF009B72),
+                            color: const Color(0xFF009B70),
                             borderRadius: BorderRadius.circular(16),
                           ),
                           child: const Icon(
@@ -370,7 +370,7 @@ class LabDepartmentScreen extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 16.5,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -379,7 +379,7 @@ class LabDepartmentScreen extends StatelessWidget {
                                 style: const TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
-                                  color: Color(0xFF3E5B54),
+                                  color: Color(0xFF5C6D70),
                                 ),
                               ),
                             ],
@@ -394,7 +394,7 @@ class LabDepartmentScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0B0B2B23),
@@ -411,7 +411,7 @@ class LabDepartmentScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -539,7 +539,7 @@ class _LabChangePasswordScreenState extends State<LabChangePasswordScreen> {
       setState(() => _saving = false);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           content: const Text(
@@ -564,7 +564,7 @@ class _LabChangePasswordScreenState extends State<LabChangePasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           const _SubscreenHeader(title: 'Change Password'),
@@ -579,7 +579,7 @@ class _LabChangePasswordScreenState extends State<LabChangePasswordScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0B0B2B23),
@@ -596,7 +596,7 @@ class _LabChangePasswordScreenState extends State<LabChangePasswordScreen> {
                           style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -604,7 +604,7 @@ class _LabChangePasswordScreenState extends State<LabChangePasswordScreen> {
                           'Use at least 8 characters with letters and numbers.',
                           style: TextStyle(
                             fontSize: 12.5,
-                            color: Color(0xFF5D7670),
+                            color: Color(0xFF5C6D70),
                           ),
                         ),
                         const SizedBox(height: 18),
@@ -639,7 +639,7 @@ class _LabChangePasswordScreenState extends State<LabChangePasswordScreen> {
                     child: ElevatedButton(
                       onPressed: _saving ? null : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF009B72),
+                        backgroundColor: const Color(0xFF009B70),
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shadowColor: const Color(0x40009B72),
@@ -673,7 +673,7 @@ class LabAboutAppScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           const _SubscreenHeader(title: 'About App'),
@@ -691,7 +691,7 @@ class LabAboutAppScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(22),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0B0B2B23),
@@ -706,13 +706,13 @@ class LabAboutAppScreen extends StatelessWidget {
                           width: 72,
                           height: 72,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE2F7F0),
+                            color: const Color(0xFFE3F7EF),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Icon(
                             Icons.science_rounded,
                             size: 38,
-                            color: Color(0xFF009B72),
+                            color: Color(0xFF009B70),
                           ),
                         ),
                         const SizedBox(height: 14),
@@ -722,7 +722,7 @@ class LabAboutAppScreen extends StatelessWidget {
                             fontSize: 18,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0.8,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         const SizedBox(height: 4),
@@ -731,7 +731,7 @@ class LabAboutAppScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF5D7670),
+                            color: Color(0xFF5C6D70),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -749,7 +749,7 @@ class LabAboutAppScreen extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w800,
-                              color: Color(0xFF0B3B2B),
+                              color: Color(0xFF00A878),
                             ),
                           ),
                         ),
@@ -762,7 +762,7 @@ class LabAboutAppScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                     ),
                     child: const Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -818,7 +818,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: Column(
         children: [
           const _SubscreenHeader(title: 'Contact Support'),
@@ -833,7 +833,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                       boxShadow: const [
                         BoxShadow(
                           color: Color(0x0B0B2B23),
@@ -850,7 +850,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                           style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         SizedBox(height: 14),
@@ -880,7 +880,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -890,7 +890,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                           style: TextStyle(
                             fontSize: 15.5,
                             fontWeight: FontWeight.w800,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         const SizedBox(height: 10),
@@ -899,27 +899,27 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                           maxLines: 4,
                           style: const TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF0F2922),
+                            color: Color(0xFF0B1315),
                           ),
                           decoration: InputDecoration(
                             hintText: 'Describe your issue or query...',
                             hintStyle: const TextStyle(
                               fontSize: 13.5,
-                              color: Color(0xFF7B938D),
+                              color: Color(0xFF5C6D70),
                             ),
                             filled: true,
-                            fillColor: const Color(0xFFF7FBFA),
+                            fillColor: const Color(0xFFF0F7F5),
                             contentPadding: const EdgeInsets.all(14),
                             enabledBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
                               borderSide: const BorderSide(
-                                color: Color(0xFFDCE8E5),
+                                color: Color(0xFFE4EFEC),
                               ),
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14),
                               borderSide: const BorderSide(
-                                color: Color(0xFF0B3B2B),
+                                color: Color(0xFF00A878),
                                 width: 1.4,
                               ),
                             ),
@@ -937,7 +937,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                         _messageCtrl.clear();
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            backgroundColor: const Color(0xFF0B3B2B),
+                            backgroundColor: const Color(0xFF00A878),
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
@@ -958,7 +958,7 @@ class _LabContactSupportScreenState extends State<LabContactSupportScreen> {
                         ),
                       ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF009B72),
+                        backgroundColor: const Color(0xFF009B70),
                         foregroundColor: Colors.white,
                         elevation: 2,
                         shadowColor: const Color(0x40009B72),
@@ -1003,7 +1003,7 @@ class _LabeledField extends StatelessWidget {
           style: const TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF47635D),
+            color: Color(0xFF5C6D70),
           ),
         ),
         const SizedBox(height: 6),
@@ -1014,24 +1014,24 @@ class _LabeledField extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0F291E),
+            color: Color(0xFF0B1315),
           ),
           decoration: InputDecoration(
-            prefixIcon: Icon(icon, size: 20, color: const Color(0xFF0B3B2B)),
+            prefixIcon: Icon(icon, size: 20, color: const Color(0xFF00A878)),
             filled: true,
-            fillColor: const Color(0xFFF7FBFA),
+            fillColor: const Color(0xFFF0F7F5),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 12,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFDCE8E5)),
+              borderSide: const BorderSide(color: Color(0xFFE4EFEC)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
                 width: 1.4,
               ),
             ),
@@ -1065,7 +1065,7 @@ class _PasswordField extends StatelessWidget {
           style: const TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF47635D),
+            color: Color(0xFF5C6D70),
           ),
         ),
         const SizedBox(height: 6),
@@ -1075,13 +1075,13 @@ class _PasswordField extends StatelessWidget {
           style: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0F291E),
+            color: Color(0xFF0B1315),
           ),
           decoration: InputDecoration(
             prefixIcon: const Icon(
               Icons.lock_outline_rounded,
               size: 20,
-              color: Color(0xFF0B3B2B),
+              color: Color(0xFF00A878),
             ),
             suffixIcon: IconButton(
               onPressed: onToggle,
@@ -1090,23 +1090,23 @@ class _PasswordField extends StatelessWidget {
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
                 size: 20,
-                color: const Color(0xFF5D7670),
+                color: const Color(0xFF5C6D70),
               ),
             ),
             filled: true,
-            fillColor: const Color(0xFFF7FBFA),
+            fillColor: const Color(0xFFF0F7F5),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,
               vertical: 12,
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: const BorderSide(color: Color(0xFFDCE8E5)),
+              borderSide: const BorderSide(color: Color(0xFFE4EFEC)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(
-                color: Color(0xFF0B3B2B),
+                color: Color(0xFF00A878),
                 width: 1.4,
               ),
             ),
@@ -1137,10 +1137,10 @@ class _DetailTileRow extends StatelessWidget {
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: const Color(0xFFECEFE4),
+            color: const Color(0xFFE3F7EF),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(icon, size: 19, color: const Color(0xFF0B3B2B)),
+          child: Icon(icon, size: 19, color: const Color(0xFF00A878)),
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -1152,7 +1152,7 @@ class _DetailTileRow extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF5D7670),
+                  color: Color(0xFF5C6D70),
                 ),
               ),
               const SizedBox(height: 2),
@@ -1161,7 +1161,7 @@ class _DetailTileRow extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF0F291E),
+                  color: Color(0xFF0B1315),
                 ),
               ),
             ],

@@ -13,12 +13,12 @@ Future<void> main() async {
 class BhujEnterprisesApp extends StatelessWidget {
   const BhujEnterprisesApp({super.key});
 
-  static const Color creamBg = Color(0xFFFAF4E6);
-  static const Color cardBg = Color(0xFFFFFDF8);
-  static const Color cardBorder = Color(0xFFEDE4D3);
-  static const Color forestGreen = Color(0xFF0B3B2B);
+  static const Color creamBg = Color(0xFFF0F7F5);
+  static const Color cardBg = Color(0xFFFFFFFF);
+  static const Color cardBorder = Color(0xFFE4EFEC);
+  static const Color forestGreen = Color(0xFF00A878);
   static const Color crimsonRed = Color(0xFFC8261D);
-  static const Color inkText = Color(0xFF0F291E);
+  static const Color inkText = Color(0xFF0B1315);
 
   @override
   Widget build(BuildContext context) {

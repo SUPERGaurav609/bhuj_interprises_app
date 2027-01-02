@@ -59,7 +59,7 @@ class _PatientShellScreenState extends State<PatientShellScreen> {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       body: _currentIndex == 0
           ? PatientHomeScreen(
               onSwitchTab: _switchTab,
@@ -77,12 +77,12 @@ class _PatientShellScreenState extends State<PatientShellScreen> {
         padding: const EdgeInsets.fromLTRB(14, 0, 14, 10),
         child: Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFFFFDF8),
+            color: const Color(0xFFFFFFFF),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: const Color(0xFFEDE4D3)),
+            border: Border.all(color: const Color(0xFFE4EFEC)),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF4A3B23).withValues(alpha: 0.08),
+                color: const Color(0xFF0B1315).withValues(alpha: 0.08),
                 blurRadius: 16,
                 offset: const Offset(0, 4),
               ),
@@ -93,8 +93,8 @@ class _PatientShellScreenState extends State<PatientShellScreen> {
             children: List.generate(items.length, (index) {
               final item = items[index];
               final selected = _currentIndex == index;
-              const activeColor = Color(0xFF0B3B2B);
-              const inactiveColor = Color(0xFF56665E);
+              const activeColor = Color(0xFF00A878);
+              const inactiveColor = Color(0xFF5C6D70);
 
               return Expanded(
                 child: InkWell(
@@ -170,7 +170,7 @@ class _LabShellScreenState extends State<LabShellScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: const Color(0xFFFAF4E6),
+      backgroundColor: const Color(0xFFF0F7F5),
       drawer: Drawer(
         backgroundColor: Colors.white,
         child: Column(
@@ -180,7 +180,7 @@ class _LabShellScreenState extends State<LabShellScreen> {
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF0B3B2B), Color(0xFF14533D)],
+                  colors: [Color(0xFF00A878), Color(0xFF14533D)],
                 ),
               ),
               child: const Column(
@@ -191,7 +191,7 @@ class _LabShellScreenState extends State<LabShellScreen> {
                     backgroundColor: Colors.white,
                     child: Icon(
                       Icons.science_rounded,
-                      color: Color(0xFF0B3B2B),
+                      color: Color(0xFF00A878),
                       size: 28,
                     ),
                   ),
@@ -206,13 +206,13 @@ class _LabShellScreenState extends State<LabShellScreen> {
                   ),
                   Text(
                     'Diagnostic & Pathology Lab',
-                    style: TextStyle(fontSize: 12.5, color: Color(0xFFECEFE4)),
+                    style: TextStyle(fontSize: 12.5, color: Color(0xFFE3F7EF)),
                   ),
                 ],
               ),
             ),
             ListTile(
-              leading: const Icon(Icons.home_rounded, color: Color(0xFF0B3B2B)),
+              leading: const Icon(Icons.home_rounded, color: Color(0xFF00A878)),
               title: const Text('Dashboard'),
               onTap: () {
                 Navigator.of(context).pop();
@@ -284,7 +284,7 @@ class _LabShellScreenState extends State<LabShellScreen> {
         onTap: _switchTab,
         type: BottomNavigationBarType.fixed,
         backgroundColor: Colors.white,
-        selectedItemColor: const Color(0xFF0B3B2B),
+        selectedItemColor: const Color(0xFF00A878),
         unselectedItemColor: const Color(0xFF64748B),
         selectedLabelStyle: const TextStyle(
           fontSize: 11,

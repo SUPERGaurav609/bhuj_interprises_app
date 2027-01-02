@@ -72,7 +72,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
 
   _AppointmentItem _mapRecord(AppointmentRecord record, int index) {
     const palettes = [
-      (bg: Color(0xFFECEFE4), fg: Color(0xFF0B3B2B)),
+      (bg: Color(0xFFE3F7EF), fg: Color(0xFF00A878)),
       (bg: Color(0xFFE0F2FE), fg: Color(0xFF0369A1)),
       (bg: Color(0xFFFCE7F3), fg: Color(0xFFBE185D)),
       (bg: Color(0xFFFEF3C7), fg: Color(0xFFB45309)),
@@ -110,7 +110,6 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     return _allAppointments.where((a) {
       if (tab == 0) {
         return a.date == today &&
-            a.status != 'Completed' &&
             a.status != 'Cancelled';
       }
       if (tab == 1) {
@@ -119,7 +118,30 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
             a.status != 'Cancelled';
       }
       return a.status == 'Completed' || a.status == 'Cancelled';
-    }).toList();
+    }).toList()
+      ..sort((a, b) {
+        final aCompleted = a.status == 'Completed' ? 1 : 0;
+        final bCompleted = b.status == 'Completed' ? 1 : 0;
+        final statusOrder = aCompleted.compareTo(bCompleted);
+        if (statusOrder != 0) return statusOrder;
+        final dateOrder = a.date.compareTo(b.date);
+        if (dateOrder != 0) return dateOrder;
+        return _timeSortKey(a.time).compareTo(_timeSortKey(b.time));
+      });
+  }
+
+  int _timeSortKey(String value) {
+    final match = RegExp(
+      r'(\d{1,2}):(\d{2})\s*(AM|PM)?',
+      caseSensitive: false,
+    ).firstMatch(value);
+    if (match == null) return 24 * 60;
+    var hour = int.tryParse(match.group(1)!) ?? 0;
+    final minute = int.tryParse(match.group(2)!) ?? 0;
+    final meridiem = match.group(3)?.toUpperCase();
+    if (meridiem == 'PM' && hour < 12) hour += 12;
+    if (meridiem == 'AM' && hour == 12) hour = 0;
+    return hour * 60 + minute;
   }
 
   List<_AppointmentItem> get _filteredItems {
@@ -188,7 +210,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -203,7 +225,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                       child: ChoiceChip(
                         label: const Center(child: Text('On Time')),
                         selected: mode == 0,
-                        selectedColor: const Color(0xFF0B3B2B),
+                        selectedColor: const Color(0xFF00A878),
                         labelStyle: TextStyle(
                           fontWeight: FontWeight.w700,
                           color: mode == 0
@@ -252,7 +274,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -264,7 +286,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                       return ChoiceChip(
                         label: Text('$m min'),
                         selected: selected,
-                        selectedColor: const Color(0xFF0B3B2B),
+                        selectedColor: const Color(0xFF00A878),
                         labelStyle: TextStyle(
                           fontWeight: FontWeight.w700,
                           color: selected
@@ -282,7 +304,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -308,7 +330,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     decoration: InputDecoration(
                       labelText: 'Custom reason',
                       filled: true,
-                      fillColor: const Color(0xFFFAF4E6),
+                      fillColor: const Color(0xFFF0F7F5),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
@@ -341,7 +363,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                   content: Text('Queue timing updated'),
-                                  backgroundColor: Color(0xFF0B3B2B),
+                                  backgroundColor: Color(0xFF00A878),
                                 ),
                               );
                             } catch (e) {
@@ -360,7 +382,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                             }
                           },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0B3B2B),
+                      backgroundColor: const Color(0xFF00A878),
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(14),
@@ -391,7 +413,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
     final historyCount = _itemsForTab(2).length;
 
     return ColoredBox(
-      color: const Color(0xFFFAF4E6),
+      color: const Color(0xFFF0F7F5),
       child: Column(
         children: [
           // Top Header Bar
@@ -405,7 +427,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -415,7 +437,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -425,13 +447,13 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                     width: 38,
                     height: 38,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFECEFE4),
+                      color: Color(0xFFE3F7EF),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
                       Icons.schedule_rounded,
                       size: 20,
-                      color: Color(0xFF0B3B2B),
+                      color: Color(0xFF00A878),
                     ),
                   ),
                 ),
@@ -475,12 +497,12 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
           // Appointments List
           Expanded(
             child: RefreshIndicator(
-              color: const Color(0xFF0B3B2B),
+              color: const Color(0xFF00A878),
               onRefresh: _loadAppointments,
               child: _isLoading
                   ? const Center(
                       child: CircularProgressIndicator(
-                        color: Color(0xFF0B3B2B),
+                        color: Color(0xFF00A878),
                       ),
                     )
                   : _errorMessage != null
@@ -504,7 +526,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                               child: ElevatedButton(
                                 onPressed: _loadAppointments,
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: const Color(0xFF0B3B2B),
+                                  backgroundColor: const Color(0xFF00A878),
                                   foregroundColor: Colors.white,
                                 ),
                                 child: const Text('Retry'),
@@ -555,7 +577,7 @@ class _AppointmentsScreenState extends State<AppointmentsScreen> {
                                           content: Text(
                                             'Queue approved for ${appt.patientName} (${appt.token})',
                                           ),
-                                          backgroundColor: const Color(0xFF0B3B2B),
+                                          backgroundColor: const Color(0xFF00A878),
                                         ),
                                       );
                                       _loadAppointments();
@@ -622,12 +644,12 @@ class _FilterPill extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFF0B3B2B) : const Color(0xFFF2F7F6),
+          color: selected ? const Color(0xFF00A878) : const Color(0xFFF2F7F6),
           borderRadius: BorderRadius.circular(12),
           boxShadow: selected
               ? [
                   BoxShadow(
-                    color: const Color(0xFF0B3B2B).withValues(alpha: 0.25),
+                    color: const Color(0xFF00A878).withValues(alpha: 0.25),
                     blurRadius: 8,
                     offset: const Offset(0, 3),
                   ),
@@ -680,7 +702,7 @@ class _AppointmentCard extends StatelessWidget {
     switch (status) {
       case 'In Progress':
       case 'Completed':
-        return const Color(0xFF0B3B2B);
+        return const Color(0xFF00A878);
       case 'Pending':
         return const Color(0xFFB45309);
       case 'Upcoming':
@@ -698,10 +720,10 @@ class _AppointmentCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFEDE4D3)),
+        border: Border.all(color: const Color(0xFFE4EFEC)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0B3B2B).withValues(alpha: 0.04),
+            color: const Color(0xFF00A878).withValues(alpha: 0.04),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -718,7 +740,7 @@ class _AppointmentCard extends StatelessWidget {
               color: item.avatarBg,
               shape: BoxShape.circle,
               border: Border.all(
-                color: const Color(0xFFDCECE7),
+                color: const Color(0xFFE4EFEC),
                 width: 1.5,
               ),
             ),
@@ -767,7 +789,7 @@ class _AppointmentCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F291E),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                     ),
@@ -812,7 +834,7 @@ class _AppointmentCard extends StatelessWidget {
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF0F291E),
+                              color: Color(0xFF0B1315),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -829,7 +851,7 @@ class _AppointmentCard extends StatelessWidget {
                     const Icon(
                       Icons.chevron_right_rounded,
                       size: 22,
-                      color: Color(0xFF0B3B2B),
+                      color: Color(0xFF00A878),
                     ),
                   ],
                 ),
@@ -843,7 +865,7 @@ class _AppointmentCard extends StatelessWidget {
                       ),
                       decoration: BoxDecoration(
                         color: item.queueApprovalStatus == 'Approved'
-                            ? const Color(0xFFECEFE4)
+                            ? const Color(0xFFE3F7EF)
                             : item.queueApprovalStatus == 'Expired'
                                 ? const Color(0xFFFEE2E2)
                                 : const Color(0xFFFEF3C7),
@@ -859,7 +881,7 @@ class _AppointmentCard extends StatelessWidget {
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
                           color: item.queueApprovalStatus == 'Approved'
-                              ? const Color(0xFF0B3B2B)
+                              ? const Color(0xFF00A878)
                               : item.queueApprovalStatus == 'Expired'
                                   ? const Color(0xFFDC2626)
                                   : const Color(0xFFB45309),
@@ -875,7 +897,7 @@ class _AppointmentCard extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: onApproveQueue,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF0B3B2B),
+                            backgroundColor: const Color(0xFF00A878),
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             shape: RoundedRectangleBorder(

@@ -12,16 +12,17 @@ import '../../services/patient_service.dart';
 import '../lab/lab_tests_screen.dart';
 import 'consult_doctor_screen.dart';
 import 'our_doctors_screen.dart';
+import 'doctor_details_screen.dart';
 import 'patient_prescription_screen.dart';
 
-const Color _kCreamBg = Color(0xFFFAF4E6);
-const Color _kCardBg = Color(0xFFFFFDF8);
-const Color _kCardBorder = Color(0xFFEDE4D3);
-const Color _kForestGreen = Color(0xFF0B3B2B);
-const Color _kForestGreenDark = Color(0xFF06251B);
+const Color _kCreamBg = Color(0xFFF0F7F5);
+const Color _kCardBg = Color(0xFFFFFFFF);
+const Color _kCardBorder = Color(0xFFE4EFEC);
+const Color _kForestGreen = Color(0xFF00A878);
+const Color _kForestGreenDark = Color(0xFF00B085);
 const Color _kCrimsonRed = Color(0xFFC8261D);
-const Color _kMutedText = Color(0xFF56665E);
-const Color _kInkText = Color(0xFF0F291E);
+const Color _kMutedText = Color(0xFF5C6D70);
+const Color _kInkText = Color(0xFF0B1315);
 
 DateTime? _appointmentStart(AppointmentRecord appointment) {
   final date = DateTime.tryParse(appointment.date.trim());
@@ -61,6 +62,13 @@ class PatientHomeScreen extends StatefulWidget {
 }
 
 class _PatientHomeScreenState extends State<PatientHomeScreen> {
+  final _homeSearchController = TextEditingController();
+  final _homeSearchFocus = FocusNode();
+  List<PublicDoctorItem> _homeSearchDoctors = const [];
+  List<PublicHospitalItem> _homeSearchHospitals = const [];
+  List<DiseaseOptionItem> _homeSearchSpecialities = const [];
+  bool _homeSearchLoaded = false;
+  bool _homeSearchLoading = false;
   PatientProfileData? _profile;
   List<AppointmentRecord> _appointments = [];
   bool _isLoadingAppointments = true;
@@ -101,7 +109,262 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
   void dispose() {
     _queueRefreshTimer?.cancel();
     _uiTickTimer?.cancel();
+    _homeSearchController.dispose();
+    _homeSearchFocus.dispose();
     super.dispose();
+  }
+
+  Future<void> _loadHomeSearchData() async {
+    if (_homeSearchLoaded || _homeSearchLoading) return;
+    setState(() => _homeSearchLoading = true);
+    try {
+      final results = await Future.wait<dynamic>([
+        PatientService.instance.fetchDoctors(),
+        PatientService.instance.fetchHospitals(),
+        PatientService.instance.fetchDiseases(),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _homeSearchDoctors = results[0] as List<PublicDoctorItem>;
+        _homeSearchHospitals = results[1] as List<PublicHospitalItem>;
+        _homeSearchSpecialities = results[2] as List<DiseaseOptionItem>;
+        _homeSearchLoaded = true;
+        _homeSearchLoading = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _homeSearchLoading = false);
+    }
+  }
+
+  List<_HomeSearchResult> get _homeSearchResults {
+    final query = _homeSearchController.text.trim().toLowerCase();
+    if (query.isEmpty) return const [];
+    final results = <_HomeSearchResult>[];
+    for (final doctor in _homeSearchDoctors) {
+      if ('${doctor.name} ${doctor.specialization} ${doctor.department} ${doctor.hospitalName}'
+          .toLowerCase()
+          .contains(query)) {
+        results.add(_HomeSearchResult(
+          kind: _HomeSearchKind.doctor,
+          title: doctor.name,
+          subtitle: '${doctor.specialization} · ${doctor.hospitalName}',
+          value: doctor,
+        ));
+      }
+    }
+    for (final hospital in _homeSearchHospitals) {
+      if ('${hospital.name} ${hospital.city} ${hospital.address}'
+          .toLowerCase()
+          .contains(query)) {
+        results.add(_HomeSearchResult(
+          kind: _HomeSearchKind.hospital,
+          title: hospital.name,
+          subtitle: hospital.city,
+          value: hospital,
+        ));
+      }
+    }
+    for (final speciality in _homeSearchSpecialities) {
+      if ('${speciality.name} ${speciality.category} ${speciality.departments.join(' ')}'
+          .toLowerCase()
+          .contains(query)) {
+        results.add(_HomeSearchResult(
+          kind: _HomeSearchKind.speciality,
+          title: speciality.name,
+          subtitle: speciality.category,
+          value: speciality,
+        ));
+      }
+    }
+    return results.take(8).toList();
+  }
+
+  Widget _buildHomeSearchBox(String firstName) {
+    final query = _homeSearchController.text.trim();
+    final showSuggestions = _homeSearchFocus.hasFocus && query.isNotEmpty;
+    final suggestions = _homeSearchResults;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _homeSearchController,
+          focusNode: _homeSearchFocus,
+          textInputAction: TextInputAction.search,
+          onTap: _loadHomeSearchData,
+          onChanged: (_) {
+            setState(() {});
+            _loadHomeSearchData();
+          },
+          decoration: InputDecoration(
+            hintText: 'Hello $firstName, how can we help you today?',
+            hintStyle: const TextStyle(
+              fontSize: 13,
+              color: _kMutedText,
+              fontWeight: FontWeight.w500,
+            ),
+            prefixIcon: const Icon(Icons.search_rounded, color: _kForestGreen),
+            suffixIcon: query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Clear search',
+                    onPressed: () {
+                      _homeSearchController.clear();
+                      setState(() {});
+                    },
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+            filled: true,
+            fillColor: _kCardBg,
+            contentPadding: const EdgeInsets.symmetric(vertical: 12),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: BorderSide.none,
+            ),
+          ),
+        ),
+        if (showSuggestions) ...[
+          const SizedBox(height: 6),
+          Container(
+            constraints: const BoxConstraints(maxHeight: 280),
+            decoration: BoxDecoration(
+              color: _kCardBg,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: _kCardBorder),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.12),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: _homeSearchLoading && !_homeSearchLoaded
+                ? const Padding(
+                    padding: EdgeInsets.all(18),
+                    child: Center(
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: _kForestGreen,
+                      ),
+                    ),
+                  )
+                : suggestions.isEmpty
+                    ? const Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Text(
+                          'No matching doctors, hospitals, or specialities.',
+                          style: TextStyle(color: _kMutedText, fontSize: 12.5),
+                        ),
+                      )
+                    : ListView.separated(
+                        shrinkWrap: true,
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        itemCount: suggestions.length,
+                        separatorBuilder: (_, _) => const Divider(height: 1),
+                        itemBuilder: (context, index) {
+                          final result = suggestions[index];
+                          final icon = switch (result.kind) {
+                            _HomeSearchKind.doctor => Icons.medical_services_outlined,
+                            _HomeSearchKind.hospital => Icons.local_hospital_outlined,
+                            _HomeSearchKind.speciality => Icons.healing_outlined,
+                          };
+                          final type = switch (result.kind) {
+                            _HomeSearchKind.doctor => 'Doctor',
+                            _HomeSearchKind.hospital => 'Hospital',
+                            _HomeSearchKind.speciality => 'Speciality',
+                          };
+                          return ListTile(
+                            dense: true,
+                            leading: Icon(icon, color: _kForestGreen, size: 21),
+                            title: Text(
+                              result.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: _kInkText,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                              ),
+                            ),
+                            subtitle: Text(
+                              result.subtitle.isEmpty
+                                  ? type
+                                  : '$type · ${result.subtitle}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: _kMutedText,
+                                fontSize: 11.5,
+                              ),
+                            ),
+                            trailing: const Icon(
+                              Icons.north_west_rounded,
+                              size: 16,
+                              color: _kMutedText,
+                            ),
+                            onTap: () => _openHomeSearchResult(result),
+                          );
+                        },
+                      ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  void _openHomeSearchResult(_HomeSearchResult result) {
+    _homeSearchFocus.unfocus();
+    _homeSearchController.clear();
+    setState(() {});
+    switch (result.kind) {
+      case _HomeSearchKind.doctor:
+        final doctor = result.value as PublicDoctorItem;
+        const palette = (bg: Color(0xFFE3F7EF), fg: Color(0xFF00A878));
+        Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => DoctorDetailsScreen(
+            doctor: DoctorDetailsArgs(
+              name: doctor.name,
+              specialty: doctor.specialization,
+              department: doctor.department,
+              qualifications: doctor.qualifications,
+              rating: '4.8',
+              initials: doctor.name.trim().isEmpty
+                  ? 'DR'
+                  : doctor.name.trim().split(RegExp(r'\s+')).take(2).map((part) => part[0]).join().toUpperCase(),
+              avatarBg: palette.bg,
+              avatarFg: palette.fg,
+              avatarUrl: doctor.avatarUrl,
+              room: doctor.room,
+              schedule: doctor.schedule,
+              fee: doctor.fee,
+            ),
+          ),
+        ));
+        break;
+      case _HomeSearchKind.hospital:
+        final hospital = result.value as PublicHospitalItem;
+        Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => Scaffold(
+            body: OurDoctorsScreen(
+              initialModeIndex: 0,
+              initialSearchQuery: hospital.name,
+            ),
+          ),
+        ));
+        break;
+      case _HomeSearchKind.speciality:
+        final speciality = result.value as DiseaseOptionItem;
+        Navigator.of(context).push(MaterialPageRoute<void>(
+          builder: (_) => Scaffold(
+            body: OurDoctorsScreen(
+              initialModeIndex: 2,
+              initialSearchQuery: speciality.name,
+            ),
+          ),
+        ));
+        break;
+    }
   }
 
   Future<void> _loadProfile() async {
@@ -432,7 +695,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                 width: 72,
                 height: 72,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECEFE4),
+                  color: const Color(0xFFE3F7EF),
                   shape: BoxShape.circle,
                   border: Border.all(color: _kForestGreen, width: 2.5),
                 ),
@@ -711,7 +974,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                 width: 72,
                 height: 72,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFECEFE4),
+                  color: const Color(0xFFE3F7EF),
                   shape: BoxShape.circle,
                   border: Border.all(color: _kForestGreen, width: 2.5),
                 ),
@@ -1071,7 +1334,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF0E4532), _kForestGreenDark],
+                  colors: [Color(0xFF008F6B), _kForestGreenDark],
                 ),
                 borderRadius: const BorderRadius.vertical(
                   bottom: Radius.circular(28),
@@ -1199,16 +1462,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  Text(
-                    'Hello $firstName, how can we help you today?',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 13.5,
-                      color: Color(0xFFD0E3DA),
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                  _buildHomeSearchBox(firstName),
                 ],
               ),
             ),
@@ -1218,6 +1472,22 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (nextAppointment != null) ...[
+                    _LiveQueueTrackerCard(
+                      appointment: nextAppointment,
+                      expectedTurn: expectedTurn,
+                      expectedTurnLabel: expectedTurn == null
+                          ? null
+                          : _expectedTurnLabel(context, expectedTurn),
+                      remainingTime: expectedTurn == null
+                          ? null
+                          : _remainingTime(expectedTurn),
+                      onRefresh: _loadAppointments,
+                      onViewAll: () => widget.onSwitchTab(1),
+                    ),
+                    const SizedBox(height: 14),
+                  ],
+
                   // Book Appointment By Card
                   Container(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
@@ -1227,7 +1497,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                       border: Border.all(color: _kCardBorder),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF4A3B23).withValues(alpha: 0.05),
+                          color: const Color(0xFF0B1315).withValues(alpha: 0.05),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -1286,7 +1556,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                       border: Border.all(color: _kCardBorder),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF4A3B23).withValues(alpha: 0.05),
+                          color: const Color(0xFF0B1315).withValues(alpha: 0.05),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -1329,7 +1599,7 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                         ),
                         const SizedBox(height: 12),
                         Material(
-                          color: const Color(0xFFECEFE4),
+                          color: const Color(0xFFE3F7EF),
                           borderRadius: BorderRadius.circular(16),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(16),
@@ -1479,21 +1749,6 @@ class _PatientHomeScreenState extends State<PatientHomeScreen> {
                     ),
                   ),
 
-                  if (nextAppointment != null) ...[
-                    const SizedBox(height: 14),
-                    _LiveQueueTrackerCard(
-                      appointment: nextAppointment,
-                      expectedTurn: expectedTurn,
-                      expectedTurnLabel: expectedTurn == null
-                          ? null
-                          : _expectedTurnLabel(context, expectedTurn),
-                      remainingTime: expectedTurn == null
-                          ? null
-                          : _remainingTime(expectedTurn),
-                      onRefresh: _loadAppointments,
-                      onViewAll: () => widget.onSwitchTab(1),
-                    ),
-                  ],
                   const SizedBox(height: 14),
 
                   // 3 Quick Service Cards
@@ -1614,7 +1869,7 @@ class _BookingByTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: const Color(0xFFECEFE4),
+      color: const Color(0xFFE3F7EF),
       borderRadius: BorderRadius.circular(14),
       child: InkWell(
         onTap: onTap,
@@ -1672,7 +1927,7 @@ class _ServiceQuickTile extends StatelessWidget {
             border: Border.all(color: _kCardBorder),
             boxShadow: [
               BoxShadow(
-                color: const Color(0xFF4A3B23).withValues(alpha: 0.04),
+                color: const Color(0xFF0B1315).withValues(alpha: 0.04),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -1717,7 +1972,7 @@ class _BookAppointmentCard extends StatelessWidget {
         border: Border.all(color: _kCardBorder),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4A3B23).withValues(alpha: 0.06),
+            color: const Color(0xFF0B1315).withValues(alpha: 0.06),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),
@@ -1745,7 +2000,7 @@ class _BookAppointmentCard extends StatelessWidget {
                       width: 48,
                       height: 48,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFECEFE4),
+                        color: Color(0xFFE3F7EF),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
@@ -1841,7 +2096,7 @@ class _HealthOverviewCard extends StatelessWidget {
         border: Border.all(color: _kCardBorder),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4A3B23).withValues(alpha: 0.06),
+            color: const Color(0xFF0B1315).withValues(alpha: 0.06),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -2422,6 +2677,22 @@ class _HealthSparklinePainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
+enum _HomeSearchKind { doctor, hospital, speciality }
+
+class _HomeSearchResult {
+  const _HomeSearchResult({
+    required this.kind,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+  });
+
+  final _HomeSearchKind kind;
+  final String title;
+  final String subtitle;
+  final Object value;
+}
+
 class _LiveQueueTrackerCard extends StatelessWidget {
   const _LiveQueueTrackerCard({
     required this.appointment,
@@ -2505,7 +2776,7 @@ class _LiveQueueTrackerCard extends StatelessWidget {
         border: Border.all(color: _kCardBorder),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF4A3B23).withValues(alpha: 0.07),
+            color: const Color(0xFF0B1315).withValues(alpha: 0.07),
             blurRadius: 14,
             offset: const Offset(0, 5),
           ),
@@ -2629,7 +2900,7 @@ class _LiveQueueTrackerCard extends StatelessWidget {
                           vertical: 7,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFECEFE4),
+                          color: const Color(0xFFE3F7EF),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(color: const Color(0xFFDADFD0)),
                         ),

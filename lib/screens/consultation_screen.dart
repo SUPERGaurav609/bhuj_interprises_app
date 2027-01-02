@@ -55,11 +55,11 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: Color(0xFFD9E4E2), width: 1.1),
+        borderSide: const BorderSide(color: Color(0xFFE4EFEC), width: 1.1),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: const BorderSide(color: Color(0xFF0B3B2B), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xFF00A878), width: 1.5),
       ),
     );
   }
@@ -82,7 +82,7 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -92,7 +92,7 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -115,9 +115,9 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFAF4E6),
+                      color: const Color(0xFFF0F7F5),
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                     ),
                     child: Row(
                       children: [
@@ -128,7 +128,7 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                             color: p.avatarBg,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFD0ECE4),
+                              color: const Color(0xFFE3F7EF),
                               width: 1.5,
                             ),
                           ),
@@ -152,7 +152,7 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                                 style: const TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -294,7 +294,7 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                             const SnackBar(
                               content:
                                   Text('Consultation saved successfully'),
-                              backgroundColor: Color(0xFF0B3B2B),
+                              backgroundColor: Color(0xFF00A878),
                             ),
                           );
                           Navigator.of(context).push(
@@ -315,10 +315,10 @@ class _ConsultationScreenState extends State<ConsultationScreen> {
                         }
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B3B2B),
+                  backgroundColor: const Color(0xFF00A878),
                   foregroundColor: Colors.white,
                   elevation: 3,
-                  shadowColor: const Color(0xFF0B3B2B).withValues(alpha: 0.3),
+                  shadowColor: const Color(0xFF00A878).withValues(alpha: 0.3),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -361,7 +361,7 @@ class _FieldLabel extends StatelessWidget {
       style: const TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w700,
-        color: Color(0xFF0F291E),
+        color: Color(0xFF0B1315),
       ),
     );
   }

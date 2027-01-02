@@ -118,7 +118,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
           content: Text(
             'Ordered ${selectedTests.length} test(s) (₹$totalAmount) · $_priority priority',
           ),
-          backgroundColor: const Color(0xFF0B3B2B),
+          backgroundColor: const Color(0xFF00A878),
         ),
       );
       Navigator.of(context).pop();
@@ -156,7 +156,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
                     size: 20,
-                    color: Color(0xFF0F291E),
+                    color: Color(0xFF0B1315),
                   ),
                 ),
                 const Expanded(
@@ -166,7 +166,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                     style: TextStyle(
                       fontSize: 18.5,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                 ),
@@ -189,9 +189,9 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                       vertical: 14,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFAF4E6),
+                      color: const Color(0xFFF0F7F5),
                       borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: const Color(0xFFEDE4D3)),
+                      border: Border.all(color: const Color(0xFFE4EFEC)),
                     ),
                     child: Row(
                       children: [
@@ -202,7 +202,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                             color: p.avatarBg,
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: const Color(0xFFD0ECE4),
+                              color: const Color(0xFFE3F7EF),
                               width: 1.5,
                             ),
                           ),
@@ -226,7 +226,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                                 style: const TextStyle(
                                   fontSize: 17,
                                   fontWeight: FontWeight.w800,
-                                  color: Color(0xFF0F291E),
+                                  color: Color(0xFF0B1315),
                                 ),
                               ),
                               const SizedBox(height: 2),
@@ -255,7 +255,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         style: TextStyle(
                           fontSize: 15.5,
                           fontWeight: FontWeight.w800,
-                          color: Color(0xFF0F291E),
+                          color: Color(0xFF0B1315),
                         ),
                       ),
                       GestureDetector(
@@ -274,16 +274,16 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                               style: TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0B3B2B),
+                                color: Color(0xFF00A878),
                                 decoration: TextDecoration.underline,
-                                decorationColor: Color(0xFF0B3B2B),
+                                decorationColor: Color(0xFF00A878),
                               ),
                             ),
                             SizedBox(width: 2),
                             Icon(
                               Icons.chevron_right_rounded,
                               size: 18,
-                              color: Color(0xFF0B3B2B),
+                              color: Color(0xFF00A878),
                             ),
                           ],
                         ),
@@ -298,7 +298,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                       padding: EdgeInsets.symmetric(vertical: 28),
                       child: Center(
                         child: CircularProgressIndicator(
-                          color: Color(0xFF0B3B2B),
+                          color: Color(0xFF00A878),
                         ),
                       ),
                     )
@@ -356,7 +356,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F291E),
+                        color: Color(0xFF0B1315),
                       ),
                     ),
                     const SizedBox(height: 8),
@@ -373,12 +373,12 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide:
-                              const BorderSide(color: Color(0xFFDCEAE6)),
+                              const BorderSide(color: Color(0xFFE4EFEC)),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
                           borderSide:
-                              const BorderSide(color: Color(0xFFDCEAE6)),
+                              const BorderSide(color: Color(0xFFE4EFEC)),
                         ),
                       ),
                       items: [
@@ -409,7 +409,7 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF0F291E),
+                      color: Color(0xFF0B1315),
                     ),
                   ),
                   const SizedBox(height: 10),
@@ -446,10 +446,10 @@ class _LabTestOrdersScreenState extends State<LabTestOrdersScreen> {
                     ? null
                     : () => _submitOrder(selectedTests, totalAmount),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF0B3B2B),
+                  backgroundColor: const Color(0xFF00A878),
                   foregroundColor: Colors.white,
                   elevation: 3,
-                  shadowColor: const Color(0xFF0B3B2B).withValues(alpha: 0.3),
+                  shadowColor: const Color(0xFF00A878).withValues(alpha: 0.3),
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(14),
                   ),
@@ -502,11 +502,11 @@ class _TestItemCard extends StatelessWidget {
         border: Border.all(
           color: item.selected
               ? const Color(0xFFBEE7DA)
-              : const Color(0xFFEDE4D3),
+              : const Color(0xFFE4EFEC),
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0B3B2B).withValues(alpha: 0.03),
+            color: const Color(0xFF00A878).withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -526,12 +526,12 @@ class _TestItemCard extends StatelessWidget {
                     height: 22,
                     decoration: BoxDecoration(
                       color: item.selected
-                          ? const Color(0xFF0B3B2B)
+                          ? const Color(0xFF00A878)
                           : Colors.white,
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
                         color: item.selected
-                            ? const Color(0xFF0B3B2B)
+                            ? const Color(0xFF00A878)
                             : const Color(0xFFCBD5E1),
                         width: 1.5,
                       ),
@@ -554,7 +554,7 @@ class _TestItemCard extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF0F291E),
+                            color: Color(0xFF0B1315),
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -625,12 +625,12 @@ class _PriorityPill extends StatelessWidget {
         height: 42,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? const Color(0xFFEBF7F3) : Colors.white,
+          color: selected ? const Color(0xFFE3F7EF) : Colors.white,
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
             color: selected
-                ? const Color(0xFF0B3B2B)
-                : const Color(0xFFD9E4E2),
+                ? const Color(0xFF00A878)
+                : const Color(0xFFE4EFEC),
             width: selected ? 1.4 : 1.0,
           ),
         ),
@@ -640,7 +640,7 @@ class _PriorityPill extends StatelessWidget {
             fontSize: 13.5,
             fontWeight: FontWeight.w700,
             color: selected
-                ? const Color(0xFF0B3B2B)
+                ? const Color(0xFF00A878)
                 : const Color(0xFF1E293B),
           ),
         ),
